@@ -2174,14 +2174,18 @@ rt {
 .lesson-done-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 4px 10px;
+  height: 30px;
+  padding: 0 11px;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--line);
   background: var(--bg-card-subtle);
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: var(--transition);
 }
@@ -2251,12 +2255,13 @@ rt {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 9px;
+  height: 30px;
+  padding: 0 11px;
   border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--bg-card-subtle);
   color: var(--ink-secondary);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
@@ -2269,34 +2274,53 @@ rt {
   color: var(--ink);
 }
 
+.study-topbar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.study-kicker {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
 .study-lesson-pager {
-  display: inline-flex;
-  align-items: stretch;
-  border-radius: var(--radius-full);
-  border: 1.5px solid rgba(192, 57, 43, 0.28);
-  background: #ffffff;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-card-subtle);
+  width: 100%;
 }
 
 .study-pager-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  padding: 0;
-  border: none;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--ink);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .study-pager-btn:hover:not(:disabled) {
-  background: var(--bg-hover);
+  background: #ffffff;
+  border-color: var(--line);
   color: var(--primary);
 }
 
@@ -2307,37 +2331,40 @@ rt {
 
 .study-lesson-select {
   appearance: auto;
-  border: none;
-  border-inline: 1px solid rgba(192, 57, 43, 0.22);
-  background: rgba(192, 57, 43, 0.08);
-  color: var(--primary);
+  height: 30px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--ink);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 900;
-  padding: 5px 6px;
-  max-width: 96px;
+  padding: 0 8px;
   text-align: center;
   cursor: pointer;
   outline: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .study-lesson-select:focus-visible {
-  background: rgba(192, 57, 43, 0.14);
+  border-color: var(--primary);
 }
 
-.study-current-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  background: rgba(192, 57, 43, 0.1);
-  border: 1px solid rgba(192, 57, 43, 0.24);
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  flex-shrink: 0;
+@media (min-width: 768px) {
+  .study-topbar-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .study-lesson-pager {
+    width: auto;
+    grid-template-columns: auto minmax(118px, 148px) auto;
+    flex-shrink: 0;
+  }
 }
 
 .study-sticky-lesson {

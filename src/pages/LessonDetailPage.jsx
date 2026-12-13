@@ -295,69 +295,67 @@ export default function LessonDetailPage({ level: propLevel }) {
 
   return (
     <div>
-      {/* Compact 2-Row Lesson Header with Unified Segmented Lesson Pager */}
+      {/* Clean Study Header + Unmistakable Current / Prev / Next Switcher */}
       <div className="study-topbar">
         <div className="study-topbar-row1">
           <Link to={basePath} className="study-ghost-link">
             ← Lessons
           </Link>
 
-          <div className="study-topbar-nav">
-            <button
-              type="button"
-              className={`lesson-done-toggle ${isDone ? 'active' : ''}`}
-              onClick={() => setCompleted(toggleCompletedLesson(currentLessonNum))}
-            >
-              {isDone ? '✓ Done' : 'Mark Done'}
-            </button>
-
-            <div className="study-lesson-pager" role="group" aria-label="Lesson switcher">
-              <button
-                type="button"
-                className="study-pager-btn"
-                disabled={currentLessonNum <= minLesson}
-                onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
-                title={`Previous: Lesson ${Math.max(minLesson, currentLessonNum - 1)}`}
-                aria-label="Previous lesson"
-              >
-                ◀
-              </button>
-              <select
-                className="study-lesson-select"
-                aria-label="Current lesson"
-                value={currentLessonNum}
-                onChange={e => navigate(`${basePath}/${e.target.value}`)}
-              >
-                {activeMeta.map(m => (
-                  <option key={m.l} value={m.l}>
-                    Lesson {m.l}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                className="study-pager-btn"
-                disabled={currentLessonNum >= maxLesson}
-                onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
-                title={`Next: Lesson ${Math.min(maxLesson, currentLessonNum + 1)}`}
-                aria-label="Next lesson"
-              >
-                ▶
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            className={`lesson-done-toggle ${isDone ? 'active' : ''}`}
+            onClick={() => setCompleted(toggleCompletedLesson(currentLessonNum))}
+          >
+            {isDone ? '✓ Done' : 'Mark Done'}
+          </button>
         </div>
 
-        <div className="study-topbar-row2">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span className="study-current-badge">
-              {isN4 ? 'N4' : 'N5'} · L{currentLessonNum}
-            </span>
+        <div className="study-topbar-body">
+          <div className="study-topbar-row2">
+            <div className="study-kicker">
+              {isN4 ? 'JLPT N4' : 'JLPT N5'} · LESSON {currentLessonNum} OF {maxLesson}
+            </div>
             <div className="study-topbar-title jp ruby-text">
               第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
             </div>
+            {meta?.d && <div className="study-topbar-sub">{meta.d}</div>}
           </div>
-          {meta?.d && <div className="study-topbar-sub">{meta.d}</div>}
+
+          <div className="study-lesson-pager" role="group" aria-label="Lesson switcher">
+            <button
+              type="button"
+              className="study-pager-btn"
+              disabled={currentLessonNum <= minLesson}
+              onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
+              title={`Previous: Lesson ${Math.max(minLesson, currentLessonNum - 1)}`}
+              aria-label="Previous lesson"
+            >
+              ◀ Prev
+            </button>
+            <select
+              className="study-lesson-select"
+              aria-label="Current lesson"
+              value={currentLessonNum}
+              onChange={e => navigate(`${basePath}/${e.target.value}`)}
+            >
+              {activeMeta.map(m => (
+                <option key={m.l} value={m.l}>
+                  Lesson {m.l}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="study-pager-btn"
+              disabled={currentLessonNum >= maxLesson}
+              onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
+              title={`Next: Lesson ${Math.min(maxLesson, currentLessonNum + 1)}`}
+              aria-label="Next lesson"
+            >
+              Next ▶
+            </button>
+          </div>
         </div>
       </div>
 
