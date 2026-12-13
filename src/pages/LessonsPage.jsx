@@ -5,6 +5,7 @@ import { MINNA_META_N4 } from '../data/topicsDataN4';
 import { MINNA } from '../data/wordsData';
 import { MINNA_N4 } from '../data/wordsDataN4';
 import { useActiveLevel } from '../utils/useActiveLevel';
+import RubyText from '../utils/RubyText';
 
 const COMPLETED_STORAGE_KEY = 'ken_jp_completed_lessons_v1';
 
@@ -166,8 +167,8 @@ export default function LessonsPage({ level: propLevel }) {
                   </button>
                 </div>
 
-                <div className="lesson-dir-title jp">
-                  {meta.t} · {meta.jp}
+                <div className="lesson-dir-title jp ruby-text">
+                  {meta.t} · <RubyText text={meta.jp} />
                 </div>
                 <div className="lesson-dir-sub">{meta.d}</div>
               </div>

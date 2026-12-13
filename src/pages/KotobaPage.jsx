@@ -5,6 +5,7 @@ import { WORDS, MINNA, CATS } from '../data/wordsData';
 import { WORDS_N4, MINNA_N4, CATS_N4 } from '../data/wordsDataN4';
 import { speakJapanese } from '../utils/speech';
 import { useActiveLevel } from '../utils/useActiveLevel';
+import RubyText from '../utils/RubyText';
 
 export default function KotobaPage({ level: propLevel }) {
   const { isN4: hookIsN4 } = useActiveLevel();
@@ -188,8 +189,9 @@ export default function KotobaPage({ level: propLevel }) {
           <div key={idx} className="word-card">
             <div className="word-top">
               <div>
-                <div className="word-jp jp">{w.jp}</div>
-                {w.rd && w.rd !== w.jp && <div className="word-rd jp">{w.rd}</div>}
+                <div className="word-jp jp ruby-text">
+                  <RubyText text={w.jp} reading={w.rd || ''} />
+                </div>
                 <div className="word-rom">{w.rom}</div>
               </div>
               <button

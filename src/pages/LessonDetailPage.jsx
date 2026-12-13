@@ -295,7 +295,7 @@ export default function LessonDetailPage({ level: propLevel }) {
 
   return (
     <div>
-      {/* Compact 2-Row Lesson Header */}
+      {/* Compact 2-Row Lesson Header with Unified Segmented Lesson Pager */}
       <div className="study-topbar">
         <div className="study-topbar-row1">
           <Link to={basePath} className="study-ghost-link">
@@ -311,37 +311,91 @@ export default function LessonDetailPage({ level: propLevel }) {
               {isDone ? '✓ Done' : 'Mark Done'}
             </button>
 
-            <button
-              type="button"
-              className="study-nav-chip"
-              disabled={currentLessonNum <= minLesson}
-              onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
-              aria-label="Previous lesson"
-            >
-              ◀ L{Math.max(minLesson, currentLessonNum - 1)}
-            </button>
-            <button
-              type="button"
-              className="study-nav-chip"
-              disabled={currentLessonNum >= maxLesson}
-              onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
-              aria-label="Next lesson"
-            >
-              L{Math.min(maxLesson, currentLessonNum + 1)} ▶
-            </button>
+            <div className="study-lesson-pager" role="group" aria-label="Lesson switcher">
+              <button
+                type="button"
+                className="study-pager-btn"
+                disabled={currentLessonNum <= minLesson}
+                onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
+                title={`Previous: Lesson ${Math.max(minLesson, currentLessonNum - 1)}`}
+                aria-label="Previous lesson"
+              >
+                ◀
+              </button>
+              <select
+                className="study-lesson-select"
+                aria-label="Current lesson"
+                value={currentLessonNum}
+                onChange={e => navigate(`${basePath}/${e.target.value}`)}
+              >
+                {activeMeta.map(m => (
+                  <option key={m.l} value={m.l}>
+                    Lesson {m.l}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="study-pager-btn"
+                disabled={currentLessonNum >= maxLesson}
+                onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
+                title={`Next: Lesson ${Math.min(maxLesson, currentLessonNum + 1)}`}
+                aria-label="Next lesson"
+              >
+                ▶
+              </button>
+            </div>
           </div>
         </div>
 
         <div className="study-topbar-row2">
-          <div className="study-topbar-title jp">
-            第{currentLessonNum}課 · {meta?.jp || meta?.t}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span className="study-current-badge">
+              {isN4 ? 'N4' : 'N5'} · L{currentLessonNum}
+            </span>
+            <div className="study-topbar-title jp ruby-text">
+              第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
+            </div>
           </div>
           {meta?.d && <div className="study-topbar-sub">{meta.d}</div>}
         </div>
       </div>
 
-      {/* Mobile & Tablet Equal 5-Step Segmented Stepper (All 5 visible, zero clipping) */}
+      {/* Mobile & Tablet Sticky Current Lesson Bar + Equal 5-Step Segmented Stepper */}
       <div className="study-stepper-wrap">
+        <div className="study-sticky-lesson">
+          <div className="study-sticky-lesson-info">
+            <span className="study-sticky-pill">
+              {isN4 ? 'N4' : 'N5'} · Lesson {currentLessonNum}
+            </span>
+            <span className="study-sticky-title jp">
+              第{currentLessonNum}課 · {meta?.jp || meta?.t}
+            </span>
+          </div>
+          <div className="study-sticky-arrows">
+            <button
+              type="button"
+              className="study-sticky-btn"
+              disabled={currentLessonNum <= minLesson}
+              onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
+              title={`Previous: Lesson ${Math.max(minLesson, currentLessonNum - 1)}`}
+              aria-label="Previous lesson"
+            >
+              ◀
+            </button>
+            <button
+              type="button"
+              className="study-sticky-btn"
+              disabled={currentLessonNum >= maxLesson}
+              onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
+              title={`Next: Lesson ${Math.min(maxLesson, currentLessonNum + 1)}`}
+              aria-label="Next lesson"
+            >
+              ▶
+            </button>
+          </div>
+        </div>
+
         <div className="study-stepper" role="tablist" aria-label="Lesson Study Steps">
           {STEPS.map(s => (
             <button
@@ -363,6 +417,33 @@ export default function LessonDetailPage({ level: propLevel }) {
       {/* Responsive Study Room Shell (Left Sticky Rail on Laptop + Centered Reading Column) */}
       <div className="study-room-shell">
         <aside className="study-rail" aria-label="Lesson Study Navigation">
+          <div className="study-rail-lesson">
+            <div className="study-rail-lesson-badge">
+              {isN4 ? 'JLPT N4' : 'JLPT N5'} · LESSON {currentLessonNum}
+            </div>
+            <div className="study-rail-lesson-title jp ruby-text">
+              第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
+            </div>
+            <div className="study-rail-lesson-nav">
+              <button
+                type="button"
+                className="study-rail-nav-btn"
+                disabled={currentLessonNum <= minLesson}
+                onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
+              >
+                ◀ Prev
+              </button>
+              <button
+                type="button"
+                className="study-rail-nav-btn"
+                disabled={currentLessonNum >= maxLesson}
+                onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
+              >
+                Next ▶
+              </button>
+            </div>
+          </div>
+
           <div style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', color: 'var(--faint)', letterSpacing: '0.06em' }}>
             5-Step Self-Study
           </div>
@@ -419,7 +500,7 @@ export default function LessonDetailPage({ level: propLevel }) {
           {/* Slim Inline Helper Row (Romaji & Myanmar Toggles) */}
           <div className="study-helper-bar">
             <span className="study-step-meta">
-              <span>Step {stepIndex + 1}/5</span>
+              <span>Lesson {currentLessonNum} · Step {stepIndex + 1}/5</span>
               <span>·</span>
               <span className="jp">{STEPS[stepIndex]?.jp}</span>
             </span>
@@ -487,9 +568,8 @@ export default function LessonDetailPage({ level: propLevel }) {
                       style={{ cursor: showMeaning ? 'default' : 'pointer' }}
                     >
                       <span className="rt-n">{absIdx + 1}.</span>
-                      <span className="rt-j jp">
-                        <div>{w.jp}</div>
-                        {w.rd && w.rd !== w.jp && <div className="rt-rd jp">{w.rd}</div>}
+                      <span className="rt-j jp ruby-text">
+                        <RubyText text={w.jp} reading={w.rd || ''} />
                       </span>
                       <span className="rt-r">{showRomaji ? w.rom : '—'}</span>
                       <span className="rt-m">
@@ -592,8 +672,8 @@ export default function LessonDetailPage({ level: propLevel }) {
                       {/* Header */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <span className="study-soft-badge">Point {ptNo}</span>
-                        <h3 className="jp" style={{ fontSize: '16.5px', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
-                          {heading}
+                        <h3 className="jp ruby-text" style={{ fontSize: '16.5px', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
+                          <RubyText text={heading} />
                         </h3>
                       </div>
 
@@ -605,8 +685,8 @@ export default function LessonDetailPage({ level: propLevel }) {
 
                       {/* Formula Box */}
                       {g.formula && (
-                        <div className="grammar-formula-box">
-                          📐 ပုံသေနည်း (Formula): {g.formula}
+                        <div className="grammar-formula-box ruby-text">
+                          📐 ပုံသေနည်း (Formula): <RubyText text={g.formula} />
                         </div>
                       )}
 
@@ -917,8 +997,8 @@ export default function LessonDetailPage({ level: propLevel }) {
                         {kaiwa.page && <span className="word-tag">Textbook P.{kaiwa.page}</span>}
                       </div>
                     )}
-                    <h2 className="jp" style={{ fontSize: '17px', fontWeight: 900, margin: 0 }}>
-                      第{currentLessonNum}課 会話: {kaiwa.title}{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
+                    <h2 className="jp ruby-text" style={{ fontSize: '17px', fontWeight: 900, margin: 0 }}>
+                      第{currentLessonNum}課 会話: <RubyText text={kaiwa.title} />{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
                     </h2>
                     {showMeaning && (kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy) && (
                       <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 0' }}>
