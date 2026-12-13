@@ -30,6 +30,7 @@ export default function QuizPage({ level: propLevel }) {
   const [selectedLesson, setSelectedLesson] = useState(queryLesson || String(lessonStart));
   const [rangeFrom, setRangeFrom] = useState(lessonStart);
   const [rangeTo, setRangeTo] = useState(Math.min(lessonStart + 4, lessonEnd));
+  const [showMobileOptions, setShowMobileOptions] = useState(false);
 
   // Quiz running state
   const [quizState, setQuizState] = useState('setup'); // 'setup' | 'playing' | 'result'
@@ -348,11 +349,35 @@ export default function QuizPage({ level: propLevel }) {
   const currentQ = questions[curIndex];
   const supportsLessonScope = ['kotoba', 'grammar', 'conjunction'].includes(quizType);
   const lessonNumbers = Array.from({ length: 25 }, (_, i) => i + lessonStart);
+  const hasSecondaryOptions = quizType !== 'basics';
+
+  const scopeSummaryText =
+    lessonScopeMode === 'all'
+      ? `All (${lessonStart}–${lessonEnd})`
+      : lessonScopeMode === 'single'
+        ? `Lesson ${selectedLesson} (၁ ခန်း)`
+        : `L${rangeFrom}–L${rangeTo}`;
+
+  const directionSummaryText =
+    kotobaDirection === 'jp-mm'
+      ? 'JP → MM'
+      : kotobaDirection === 'mm-jp'
+        ? 'MM → JP'
+        : 'Mixed';
+
+  const optionsSummaryText =
+    quizType === 'kana'
+      ? scriptType === 'hiragana'
+        ? 'Hiragana (あ)'
+        : 'Katakana (ア)'
+      : quizType === 'kotoba'
+        ? `${directionSummaryText} · ${scopeSummaryText}`
+        : scopeSummaryText;
 
   return (
     <div>
       {/* Hero Card */}
-      <div className="hero-card">
+      <div className="hero-card quiz-hero-card">
         <div className="hero-tag">{isN4 ? 'JLPT N4 Practice · 初級 II' : 'JLPT N5 Practice · 初級 I'}</div>
         <h1 className="hero-title">Interactive Quiz (練習問題) — {isN4 ? 'JLPT N4' : 'JLPT N5'}</h1>
         <p className="hero-desc">
@@ -364,7 +389,7 @@ export default function QuizPage({ level: propLevel }) {
 
       {/* SETUP CARD */}
       {quizState === 'setup' && (
-        <section className="card">
+        <section className="card quiz-setup-card">
           <div className="quiz-card-head" style={{ borderBottom: '2px solid var(--line-soft)', paddingBottom: '16px', marginBottom: '24px' }}>
             <h3 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 4px', color: 'var(--ink)' }}>
               Customize Your Quiz
@@ -375,9 +400,9 @@ export default function QuizPage({ level: propLevel }) {
           </div>
 
           {/* 1. QUIZ TYPE */}
-          <div className="quiz-select-group">
+          <div className="quiz-select-group quiz-skill-group">
             <label className="form-label">
-              1. Select Target Skill (問題の種類)
+              Target Skill (အမျိုးအစား ရွေးရန်)
             </label>
             <div className="quiz-type-grid">
               {!isN4 && (
@@ -387,7 +412,7 @@ export default function QuizPage({ level: propLevel }) {
                   onClick={() => setQuizType('kana')}
                 >
                   <div className="quiz-type-icon jp">あ</div>
-                  <div>
+                  <div className="quiz-type-text">
                     <div className="quiz-type-title">Kana</div>
                     <div className="quiz-type-desc">Hiragana &amp; Katakana</div>
                   </div>
@@ -400,9 +425,9 @@ export default function QuizPage({ level: propLevel }) {
                 onClick={() => setQuizType('kotoba')}
               >
                 <div className="quiz-type-icon jp">語</div>
-                <div>
+                <div className="quiz-type-text">
                   <div className="quiz-type-title">Kotoba</div>
-                  <div className="quiz-type-desc">{isN4 ? '918 N4 Vocabulary' : '1,523 N5 Vocabulary'}</div>
+                  <div className="quiz-type-desc">{isN4 ? '918 N4 Vocab' : '1,523 N5 Vocab'}</div>
                 </div>
               </button>
 
@@ -412,9 +437,9 @@ export default function QuizPage({ level: propLevel }) {
                 onClick={() => setQuizType('grammar')}
               >
                 <div className="quiz-type-icon jp">文</div>
-                <div>
-                  <div className="quiz-type-title">Grammar Check</div>
-                  <div className="quiz-type-desc">Patterns &amp; Usage (文法)</div>
+                <div className="quiz-type-text">
+                  <div className="quiz-type-title">Grammar</div>
+                  <div className="quiz-type-desc">Patterns &amp; Usage</div>
                 </div>
               </button>
 
@@ -424,9 +449,9 @@ export default function QuizPage({ level: propLevel }) {
                 onClick={() => setQuizType('conjunction')}
               >
                 <div className="quiz-type-icon jp">助</div>
-                <div>
+                <div className="quiz-type-text">
                   <div className="quiz-type-title">စကားဆက်</div>
-                  <div className="quiz-type-desc">Particles &amp; Conjunctions</div>
+                  <div className="quiz-type-desc">Particles &amp; Links</div>
                 </div>
               </button>
 
@@ -437,7 +462,7 @@ export default function QuizPage({ level: propLevel }) {
                   onClick={() => setQuizType('basics')}
                 >
                   <div className="quiz-type-icon jp">基</div>
-                  <div>
+                  <div className="quiz-type-text">
                     <div className="quiz-type-title">Basics</div>
                     <div className="quiz-type-desc">Numbers &amp; Counters</div>
                   </div>
@@ -446,164 +471,187 @@ export default function QuizPage({ level: propLevel }) {
             </div>
           </div>
 
-          {/* 2. SUB-OPTIONS (SCRIPT OR FLEXIBLE LESSON SCOPE) */}
-          {quizType === 'kana' && (
-            <div className="quiz-select-group">
-              <label className="form-label">
-                2. Choose Script (文字)
-              </label>
-              <div className="pill-select-row">
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${scriptType === 'hiragana' ? 'active' : ''}`}
-                  onClick={() => setScriptType('hiragana')}
-                >
-                  <span className="jp" style={{ fontWeight: 800 }}>あ</span> Hiragana (ひらがな)
-                </button>
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${scriptType === 'katakana' ? 'active' : ''}`}
-                  onClick={() => setScriptType('katakana')}
-                >
-                  <span className="jp" style={{ fontWeight: 800 }}>ア</span> Katakana (カタカナ)
-                </button>
-              </div>
-            </div>
-          )}
-
-          {quizType === 'kotoba' && (
-            <div className="quiz-select-group">
-              <label className="form-label">
-                2. Question Direction (မေးခွန်းပုံစံ)
-              </label>
-              <div className="pill-select-row">
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${kotobaDirection === 'jp-mm' ? 'active' : ''}`}
-                  onClick={() => setKotobaDirection('jp-mm')}
-                >
-                  Japan → Meaning (EN · MM)
-                </button>
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${kotobaDirection === 'mm-jp' ? 'active' : ''}`}
-                  onClick={() => setKotobaDirection('mm-jp')}
-                >
-                  Meaning (EN · MM) → Japan
-                </button>
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${kotobaDirection === 'mixed' ? 'active' : ''}`}
-                  onClick={() => setKotobaDirection('mixed')}
-                >
-                  Mixed (နှစ်မျိုးစလုံး)
-                </button>
-              </div>
-            </div>
-          )}
-
-          {supportsLessonScope && (
-            <div className="quiz-select-group">
-              <label className="form-label">
-                {quizType === 'kotoba' ? '3. Lesson Scope (課の選択)' : '2. Lesson Scope (課の選択)'}
-              </label>
-
-              {/* 3-Mode Scope Selector Pills */}
-              <div className="pill-select-row" style={{ marginBottom: '12px' }}>
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${lessonScopeMode === 'all' ? 'active' : ''}`}
-                  onClick={() => setLessonScopeMode('all')}
-                >
-                  All Lessons ({lessonStart}–{lessonEnd})
-                </button>
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${lessonScopeMode === 'single' ? 'active' : ''}`}
-                  onClick={() => setLessonScopeMode('single')}
-                >
-                  Single Lesson (၁ ခန်းတည်း)
-                </button>
-                <button
-                  type="button"
-                  className={`pill-opt-btn ${lessonScopeMode === 'range' ? 'active' : ''}`}
-                  onClick={() => setLessonScopeMode('range')}
-                >
-                  From–To Range (အခန်းတွဲ)
-                </button>
-              </div>
-
-              {lessonScopeMode === 'single' && (
-                <select
-                  className="custom-select"
-                  value={selectedLesson}
-                  onChange={e => setSelectedLesson(e.target.value)}
-                >
-                  {lessonNumbers.map(l => (
-                    <option key={l} value={l}>
-                      Minna no Nihongo Lesson {l} (第{l}課)
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              {lessonScopeMode === 'range' && (
-                <div className="quiz-range-row">
-                  <div className="quiz-range-field">
-                    <span className="quiz-range-label">From (မှ):</span>
-                    <select
-                      className="custom-select"
-                      value={rangeFrom}
-                      onChange={e => handleRangeFromChange(e.target.value)}
-                    >
-                      {lessonNumbers.map(l => (
-                        <option key={l} value={l}>
-                          Lesson {l} (第{l}課)
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <span className="quiz-range-sep">→</span>
-                  <div className="quiz-range-field">
-                    <span className="quiz-range-label">To (အထိ):</span>
-                    <select
-                      className="custom-select"
-                      value={rangeTo}
-                      onChange={e => handleRangeToChange(e.target.value)}
-                    >
-                      {lessonNumbers.filter(l => l >= rangeFrom).map(l => (
-                        <option key={l} value={l}>
-                          Lesson {l} (第{l}課)
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* QUESTION COUNT - PILL SELECTOR */}
-          <div className="quiz-select-group">
+          {/* QUESTION COUNT - COMPACT 1-ROW PILL SELECTOR */}
+          <div className="quiz-select-group quiz-count-group">
             <label className="form-label">
-              {`${quizType === 'kotoba' ? 4 : quizType === 'basics' ? 2 : 3}. Question Count (問題数)`}
+              Question Count (မေးခွန်းအရေအတွက်)
             </label>
-            <div className="pill-select-row">
+            <div className="quiz-count-row">
               {[10, 20, 30, 50].map(cnt => (
                 <button
                   key={cnt}
                   type="button"
-                  className={`pill-opt-btn ${questionCount === cnt ? 'active' : ''}`}
+                  className={`pill-opt-btn quiz-count-btn ${questionCount === cnt ? 'active' : ''}`}
                   onClick={() => setQuestionCount(cnt)}
                 >
-                  {cnt} Questions
+                  <span>{cnt}</span>
+                  <span className="quiz-count-unit">Q</span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* 4. ACTION BUTTON */}
-          <div style={{ marginTop: '28px' }}>
+          {/* MOBILE SUMMARY + COLLAPSIBLE ADVANCED OPTIONS */}
+          {hasSecondaryOptions && (
+            <>
+              <div className="quiz-advanced-toggle-row">
+                <button
+                  type="button"
+                  className="quiz-advanced-toggle-btn"
+                  aria-expanded={showMobileOptions}
+                  onClick={() => setShowMobileOptions(prev => !prev)}
+                >
+                  <div className="quiz-advanced-summary">
+                    <span className="quiz-advanced-kicker">ရွေးချယ်မှု</span>
+                    <strong>{optionsSummaryText}</strong>
+                  </div>
+                  <span className="quiz-advanced-action">
+                    {showMobileOptions ? 'ပိတ်ရန် ▴' : 'ပြင်ဆင်ရန် ▾'}
+                  </span>
+                </button>
+              </div>
+
+              <div className={`quiz-advanced-panel ${showMobileOptions ? 'mobile-open' : ''}`}>
+                {quizType === 'kana' && (
+                  <div className="quiz-select-group">
+                    <label className="form-label">
+                      Choose Script (အက္ခရာ)
+                    </label>
+                    <div className="pill-select-row pill-grid-2">
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${scriptType === 'hiragana' ? 'active' : ''}`}
+                        onClick={() => setScriptType('hiragana')}
+                      >
+                        <span className="jp" style={{ fontWeight: 800 }}>あ</span> Hiragana
+                      </button>
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${scriptType === 'katakana' ? 'active' : ''}`}
+                        onClick={() => setScriptType('katakana')}
+                      >
+                        <span className="jp" style={{ fontWeight: 800 }}>ア</span> Katakana
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {quizType === 'kotoba' && (
+                  <div className="quiz-select-group">
+                    <label className="form-label">
+                      Direction (မေးခွန်းပုံစံ)
+                    </label>
+                    <div className="pill-select-row pill-grid-3">
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${kotobaDirection === 'jp-mm' ? 'active' : ''}`}
+                        onClick={() => setKotobaDirection('jp-mm')}
+                      >
+                        JP → Meaning
+                      </button>
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${kotobaDirection === 'mm-jp' ? 'active' : ''}`}
+                        onClick={() => setKotobaDirection('mm-jp')}
+                      >
+                        Meaning → JP
+                      </button>
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${kotobaDirection === 'mixed' ? 'active' : ''}`}
+                        onClick={() => setKotobaDirection('mixed')}
+                      >
+                        Mixed
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {supportsLessonScope && (
+                  <div className="quiz-select-group">
+                    <label className="form-label">
+                      Lesson Scope (သင်ခန်းစာ)
+                    </label>
+
+                    <div className="pill-select-row pill-grid-3" style={{ marginBottom: '10px' }}>
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${lessonScopeMode === 'all' ? 'active' : ''}`}
+                        onClick={() => setLessonScopeMode('all')}
+                      >
+                        All ({lessonStart}–{lessonEnd})
+                      </button>
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${lessonScopeMode === 'single' ? 'active' : ''}`}
+                        onClick={() => setLessonScopeMode('single')}
+                      >
+                        1 Lesson
+                      </button>
+                      <button
+                        type="button"
+                        className={`pill-opt-btn ${lessonScopeMode === 'range' ? 'active' : ''}`}
+                        onClick={() => setLessonScopeMode('range')}
+                      >
+                        Range
+                      </button>
+                    </div>
+
+                    {lessonScopeMode === 'single' && (
+                      <select
+                        className="custom-select"
+                        value={selectedLesson}
+                        onChange={e => setSelectedLesson(e.target.value)}
+                      >
+                        {lessonNumbers.map(l => (
+                          <option key={l} value={l}>
+                            Minna no Nihongo Lesson {l} (第{l}課)
+                          </option>
+                        ))}
+                      </select>
+                    )}
+
+                    {lessonScopeMode === 'range' && (
+                      <div className="quiz-range-row">
+                        <div className="quiz-range-field">
+                          <span className="quiz-range-label">From (မှ):</span>
+                          <select
+                            className="custom-select"
+                            value={rangeFrom}
+                            onChange={e => handleRangeFromChange(e.target.value)}
+                          >
+                            {lessonNumbers.map(l => (
+                              <option key={l} value={l}>
+                                Lesson {l} (第{l}課)
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <span className="quiz-range-sep">→</span>
+                        <div className="quiz-range-field">
+                          <span className="quiz-range-label">To (အထိ):</span>
+                          <select
+                            className="custom-select"
+                            value={rangeTo}
+                            onChange={e => handleRangeToChange(e.target.value)}
+                          >
+                            {lessonNumbers.filter(l => l >= rangeFrom).map(l => (
+                              <option key={l} value={l}>
+                                Lesson {l} (第{l}課)
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          {/* ACTION BUTTON */}
+          <div className="quiz-start-wrap">
             <button
               type="button"
               className="btn-primary-action"
@@ -622,7 +670,7 @@ export default function QuizPage({ level: propLevel }) {
 
       {/* PLAYING CARD */}
       {quizState === 'playing' && currentQ && (
-        <section className="card">
+        <section className="card quiz-play-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', gap: '8px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ fontWeight: 800, fontSize: '14px', color: 'var(--muted)' }}>
@@ -725,10 +773,10 @@ export default function QuizPage({ level: propLevel }) {
             </div>
           )}
 
-          <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="quiz-play-actions">
             <button
               type="button"
-              style={{ background: 'none', border: 'none', color: 'var(--faint)', cursor: 'pointer', fontSize: '13px', fontWeight: 700 }}
+              className="quiz-end-btn"
               onClick={() => setQuizState('setup')}
             >
               ← End Quiz
@@ -737,8 +785,7 @@ export default function QuizPage({ level: propLevel }) {
             {answered && (
               <button
                 type="button"
-                className="btn-primary-action"
-                style={{ width: 'auto', padding: '10px 24px' }}
+                className="btn-primary-action quiz-next-btn"
                 onClick={handleNext}
               >
                 {curIndex + 1 < questions.length ? 'Next Question →' : 'View Results'}
