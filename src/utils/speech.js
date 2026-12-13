@@ -39,16 +39,31 @@ const PHONETIC_MAP = {
   '24日': 'にじゅうよっか', '２４日': 'にじゅうよっか'
 };
 
-export function speakJapanese(text) {
+export function stopSpeaking() {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore speech synthesis cancel errors
+    }
+  }
+}
+
+export function speakJapanese(text, options = {}) {
+  const { onEnd, onError, rate } = options;
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     console.warn('Speech synthesis not supported');
+    onEnd?.();
     return;
   }
-  if (!text) return;
+  if (!text) {
+    onEnd?.();
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
 
-    // Clean text: strip leading/trailing tildes, ellipses, brackets, extra symbols
+    // Clean text: strip leading/trailing tildes, ellipses, brackets, blanks, extra symbols
     let cleanText = String(text)
       .replace(/^[.…\s]+/, '')
       .replace(/[.…\s]+$/, '')
@@ -57,7 +72,9 @@ export function speakJapanese(text) {
       .replace(/\[(.*?)\]/g, '$1')
       .replace(/\((.*?)\)/g, '$1')
       .replace(/［(.*?)］/g, '$1')
+      .replace(/（[\s　]*）/g, ' ')
       .replace(/（(.*?)）/g, '$1')
+      .replace(/_+/g, ' ')
       .replace(/[～~]/g, '')
       .trim();
 
@@ -66,7 +83,10 @@ export function speakJapanese(text) {
       cleanText = cleanText.split('/')[0].trim();
     }
 
-    if (!cleanText) return;
+    if (!cleanText) {
+      onEnd?.();
+      return;
+    }
 
     // Check if whole text or exact word matches irregular phonetic map
     if (PHONETIC_MAP[cleanText]) {
@@ -76,16 +96,25 @@ export function speakJapanese(text) {
     const u = new SpeechSynthesisUtterance(cleanText);
     u.lang = 'ja-JP';
     // Slightly relaxed rate for crystal-clear syllable enunciation (prevents slurring muika into mikka)
-    u.rate = cleanText === 'むいか' || cleanText === 'みっか' ? 0.82 : 0.86;
+    u.rate = typeof rate === 'number' ? rate : (cleanText === 'むいか' || cleanText === 'みっか' ? 0.82 : 0.86);
 
     const voice = getJapaneseVoice();
     if (voice) {
       u.voice = voice;
     }
 
+    if (onEnd) {
+      u.onend = () => onEnd();
+    }
+    if (onError) {
+      u.onerror = err => onError(err);
+    }
+
     window.speechSynthesis.speak(u);
   } catch (err) {
     console.error('Speech synthesis error:', err);
+    onError?.(err);
+    onEnd?.();
   }
 }
 

@@ -4,7 +4,7 @@ import { MINNA_META } from '../data/topicsData';
 import { MINNA_META_N4 } from '../data/topicsDataN4';
 import { MINNA } from '../data/wordsData';
 import { MINNA_N4 } from '../data/wordsDataN4';
-import { speakJapanese, shuffle } from '../utils/speech';
+import { speakJapanese, stopSpeaking, shuffle } from '../utils/speech';
 import { useActiveLevel } from '../utils/useActiveLevel';
 import Pagination from '../components/Pagination';
 import LessonExercises from '../components/LessonExercises';
@@ -12,12 +12,37 @@ import RubyText from '../utils/RubyText';
 import { loadCompletedLessons, toggleCompletedLesson } from './LessonsPage';
 
 const STEPS = [
-  { id: 'words', num: 1, jp: '単語', label: 'Words' },
-  { id: 'grammar', num: 2, jp: '文法', label: 'Grammar' },
-  { id: 'examples', num: 3, jp: '例文', label: 'Examples' },
-  { id: 'dialogue', num: 4, jp: '会話', label: 'Dialogue' },
-  { id: 'practice', num: 5, jp: '練習', label: 'Practice' },
+  { id: 'words', num: 1, jp: '単語', label: 'Words', shortLabel: 'Words' },
+  { id: 'grammar', num: 2, jp: '文法', label: 'Grammar', shortLabel: 'Grammar' },
+  { id: 'examples', num: 3, jp: '例文', label: 'Examples', shortLabel: 'Rei' },
+  { id: 'dialogue', num: 4, jp: '会話', label: 'Dialogue', shortLabel: 'Kaiwa' },
+  { id: 'practice', num: 5, jp: '練習', label: 'Practice・問題', shortLabel: '問題' },
 ];
+
+const STEPS_PROGRESS_KEY = 'ken_jp_lesson_steps_v1';
+
+function loadVisitedStepsMap() {
+  try {
+    const raw = localStorage.getItem(STEPS_PROGRESS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveVisitedStep(lessonKey, stepId) {
+  const map = loadVisitedStepsMap();
+  const prev = Array.isArray(map[lessonKey]) ? map[lessonKey] : [];
+  if (!prev.includes(stepId)) {
+    map[lessonKey] = [...prev, stepId];
+    try {
+      localStorage.setItem(STEPS_PROGRESS_KEY, JSON.stringify(map));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+  return map[lessonKey];
+}
 
 function AudioIconButton({ text, title = 'Listen Audio' }) {
   if (!text) return null;
@@ -62,20 +87,51 @@ export default function LessonDetailPage({ level: propLevel }) {
   const WORDS_PER_PAGE = 20;
 
   const [completed, setCompleted] = useState(() => loadCompletedLessons());
+  const [visitedSteps, setVisitedSteps] = useState(() => loadVisitedStepsMap());
+  const [playingLineIdx, setPlayingLineIdx] = useState(-1);
   const [activeContent, setActiveContent] = useState({});
   const [activeExercises, setActiveExercises] = useState({});
   const [inlineQuiz, setInlineQuiz] = useState(null);
 
   const tabRefs = useRef({});
+  const dialogueAbortRef = useRef(null);
+  const lessonKey = `${isN4 ? 'n4' : 'n5'}_${currentLessonNum}`;
 
-  // Reset per-lesson transient UI when switching lessons
+  function stopDialogueSequence() {
+    if (dialogueAbortRef.current) {
+      dialogueAbortRef.current.cancelled = true;
+      if (dialogueAbortRef.current.timerId) {
+        clearTimeout(dialogueAbortRef.current.timerId);
+      }
+      dialogueAbortRef.current = null;
+    }
+    stopSpeaking();
+    setPlayingLineIdx(-1);
+  }
+
+  // Record visited step for self-study progress
   useEffect(() => {
+    const updated = saveVisitedStep(lessonKey, activeStep);
+    setVisitedSteps(prev => ({ ...prev, [lessonKey]: updated }));
+  }, [lessonKey, activeStep]);
+
+  // Reset per-lesson transient UI & stop any audio playback when switching lessons
+  useEffect(() => {
+    stopDialogueSequence();
     setActiveStep('words');
     setWordPage(1);
     setPeekedWordIdx({});
     setInlineQuiz(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentLessonNum, isN4]);
+
+  // Stop sequential dialogue playback on unmount or step switch
+  useEffect(() => {
+    if (activeStep !== 'dialogue') {
+      stopDialogueSequence();
+    }
+    return () => stopDialogueSequence();
+  }, [activeStep]);
 
   // Keep active mobile/tablet step scrolled smoothly into view
   useEffect(() => {
@@ -150,8 +206,49 @@ export default function LessonDetailPage({ level: propLevel }) {
   const bunkei = Array.isArray(content.bunkei) ? content.bunkei : [];
   const reibun = Array.isArray(content.reibun) ? content.reibun : [];
   const grammarList = Array.isArray(content.grammar) ? content.grammar : [];
+  const referenceNotes = Array.isArray(content.referenceNotes) ? content.referenceNotes : [];
   const kaiwa = content.kaiwa || null;
   const isDone = completed.includes(currentLessonNum);
+  const lessonVisited = Array.isArray(visitedSteps[lessonKey]) ? visitedSteps[lessonKey] : [activeStep];
+
+  function playFullDialogue() {
+    const lines = kaiwa?.lines || [];
+    if (!lines.length) return;
+    if (playingLineIdx >= 0) {
+      stopDialogueSequence();
+      return;
+    }
+
+    stopDialogueSequence();
+    const token = { cancelled: false, timerId: null };
+    dialogueAbortRef.current = token;
+
+    const playNext = idx => {
+      if (token.cancelled || idx >= lines.length) {
+        if (!token.cancelled) {
+          setPlayingLineIdx(-1);
+          dialogueAbortRef.current = null;
+        }
+        return;
+      }
+      setPlayingLineIdx(idx);
+      const line = lines[idx];
+      speakJapanese(line.rd || line.jp, {
+        onEnd: () => {
+          if (token.cancelled) return;
+          token.timerId = setTimeout(() => playNext(idx + 1), 350);
+        },
+        onError: () => {
+          if (!token.cancelled) {
+            setPlayingLineIdx(-1);
+            dialogueAbortRef.current = null;
+          }
+        },
+      });
+    };
+
+    playNext(0);
+  }
 
   const stepIndex = STEPS.findIndex(s => s.id === activeStep);
   const prevStep = stepIndex > 0 ? STEPS[stepIndex - 1] : null;
@@ -232,72 +329,74 @@ export default function LessonDetailPage({ level: propLevel }) {
 
   return (
     <div>
-      {/* Top Lesson Header */}
+      {/* Compact 2-Row Lesson Header */}
       <div className="study-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: '1 1 260px', minWidth: 0 }}>
-          <Link
-            to={basePath}
-            className="lesson-action-btn"
-            style={{ textDecoration: 'none', padding: '6px 12px', fontSize: '12.5px', whiteSpace: 'nowrap' }}
-          >
+        <div className="study-topbar-row1">
+          <Link to={basePath} className="study-ghost-link">
             ← Lessons
           </Link>
-          <div style={{ minWidth: 0 }}>
-            <div className="study-topbar-title jp">
-              第{currentLessonNum}課 · {meta?.jp || meta?.t}
-            </div>
-            <div style={{ fontSize: '12.5px', color: 'var(--muted)' }}>{meta?.d}</div>
+
+          <div className="study-topbar-nav">
+            <button
+              type="button"
+              className={`lesson-done-toggle ${isDone ? 'active' : ''}`}
+              onClick={() => setCompleted(toggleCompletedLesson(currentLessonNum))}
+            >
+              {isDone ? '✓ Done' : 'Mark Done'}
+            </button>
+
+            <button
+              type="button"
+              className="study-nav-chip"
+              disabled={currentLessonNum <= minLesson}
+              onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
+              aria-label="Previous lesson"
+            >
+              ◀ L{Math.max(minLesson, currentLessonNum - 1)}
+            </button>
+            <button
+              type="button"
+              className="study-nav-chip"
+              disabled={currentLessonNum >= maxLesson}
+              onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
+              aria-label="Next lesson"
+            >
+              L{Math.min(maxLesson, currentLessonNum + 1)} ▶
+            </button>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className={`lesson-done-toggle ${isDone ? 'active' : ''}`}
-            onClick={() => setCompleted(toggleCompletedLesson(currentLessonNum))}
-          >
-            {isDone ? '✓ Completed' : 'Mark Done'}
-          </button>
-
-          <button
-            type="button"
-            className="lesson-action-btn"
-            disabled={currentLessonNum <= minLesson}
-            onClick={() => navigate(`${basePath}/${currentLessonNum - 1}`)}
-            style={{ padding: '6px 10px', fontSize: '12px' }}
-          >
-            ◀ L{Math.max(minLesson, currentLessonNum - 1)}
-          </button>
-          <button
-            type="button"
-            className="lesson-action-btn"
-            disabled={currentLessonNum >= maxLesson}
-            onClick={() => navigate(`${basePath}/${currentLessonNum + 1}`)}
-            style={{ padding: '6px 10px', fontSize: '12px' }}
-          >
-            L{Math.min(maxLesson, currentLessonNum + 1)} ▶
-          </button>
+        <div className="study-topbar-row2">
+          <div className="study-topbar-title jp">
+            第{currentLessonNum}課 · {meta?.jp || meta?.t}
+          </div>
+          {meta?.d && <div className="study-topbar-sub">{meta.d}</div>}
         </div>
       </div>
 
-      {/* Mobile & Tablet Horizontal Scrollable 5-Step Bar */}
+      {/* Mobile & Tablet Equal 5-Step Segmented Stepper (All 5 visible, zero clipping) */}
       <div className="study-stepper-wrap">
         <div className="study-stepper" role="tablist" aria-label="Lesson Study Steps">
-          {STEPS.map(s => (
-            <button
-              key={s.id}
-              ref={el => { tabRefs.current[s.id] = el; }}
-              type="button"
-              role="tab"
-              aria-selected={activeStep === s.id}
-              className="study-step-tab"
-              onClick={() => goStep(s.id)}
-            >
-              <span>{s.num}.</span>
-              <span className="jp">{s.jp}</span>
-              <span>{s.label}</span>
-            </button>
-          ))}
+          {STEPS.map(s => {
+            const isStepVisited = lessonVisited.includes(s.id);
+            return (
+              <button
+                key={s.id}
+                ref={el => { tabRefs.current[s.id] = el; }}
+                type="button"
+                role="tab"
+                aria-selected={activeStep === s.id}
+                className="study-step-tab"
+                onClick={() => goStep(s.id)}
+              >
+                <span className="study-step-jp jp">
+                  {s.jp}
+                  {isStepVisited && <span className="step-done-dot" aria-hidden="true" />}
+                </span>
+                <span className="study-step-sub">{s.shortLabel}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -305,25 +404,28 @@ export default function LessonDetailPage({ level: propLevel }) {
       <div className="study-room-shell">
         <aside className="study-rail" aria-label="Lesson Study Navigation">
           <div style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', color: 'var(--faint)', letterSpacing: '0.06em' }}>
-            5-Step Self-Study
+            5-Step Self-Study ({lessonVisited.length}/5)
           </div>
           <div role="tablist" aria-orientation="vertical" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            {STEPS.map(s => (
-              <button
-                key={s.id}
-                type="button"
-                role="tab"
-                aria-selected={activeStep === s.id}
-                className="study-rail-item"
-                onClick={() => goStep(s.id)}
-              >
-                <span className="study-rail-num">{s.num}</span>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 800 }}>{s.label}</div>
-                  <div className="jp" style={{ fontSize: '11px', opacity: 0.78 }}>{s.jp}</div>
-                </div>
-              </button>
-            ))}
+            {STEPS.map(s => {
+              const isStepVisited = lessonVisited.includes(s.id);
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStep === s.id}
+                  className="study-rail-item"
+                  onClick={() => goStep(s.id)}
+                >
+                  <span className="study-rail-num">{isStepVisited && activeStep !== s.id ? '✓' : s.num}</span>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: '13px', fontWeight: 800 }}>{s.label}</div>
+                    <div className="jp" style={{ fontSize: '11px', opacity: 0.78 }}>{s.jp}</div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           {/* Quick Jump to Grammar Points when inside Step 2 */}
@@ -357,10 +459,13 @@ export default function LessonDetailPage({ level: propLevel }) {
         </aside>
 
         <main className="study-main-col">
-          {/* Study Helper Bar (Romaji & Meaning Toggles) */}
+          {/* Slim Inline Helper Row (Romaji & Myanmar Toggles) */}
           <div className="study-helper-bar">
-            <span style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)' }}>
-              Step {stepIndex + 1} of 5 · {STEPS[stepIndex]?.label} ({STEPS[stepIndex]?.jp})
+            <span className="study-step-meta">
+              <span>Step {stepIndex + 1}/5</span>
+              <span>·</span>
+              <span className="jp">{STEPS[stepIndex]?.jp}</span>
+              <span>({lessonVisited.length}/5 visited)</span>
             </span>
 
             <div className="study-toggle-group">
@@ -370,7 +475,8 @@ export default function LessonDetailPage({ level: propLevel }) {
                 onClick={() => setShowRomaji(r => !r)}
                 aria-pressed={showRomaji}
               >
-                Romaji: {showRomaji ? 'ON' : 'OFF'}
+                <span className="toggle-dot" aria-hidden="true" />
+                Romaji
               </button>
               <button
                 type="button"
@@ -381,7 +487,8 @@ export default function LessonDetailPage({ level: propLevel }) {
                 }}
                 aria-pressed={showMeaning}
               >
-                Meaning (MY): {showMeaning ? 'ON' : 'OFF'}
+                <span className="toggle-dot" aria-hidden="true" />
+                မြန်မာ
               </button>
             </div>
           </div>
@@ -453,6 +560,47 @@ export default function LessonDetailPage({ level: propLevel }) {
               {totalWordPages > 1 && (
                 <Pagination totalPages={totalWordPages} currentPage={wordPage} onPageChange={setWordPage} />
               )}
+
+              {/* PDF Reference Notes / Useful Charts (参考語彙と情報) */}
+              {referenceNotes.length > 0 && (
+                <section className="grammar-card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span className="study-soft-badge alt">📚 Reference</span>
+                    <h3 style={{ fontSize: '16px', fontWeight: 900, margin: 0 }}>
+                      参考語彙と情報 (Useful Charts &amp; Reference Notes)
+                    </h3>
+                  </div>
+
+                  {referenceNotes.map((refBlock, rIdx) => (
+                    <div key={rIdx} className="grammar-subrule">
+                      <div className="grammar-subrule-label">
+                        {refBlock.title}{showMeaning && refBlock.titleMy ? ` — ${refBlock.titleMy}` : ''}
+                      </div>
+                      {showMeaning && refBlock.noteMy && (
+                        <div className="grammar-subrule-text">{refBlock.noteMy}</div>
+                      )}
+                      {Array.isArray(refBlock.items) && refBlock.items.length > 0 && (
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))', gap: '6px' }}>
+                          {refBlock.items.map((item, iIdx) => (
+                            <div key={iIdx} className="grammar-example-row" style={{ padding: '8px 10px' }}>
+                              <div style={{ minWidth: 0, flex: 1 }}>
+                                <div className="jp ruby-text" style={{ fontSize: '14px', fontWeight: 800 }}>
+                                  <RubyText text={item.jp} reading={item.rd || ''} />
+                                </div>
+                                {showRomaji && item.rom && <div className="lesson-romaji">{item.rom}</div>}
+                                {showMeaning && item.my && (
+                                  <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{item.my}</div>
+                                )}
+                              </div>
+                              <AudioIconButton text={item.rd || item.jp} />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </section>
+              )}
             </div>
           )}
 
@@ -487,7 +635,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                     <section key={idx} id={`grammar-pt-${idx + 1}`} className="grammar-card">
                       {/* Header */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                        <span className="lesson-dir-badge">Point {ptNo}</span>
+                        <span className="study-soft-badge">Point {ptNo}</span>
                         <h3 className="jp" style={{ fontSize: '16.5px', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
                           {heading}
                         </h3>
@@ -612,6 +760,47 @@ export default function LessonDetailPage({ level: propLevel }) {
                   );
                 })
               )}
+
+              {/* PDF Reference Notes / Useful Charts (参考語彙と情報) */}
+              {referenceNotes.length > 0 && (
+                <section className="grammar-card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span className="study-soft-badge alt">📚 Reference</span>
+                    <h3 style={{ fontSize: '16px', fontWeight: 900, margin: 0 }}>
+                      参考語彙と情報 (Useful Charts &amp; Reference Notes)
+                    </h3>
+                  </div>
+
+                  {referenceNotes.map((refBlock, rIdx) => (
+                    <div key={rIdx} className="grammar-subrule">
+                      <div className="grammar-subrule-label">
+                        {refBlock.title}{showMeaning && refBlock.titleMy ? ` — ${refBlock.titleMy}` : ''}
+                      </div>
+                      {showMeaning && refBlock.noteMy && (
+                        <div className="grammar-subrule-text">{refBlock.noteMy}</div>
+                      )}
+                      {Array.isArray(refBlock.items) && refBlock.items.length > 0 && (
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))', gap: '6px' }}>
+                          {refBlock.items.map((item, iIdx) => (
+                            <div key={iIdx} className="grammar-example-row" style={{ padding: '8px 10px' }}>
+                              <div style={{ minWidth: 0, flex: 1 }}>
+                                <div className="jp ruby-text" style={{ fontSize: '14px', fontWeight: 800 }}>
+                                  <RubyText text={item.jp} reading={item.rd || ''} />
+                                </div>
+                                {showRomaji && item.rom && <div className="lesson-romaji">{item.rom}</div>}
+                                {showMeaning && item.my && (
+                                  <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{item.my}</div>
+                                )}
+                              </div>
+                              <AudioIconButton text={item.rd || item.jp} />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </section>
+              )}
             </div>
           )}
 
@@ -636,7 +825,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                       <div key={b.no} className="grammar-example-row" style={{ background: 'var(--bg-card-subtle)' }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                            <span className="lesson-dir-badge">Pattern {b.no}</span>
+                            <span className="study-soft-badge">Pattern {b.no}</span>
                             {b.pattern && <span className="word-tag" style={{ fontSize: '11px', fontWeight: 800 }}>{b.pattern}</span>}
                           </div>
                           <div className="jp ruby-text" style={{ fontSize: '16px', fontWeight: 800 }}>
@@ -717,6 +906,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                                 <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800 }}>
                                   <RubyText text={r.followUp.q} reading={r.followUp.qRd || ''} />
                                 </div>
+                                {showRomaji && r.followUp.qRom && <div className="lesson-romaji">{r.followUp.qRom}</div>}
                                 {showMeaning && r.followUp.qMy && (
                                   <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px' }}>{r.followUp.qMy}</div>
                                 )}
@@ -740,6 +930,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                                 <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800 }}>
                                   <RubyText text={r.followUp.a} reading={r.followUp.aRd || ''} />
                                 </div>
+                                {showRomaji && r.followUp.aRom && <div className="lesson-romaji">{r.followUp.aRom}</div>}
                                 {showMeaning && r.followUp.aMy && (
                                   <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px' }}>{r.followUp.aMy}</div>
                                 )}
@@ -762,20 +953,34 @@ export default function LessonDetailPage({ level: propLevel }) {
           {activeStep === 'dialogue' && (
             kaiwa ? (
               <div className="grammar-card">
-                <div>
-                  {(kaiwa.cd || kaiwa.page) && (
-                    <div style={{ display: 'flex', gap: '6px', marginBottom: '6px', flexWrap: 'wrap' }}>
-                      {kaiwa.cd && <span className="lesson-dir-badge">{kaiwa.cd}</span>}
-                      {kaiwa.page && <span className="word-tag">Textbook Page {kaiwa.page}</span>}
-                    </div>
-                  )}
-                  <h2 className="jp" style={{ fontSize: '17px', fontWeight: 900, margin: 0 }}>
-                    第{currentLessonNum}課 会話: {kaiwa.title}{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
-                  </h2>
-                  {showMeaning && (kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy) && (
-                    <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 0' }}>
-                      {kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy}
-                    </p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
+                  <div style={{ flex: '1 1 220px' }}>
+                    {(kaiwa.cd || kaiwa.page) && (
+                      <div style={{ display: 'flex', gap: '6px', marginBottom: '6px', flexWrap: 'wrap' }}>
+                        {kaiwa.cd && <span className="study-soft-badge neutral">{kaiwa.cd}</span>}
+                        {kaiwa.page && <span className="word-tag">Textbook P.{kaiwa.page}</span>}
+                      </div>
+                    )}
+                    <h2 className="jp" style={{ fontSize: '17px', fontWeight: 900, margin: 0 }}>
+                      第{currentLessonNum}課 会話: {kaiwa.title}{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
+                    </h2>
+                    {showMeaning && (kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy) && (
+                      <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 0' }}>
+                        {kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy}
+                      </p>
+                    )}
+                  </div>
+
+                  {Array.isArray(kaiwa.lines) && kaiwa.lines.length > 0 && (
+                    <button
+                      type="button"
+                      className={`study-toggle-pill ${playingLineIdx >= 0 ? 'active' : ''}`}
+                      onClick={playFullDialogue}
+                      style={{ padding: '7px 12px' }}
+                    >
+                      <span className="toggle-dot" aria-hidden="true" />
+                      {playingLineIdx >= 0 ? '⏹ Stop Audio' : '▶ Play Full Dialogue'}
+                    </button>
                   )}
                 </div>
 
@@ -791,15 +996,14 @@ export default function LessonDetailPage({ level: propLevel }) {
 
                 <div className="kaiwa-bubbles">
                   {(kaiwa.lines || []).map((line, lIdx) => (
-                    <div key={lIdx} className={`kaiwa-bubble ${lIdx % 2 === 1 ? 'alt' : ''}`}>
+                    <div
+                      key={lIdx}
+                      className={`kaiwa-bubble ${lIdx % 2 === 1 ? 'alt' : ''} ${playingLineIdx === lIdx ? 'speaking' : ''}`}
+                    >
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1, minWidth: 0 }}>
                         <span
-                          className="lesson-dir-badge"
-                          style={{
-                            background: line.role === 'A' ? 'var(--ink)' : line.role === 'B' ? '#334155' : 'var(--primary)',
-                            minWidth: '54px',
-                            justifyContent: 'center'
-                          }}
+                          className={`study-soft-badge ${line.role === 'A' ? 'neutral' : line.role === 'B' ? 'alt' : ''}`}
+                          style={{ minWidth: '52px', justifyContent: 'center' }}
                         >
                           {line.speaker}
                         </span>
@@ -969,7 +1173,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               onClick={() => prevStep && goStep(prevStep.id)}
               style={{ opacity: prevStep ? 1 : 0.45 }}
             >
-              {prevStep ? `← Step ${prevStep.num}: ${prevStep.label}` : '← Start of Lesson'}
+              {prevStep ? `← ${prevStep.shortLabel}` : '← Start'}
             </button>
 
             {nextStep ? (
@@ -978,7 +1182,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                 className="btn-primary"
                 onClick={() => goStep(nextStep.id)}
               >
-                Next: Step {nextStep.num} · {nextStep.label} →
+                Next: {nextStep.num}. {nextStep.label} →
               </button>
             ) : (
               <button

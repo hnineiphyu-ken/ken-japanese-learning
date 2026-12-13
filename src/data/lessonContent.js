@@ -1,6 +1,6 @@
 /**
  * Minna no Nihongo Shokyu 1 — Lessons Detailed Coursework
- * Lessons 1 through 10: Bunkei, Reibun, Kaiwa, and Grammar Points
+ * Lessons 1 through 25: Bunkei, Reibun, Kaiwa, and Grammar Points
  */
 
 export const LESSON_CONTENT = {
@@ -52,7 +52,9 @@ export const LESSON_CONTENT = {
         "qMy": "［သင်သည်］ မိုက်ခ်မေလာစံ ဖြစ်ပါသလား။",
         "a": "……はい、［わたしは］ マイク・ミラーです。",
         "aRd": "……はい、［わたしは］ まいく・みらーです。",
-        "aMy": "……ဟုတ်ကဲ့၊ ［ကျွန်တော်သည်］ မိုက်ခ်မေလာ ဖြစ်ပါသည်။"
+        "aMy": "……ဟုတ်ကဲ့၊ ［ကျွန်တော်သည်］ မိုက်ခ်မေလာ ဖြစ်ပါသည်။",
+        "qRom": "[Anata wa] Maiku Miraa-san desu ka.",
+        "aRom": "......Hai, [watashi wa] Maiku Miraa desu."
       },
       {
         "no": 2,
@@ -61,7 +63,9 @@ export const LESSON_CONTENT = {
         "qMy": "မေလာစံသည် ကျောင်းသား ဖြစ်ပါသလား။",
         "a": "……いいえ、［わたしは］ 学生じゃ ありません。",
         "aRd": "……いいえ、［わたしは］ がくせいじゃ ありません。",
-        "aMy": "……မဟုတ်ပါ၊ ［ကျွန်တော်သည်］ ကျောင်းသား မဟုတ်ပါ။"
+        "aMy": "……မဟုတ်ပါ၊ ［ကျွန်တော်သည်］ ကျောင်းသား မဟုတ်ပါ။",
+        "qRom": "Miraa-san wa gakusei desu ka.",
+        "aRom": "......Iie, [watashi wa] gakusei ja arimasen."
       },
       {
         "no": 3,
@@ -70,7 +74,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဝမ်စံသည် ဘဏ်ဝန်ထမ်း ဖြစ်ပါသလား။",
         "a": "……いいえ、［ワンさんは］ 銀行員じゃ ありません。医者です。",
         "aRd": "……いいえ、［わんさんは］ ぎんこういんじゃ ありません。いしゃです。",
-        "aMy": "……မဟုတ်ပါ၊ ［ဝမ်စံသည်］ ဘဏ်ဝန်ထမ်း မဟုတ်ပါ။ ဆရာဝန် ဖြစ်ပါသည်။"
+        "aMy": "……မဟုတ်ပါ၊ ［ဝမ်စံသည်］ ဘဏ်ဝန်ထမ်း မဟုတ်ပါ။ ဆရာဝန် ဖြစ်ပါသည်။",
+        "qRom": "Wan-san wa ginkouin desu ka.",
+        "aRom": "......Iie, [Wan-san wa] ginkouin ja arimasen. Isha desu."
       },
       {
         "no": 4,
@@ -79,7 +85,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဟိုပုဂ္ဂိုလ်သည် မည်သူ ဖြစ်ပါသလဲ။",
         "a": "……ワットさんです。さくら大学の 先生です。",
         "aRd": "……わっとさんです。さくらだいがくの せんせいです。",
-        "aMy": "……ဝပ်တ်စံ ဖြစ်ပါတယ်။ ဆာကူရာတက္ကသိုလ်မှ ဆရာတစ်ဦး ဖြစ်ပါတယ်။"
+        "aMy": "……ဝပ်တ်စံ ဖြစ်ပါတယ်။ ဆာကူရာတက္ကသိုလ်မှ ဆရာတစ်ဦး ဖြစ်ပါတယ်။",
+        "qRom": "Ano kata wa donata desu ka.",
+        "aRom": "......Watto-san desu. Sakura Daigaku no sensei desu."
       },
       {
         "no": 5,
@@ -95,8 +103,12 @@ export const LESSON_CONTENT = {
           "qMy": "ခါရီနာစံသည်လည်း ကုမ္ပဏီဝန်ထမ်း ဖြစ်ပါသလား။",
           "a": "……いいえ。［カリナさんは］ 学生です。",
           "aRd": "……いいえ。［かりなさんは］ がくせいです。",
-          "aMy": "……မဟုတ်ပါ။ ［ခါရီနာစံသည်］ ကျောင်းသူ ဖြစ်ပါတယ်။"
-        }
+          "aMy": "……မဟုတ်ပါ။ ［ခါရီနာစံသည်］ ကျောင်းသူ ဖြစ်ပါတယ်။",
+          "qRom": "Karina-san mo kaishain desu ka.",
+          "aRom": "......Iie. [Karina-san wa] gakusei desu."
+        },
+        "qRom": "Guputa-san wa kaishain desu ka.",
+        "aRom": "......Hai, kaishain desu."
       },
       {
         "no": 6,
@@ -105,7 +117,9 @@ export const LESSON_CONTENT = {
         "qMy": "ထရီဇာလေးသည် အသက် ဘယ်လောက်လဲ။",
         "a": "……９歳です。",
         "aRd": "……きゅうさいです。",
-        "aMy": "……၉ နှစ် ဖြစ်ပါတယ်။"
+        "aMy": "……၉ နှစ် ဖြစ်ပါတယ်။",
+        "qRom": "Tereeza-chan wa nansai desu ka.",
+        "aRom": "......Kyuusai desu."
       }
     ],
     "kaiwa": {
@@ -472,7 +486,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဒါဟာ ဘောပင် ဖြစ်ပါသလား။",
         "a": "……はい、そうです。",
         "aRd": "……はい、そうです。",
-        "aMy": "……ဟုတ်ကဲ့၊ ဟုတ်ပါတယ်။"
+        "aMy": "……ဟုတ်ကဲ့၊ ဟုတ်ပါတယ်။",
+        "qRom": "Kore wa boorupen desu ka.",
+        "aRom": "......Hai, sou desu."
       },
       {
         "no": 2,
@@ -481,7 +497,9 @@ export const LESSON_CONTENT = {
         "qMy": "အဲဒါဟာ လက်ဆွဲမှတ်စုစာအုပ် ဖြစ်ပါသလား။",
         "a": "……いいえ、スケジュール帳です。",
         "aRd": "……いいえ、すけじゅーるちょうです。",
-        "aMy": "……မဟုတ်ပါ၊ အစီအစဉ်မှတ်တမ်းစာအုပ် ဖြစ်ပါတယ်။"
+        "aMy": "……မဟုတ်ပါ၊ အစီအစဉ်မှတ်တမ်းစာအုပ် ဖြစ်ပါတယ်။",
+        "qRom": "Sore wa techou desu ka.",
+        "aRom": "......Iie, sukejuuruchou desu."
       },
       {
         "no": 3,
@@ -490,7 +508,9 @@ export const LESSON_CONTENT = {
         "qMy": "အဲဒါ ဘာလဲ။",
         "a": "……これは 名刺です。",
         "aRd": "……これは めいしです。",
-        "aMy": "……ဒါကတော့ လိပ်စာကတ် ဖြစ်ပါတယ်။"
+        "aMy": "……ဒါကတော့ လိပ်စာကတ် ဖြစ်ပါတယ်။",
+        "qRom": "Sore wa nan desu ka.",
+        "aRom": "......Kore wa meishi desu."
       },
       {
         "no": 4,
@@ -499,7 +519,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဒါဟာ 「၉」 လား、「၇」 လား။",
         "a": "……「9」です。",
         "aRd": "……「きゅう」です。",
-        "aMy": "……「၉」 ဖြစ်ပါတယ်။"
+        "aMy": "……「၉」 ဖြစ်ပါတယ်။",
+        "qRom": "Kore wa 'kyuu' desu ka, 'nana' desu ka.",
+        "aRom": "......'Kyuu' desu."
       },
       {
         "no": 5,
@@ -508,7 +530,9 @@ export const LESSON_CONTENT = {
         "qMy": "အဲဒါ ဘာမဂ္ဂဇင်းလဲ။",
         "a": "……自動車の 雑誌です。",
         "aRd": "……じどうしゃの ざっしです。",
-        "aMy": "……မော်တော်ကား မဂ္ဂဇင်း ဖြစ်ပါတယ်။"
+        "aMy": "……မော်တော်ကား မဂ္ဂဇင်း ဖြစ်ပါတယ်။",
+        "qRom": "Sore wa nan no zasshi desu ka.",
+        "aRom": "......Jidousha no zasshi desu."
       },
       {
         "no": 6,
@@ -517,7 +541,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဟိုးအရာဟာ ဘယ်သူ့ရဲ့ အိတ်လဲ။",
         "a": "……佐藤さんの かばんです。",
         "aRd": "……さとうさんの かばんです。",
-        "aMy": "……ဆာတိုးစံရဲ့ အိတ် ဖြစ်ပါတယ်။"
+        "aMy": "……ဆာတိုးစံရဲ့ အိတ် ဖြစ်ပါတယ်။",
+        "qRom": "Are wa dare no kaban desu ka.",
+        "aRom": "......Satou-san no kaban desu."
       },
       {
         "no": 7,
@@ -526,7 +552,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဒီထီးဟာ ခင်ဗျားရဲ့ဟာ ဖြစ်ပါသလား။",
         "a": "……いいえ、わたしのじゃ ありません。",
         "aRd": "……いいえ、わたしのじゃ ありません。",
-        "aMy": "……မဟုတ်ပါ၊ ကျွန်တော့်ဟာ မဟုတ်ပါ။"
+        "aMy": "……မဟုတ်ပါ၊ ကျွန်တော့်ဟာ မဟုတ်ပါ။",
+        "qRom": "Kono kasa wa anata no desu ka.",
+        "aRom": "......Iie, watashi no ja arimasen."
       }
     ],
     "kaiwa": {
@@ -763,7 +791,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဒီနေရာဟာ ရှင်းအိုဆာကာ ဖြစ်ပါသလား။",
         "a": "……はい、そうです。",
         "aRd": "……はい、そうです。",
-        "aMy": "……ဟုတ်ကဲ့၊ ဟုတ်ပါတယ်။"
+        "aMy": "……ဟုတ်ကဲ့၊ ဟုတ်ပါတယ်။",
+        "qRom": "Koko wa Shin-Oosaka desu ka.",
+        "aRom": "......Hai, sou desu."
       },
       {
         "no": 2,
@@ -772,7 +802,9 @@ export const LESSON_CONTENT = {
         "qMy": "အိမ်သာ ဘယ်မှာလဲခင်ဗျာ။",
         "a": "……あそこです。",
         "aRd": "……あそこです。",
-        "aMy": "……ဟိုဘက်မှာ ဖြစ်ပါတယ်။"
+        "aMy": "……ဟိုဘက်မှာ ဖြစ်ပါတယ်။",
+        "qRom": "Otearai wa doko desu ka.",
+        "aRom": "......Asoko desu."
       },
       {
         "no": 3,
@@ -781,7 +813,9 @@ export const LESSON_CONTENT = {
         "qMy": "ယာမာဒါစံ ဘယ်မှာလဲ။",
         "a": "……事務所です。",
         "aRd": "……じむしょです。",
-        "aMy": "……ရုံးခန်းမှာ ဖြစ်ပါတယ်။"
+        "aMy": "……ရုံးခန်းမှာ ဖြစ်ပါတယ်။",
+        "qRom": "Yamada-san wa doko desu ka.",
+        "aRom": "......Jimusho desu."
       },
       {
         "no": 4,
@@ -790,7 +824,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဓာတ်လှေကားက ဘယ်ဘက်မှာပါလဲခင်ဗျာ။",
         "a": "……あちらです。",
         "aRd": "……あちらです。",
-        "aMy": "……ဟိုဘက်မှာ ဖြစ်ပါတယ်ခင်ဗျာ။"
+        "aMy": "……ဟိုဘက်မှာ ဖြစ်ပါတယ်ခင်ဗျာ။",
+        "qRom": "Erebeetaa wa dochira desu ka.",
+        "aRom": "......Achira desu."
       },
       {
         "no": 5,
@@ -799,7 +835,9 @@ export const LESSON_CONTENT = {
         "qMy": "မွေးရပ်မြေ တိုင်းပြည်က ဘယ်တိုင်းပြည်ပါလဲခင်ဗျာ။",
         "a": "……アメリカです。",
         "aRd": "……あめりかです。",
-        "aMy": "……အမေရိက ဖြစ်ပါတယ်။"
+        "aMy": "……အမေရိက ဖြစ်ပါတယ်။",
+        "qRom": "Okuni wa dochira desu ka.",
+        "aRom": "......Amerika desu."
       },
       {
         "no": 6,
@@ -808,7 +846,9 @@ export const LESSON_CONTENT = {
         "qMy": "အဲဒါ ဘယ်နိုင်ငံထုတ် ဖိနပ်လဲ။",
         "a": "……イタリアの 靴です。",
         "aRd": "……いたりあの くつです。",
-        "aMy": "……အီတလီနိုင်ငံထုတ် ဖိနပ် ဖြစ်ပါတယ်။"
+        "aMy": "……အီတလီနိုင်ငံထုတ် ဖိနပ် ဖြစ်ပါတယ်။",
+        "qRom": "Sore wa doko no kutsu desu ka.",
+        "aRom": "......Itaria no kutsu desu."
       },
       {
         "no": 7,
@@ -817,7 +857,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဒီလက်ပတ်နာရီ ဘယ်လောက်လဲ။",
         "a": "……18,600円です。",
         "aRd": "……いっちまんはっせんろっぴゃくえんです。",
-        "aMy": "……၁၈,၆၀၀ ယန်း ဖြစ်ပါတယ်။"
+        "aMy": "……၁၈,၆၀၀ ယန်း ဖြစ်ပါတယ်။",
+        "qRom": "Kono tokei wa ikura desu ka.",
+        "aRom": "......Ichiman hassen roppyaku-en desu."
       }
     ],
     "kaiwa": {
@@ -1045,7 +1087,9 @@ export const LESSON_CONTENT = {
         "qMy": "အခု ဘယ်နှစ်နာရီလဲ။",
         "a": "……2時10分です。",
         "aRd": "……にじじゅっぷんです。",
-        "aMy": "……၂ နာရီ ၁၀ မိနစ် ဖြစ်ပါတယ်။"
+        "aMy": "……၂ နာရီ ၁၀ မိနစ် ဖြစ်ပါတယ်။",
+        "qRom": "Ima nanji desu ka.",
+        "aRom": "......Niji juppun desu."
       },
       {
         "no": 2,
@@ -1054,7 +1098,9 @@ export const LESSON_CONTENT = {
         "qMy": "နယူးယောက်မှာ အခု ဘယ်နှစ်နာရီလဲ။",
         "a": "……午前 0時10分です。",
         "aRd": "……ごぜん れいじじゅっぷんです。",
-        "aMy": "……မနက် ၀ နာရီ ၁၀ မိနစ် ဖြစ်ပါတယ်။"
+        "aMy": "……မနက် ၀ နာရီ ၁၀ မိနစ် ဖြစ်ပါတယ်။",
+        "qRom": "Nyuuyooku wa ima nanji desu ka.",
+        "aRom": "......Gozen reiji juppun desu."
       },
       {
         "no": 3,
@@ -1063,7 +1109,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဘဏ်က ဘယ်အချိန်ကနေ ဘယ်အချိန်ထိလဲ။",
         "a": "……9時から 3時までです。休みは 土曜日と 日曜日です。",
         "aRd": "……くじから さんじまでです。やすみは どようびと にちようびです。",
-        "aMy": "……၉ နာရီကနေ ၃ နာရီထိ ဖြစ်ပါတယ်။ ပိတ်ရက်ကတော့ စနေနေ့နဲ့ တနင်္ဂနွေနေ့ ဖြစ်ပါတယ်။"
+        "aMy": "……၉ နာရီကနေ ၃ နာရီထိ ဖြစ်ပါတယ်။ ပိတ်ရက်ကတော့ စနေနေ့နဲ့ တနင်္ဂနွေနေ့ ဖြစ်ပါတယ်။",
+        "qRom": "Ginkou wa nanji kara nanji made desu ka.",
+        "aRom": "......Kuji kara sanji made desu. Yasumi wa doyoubi to nichiyoubi desu."
       },
       {
         "no": 4,
@@ -1072,7 +1120,9 @@ export const LESSON_CONTENT = {
         "qMy": "ညတိုင်း ဘယ်နှစ်နာရီမှာ အိပ်ပါသလဲ။",
         "a": "……11時に 寝ます。",
         "aRd": "……じゅういちじに ねます。",
-        "aMy": "……၁၁ နာရီမှာ အိပ်ပါတယ်။"
+        "aMy": "……၁၁ နာရီမှာ အိပ်ပါတယ်။",
+        "qRom": "Maiban nanji ni nemasu ka.",
+        "aRom": "......Juuichiji ni nemasu."
       },
       {
         "no": 5,
@@ -1081,7 +1131,9 @@ export const LESSON_CONTENT = {
         "qMy": "မနေ့က စာလေ့လာခဲ့ပါသလား။",
         "a": "……いいえ、勉強しませんでした。",
         "aRd": "……いいえ、べんきょうしませんでした。",
-        "aMy": "……မဟုတ်ပါ၊ စာမလေ့လာခဲ့ပါ။"
+        "aMy": "……မဟုတ်ပါ၊ စာမလေ့လာခဲ့ပါ။",
+        "qRom": "Kinou benkyou shimashita ka.",
+        "aRom": "......Iie, benkyou shimasen deshita."
       },
       {
         "no": 6,
@@ -1090,7 +1142,9 @@ export const LESSON_CONTENT = {
         "qMy": "ကုမ္ပဏီရဲ့ ဖုန်းနံပါတ် ဘယ်လောက်လဲခင်ဗျာ။",
         "a": "……342の 6813です。",
         "aRd": "……さんよんにの ろくはちいちさんです。",
-        "aMy": "……၃၄၂-၆၈၁၃ ဖြစ်ပါတယ်။"
+        "aMy": "……၃၄၂-၆၈၁၃ ဖြစ်ပါတယ်။",
+        "qRom": "Kaisha no denwa bangou wa nanban desu ka.",
+        "aRom": "......San-yon-ni no roku-hachi-ichi-san desu."
       }
     ],
     "kaiwa": {
@@ -1302,7 +1356,9 @@ export const LESSON_CONTENT = {
         "qMy": "မနက်ဖြန် ဘယ်ကို သွားမလဲ။",
         "a": "……奈良へ 行きます。",
         "aRd": "……ならへ いきます。",
-        "aMy": "……နာရာသို့ သွားပါမည်။"
+        "aMy": "……နာရာသို့ သွားပါမည်။",
+        "qRom": "Ashita doko e ikimasu ka.",
+        "aRom": "......Nara e ikimasu."
       },
       {
         "no": 2,
@@ -1311,7 +1367,9 @@ export const LESSON_CONTENT = {
         "qMy": "တနင်္ဂနွေနေ့က ဘယ်ကို သွားခဲ့သလဲ။",
         "a": "……どこ［へ］も 行きませんでした。",
         "aRd": "……どこ［へ］も いきませんでした。",
-        "aMy": "……ဘယ်ကိုမှ မသွားခဲ့ပါ။"
+        "aMy": "……ဘယ်ကိုမှ မသွားခဲ့ပါ။",
+        "qRom": "Nichiyoubi doko e ikimashita ka.",
+        "aRom": "......Doko [e] mo ikimasen deshita."
       },
       {
         "no": 3,
@@ -1320,7 +1378,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဘာနဲ့ တိုကျိုကို သွားမလဲ။",
         "a": "……新幹線で 行きます。",
         "aRd": "……しんかんせんで いきます。",
-        "aMy": "……ကျည်ဆန်ရထား (Shinkansen) ဖြင့် သွားပါမည်။"
+        "aMy": "……ကျည်ဆန်ရထား (Shinkansen) ဖြင့် သွားပါမည်။",
+        "qRom": "Nan de Toukyou e ikimasu ka.",
+        "aRom": "......Shinkansen de ikimasu."
       },
       {
         "no": 4,
@@ -1329,7 +1389,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဘယ်သူနဲ့အတူ တိုကျိုကို သွားမလဲ။",
         "a": "……山田さんと 行きます。",
         "aRd": "……やまださんと いきます。",
-        "aMy": "……ယာမာဒါစံနဲ့ သွားပါမည်။"
+        "aMy": "……ယာမာဒါစံနဲ့ သွားပါမည်။",
+        "qRom": "Dare to Toukyou e ikimasu ka.",
+        "aRom": "......Yamada-san to ikimasu."
       },
       {
         "no": 5,
@@ -1338,7 +1400,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဘယ်တုန်းက ဂျပန်ကို ရောက်လာခဲ့ပါသလဲ။",
         "a": "……3月25日に 来ました。",
         "aRd": "……さんがつにじゅうごにちに きました。",
-        "aMy": "……မတ်လ ၂၅ ရက်နေ့မှာ လာခဲ့ပါတယ်။"
+        "aMy": "……မတ်လ ၂၅ ရက်နေ့မှာ လာခဲ့ပါတယ်။",
+        "qRom": "Itsu Nihon e kimashita ka.",
+        "aRom": "......Sangatsu nijuugonichi ni kimashita."
       },
       {
         "no": 6,
@@ -1347,7 +1411,9 @@ export const LESSON_CONTENT = {
         "qMy": "မွေးနေ့က ဘယ်တော့လဲ။",
         "a": "……6月13日です。",
         "aRd": "……ろくがつじゅうさんにちです。",
-        "aMy": "……ဇွန်လ ၁၃ ရက်နေ့ ဖြစ်ပါတယ်။"
+        "aMy": "……ဇွန်လ ၁၃ ရက်နေ့ ဖြစ်ပါတယ်။",
+        "qRom": "Tanjoubi wa itsu desu ka.",
+        "aRom": "......Rokugatsu juusannichi desu."
       }
     ],
     "kaiwa": {
@@ -1600,7 +1666,9 @@ export const LESSON_CONTENT = {
         "qMy": "အရက် သောက်ပါသလား။",
         "a": "……いいえ、飲みません。",
         "aRd": "……いいえ、のみません。",
-        "aMy": "……မဟုတ်ပါ၊ မသောက်ပါ။"
+        "aMy": "……မဟုတ်ပါ၊ မသောက်ပါ။",
+        "qRom": "Osake o nomimasu ka.",
+        "aRom": "......Iie, nomimasen."
       },
       {
         "no": 2,
@@ -1609,7 +1677,9 @@ export const LESSON_CONTENT = {
         "qMy": "မနက်တိုင်း ဘာစားလေ့ရှိသလဲ။",
         "a": "……パンと 卵を 食べます。",
         "aRd": "……ぱんと たまごを たべます。",
-        "aMy": "……ပေါင်မုန့်နဲ့ ကြက်ဥ စားပါတယ်။"
+        "aMy": "……ပေါင်မုန့်နဲ့ ကြက်ဥ စားပါတယ်။",
+        "qRom": "Maiasa nani o tabemasu ka.",
+        "aRom": "......Pan to tamago o tabemasu."
       },
       {
         "no": 3,
@@ -1618,7 +1688,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဒီနေ့မနက် ဘာစားခဲ့သလဲ။",
         "a": "……何も 食べませんでした。",
         "aRd": "……なにも たべませんでした。",
-        "aMy": "……ဘာမှ မစားခဲ့ပါ။"
+        "aMy": "……ဘာမှ မစားခဲ့ပါ။",
+        "qRom": "Kesa nani o tabemashita ka.",
+        "aRom": "......Nani mo tabemasen deshita."
       },
       {
         "no": 4,
@@ -1627,7 +1699,9 @@ export const LESSON_CONTENT = {
         "qMy": "စနေနေ့က ဘာလုပ်ခဲ့သလဲ။",
         "a": "……日本語を 勉強しました。それから 友達と 映画を 見ました。",
         "aRd": "……にほんごを べんきょうしました。それから ともだちと えいがを みました。",
-        "aMy": "……ဂျပန်စာ လေ့လာခဲ့ပါတယ်။ ပြီးတော့ သူငယ်ချင်းနဲ့ ရုပ်ရှင်ကြည့်ခဲ့ပါတယ်။"
+        "aMy": "……ဂျပန်စာ လေ့လာခဲ့ပါတယ်။ ပြီးတော့ သူငယ်ချင်းနဲ့ ရုပ်ရှင်ကြည့်ခဲ့ပါတယ်။",
+        "qRom": "Doyoubi nani o shimashita ka.",
+        "aRom": "......Nihongo o benkyou shimashita. Sorekara tomodachi to eiga o mimashita."
       },
       {
         "no": 5,
@@ -1636,7 +1710,9 @@ export const LESSON_CONTENT = {
         "qMy": "အဲဒီအိတ်ကို ဘယ်မှာ ဝယ်ခဲ့သလဲ။",
         "a": "……メキシコで 買いました。",
         "aRd": "……めきしこで かいました。",
-        "aMy": "……မက္ကဆီကိုမှာ ဝယ်ခဲ့ပါတယ်။"
+        "aMy": "……မက္ကဆီကိုမှာ ဝယ်ခဲ့ပါတယ်။",
+        "qRom": "Doko de sono kaban o kaimashita ka.",
+        "aRom": "......Mekishiko de kaimashita."
       },
       {
         "no": 6,
@@ -1645,7 +1721,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဘီယာ အတူတူ မသောက်ကြဘူးလား။",
         "a": "……ええ、飲みましょう。",
         "aRd": "……ええ、のみましょう。",
-        "aMy": "……ဟုတ်ကဲ့၊ သောက်ကြရအောင်။"
+        "aMy": "……ဟုတ်ကဲ့၊ သောက်ကြရအောင်။",
+        "qRom": "Issho ni biiru o nomimasen ka.",
+        "aRom": "......Ee, nomimashou."
       }
     ],
     "kaiwa": {
@@ -1859,7 +1937,9 @@ export const LESSON_CONTENT = {
         "qMy": "တီဗီဖြင့် ဂျပန်စာ လေ့လာခဲ့ပါသလား။",
         "a": "……いいえ、ラジオで 勉強しました。",
         "aRd": "……いいえ、らじおで べんきょうしました。",
-        "aMy": "……မဟုတ်ပါ၊ ရေဒီယိုဖြင့် လေ့လာခဲ့ပါတယ်။"
+        "aMy": "……မဟုတ်ပါ၊ ရေဒီယိုဖြင့် လေ့လာခဲ့ပါတယ်။",
+        "qRom": "Terebi de Nihongo o benkyou shimashita ka.",
+        "aRom": "......Iie, rajio de benkyou shimashita."
       },
       {
         "no": 2,
@@ -1868,7 +1948,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဂျပန်ဘာသာဖြင့် အစီရင်ခံစာ ရေးပါသလား။",
         "a": "……いいえ、英語で 書きます。",
         "aRd": "……いいえ、えいごで かきます。",
-        "aMy": "……မဟုတ်ပါ၊ အင်္ဂလိပ်ဘာသာဖြင့် ရေးပါတယ်။"
+        "aMy": "……မဟုတ်ပါ၊ အင်္ဂလိပ်ဘာသာဖြင့် ရေးပါတယ်။",
+        "qRom": "Nihongo de repooto o kakimasu ka.",
+        "aRom": "......Iie, eigo de kakimasu."
       },
       {
         "no": 3,
@@ -1877,7 +1959,9 @@ export const LESSON_CONTENT = {
         "qMy": "「Goodbye」သည် ဂျပန်ဘာသာဖြင့် ဘာလဲ။",
         "a": "……「さようなら」です。",
         "aRd": "……「さようなら」です。",
-        "aMy": "……「ဆာယိုနာရာ」 ဖြစ်ပါတယ်။"
+        "aMy": "……「ဆာယိုနာရာ」 ဖြစ်ပါတယ်။",
+        "qRom": "'Goodbye' wa Nihongo de nan desu ka.",
+        "aRom": "......'Sayounara' desu."
       },
       {
         "no": 4,
@@ -1886,7 +1970,9 @@ export const LESSON_CONTENT = {
         "qMy": "ဘယ်သူ့ကို ခရစ္စမတ်လက်ဆောင် ပေးမှာလဲ။",
         "a": "……家族に あげます。",
         "aRd": "……かぞくに あげます。",
-        "aMy": "……မိသားစုကို ပေးပါမည်။"
+        "aMy": "……မိသားစုကို ပေးပါမည်။",
+        "qRom": "Dare ni kurisumasu purezento o agemasu ka.",
+        "aRom": "......Kazoku ni agemasu."
       },
       {
         "no": 5,
@@ -1895,7 +1981,9 @@ export const LESSON_CONTENT = {
         "qMy": "အဲဒါ ဘာလဲ။",
         "a": "……手帳です。山田さんに もらいました。",
         "aRd": "……てちょうです。やまださんに もらいました。",
-        "aMy": "……မှတ်စုစာအုပ်ပါ။ ယာမာဒါစံထံမှ လက်ခံရရှိခဲ့တာပါ။"
+        "aMy": "……မှတ်စုစာအုပ်ပါ။ ယာမာဒါစံထံမှ လက်ခံရရှိခဲ့တာပါ။",
+        "qRom": "Sore wa nan desu ka.",
+        "aRom": "......Techou desu. Yamada-san ni moraimashita."
       },
       {
         "no": 6,
@@ -1905,7 +1993,9 @@ export const LESSON_CONTENT = {
         "a": "……はい、もう 行きました。",
         "altA": "……いいえ、まだです。",
         "aRd": "……はい、もう いきました。",
-        "aMy": "……ဟုတ်ကဲ့၊ သွားပြီးပါပြီ။ (သို့မဟုတ်: ဟင့်အင်း၊ မသွားရသေးပါဘူး။)"
+        "aMy": "……ဟုတ်ကဲ့၊ သွားပြီးပါပြီ။ (သို့မဟုတ်: ဟင့်အင်း၊ မသွားရသေးပါဘူး။)",
+        "qRom": "Mou Kyouto e ikimashita ka.",
+        "aRom": "......Hai, mou ikimashita."
       }
     ],
     "kaiwa": {
@@ -3124,8 +3214,7 @@ export const LESSON_CONTENT = {
         ]
       }
     ]
-  }
-,
+  },
   "11": {
     "bunkei": [
       {
@@ -3848,8 +3937,7 @@ export const LESSON_CONTENT = {
         ]
       }
     ]
-  }
-,
+  },
   "14": {
     "bunkei": [
       {
@@ -4482,8 +4570,7 @@ export const LESSON_CONTENT = {
         ]
       }
     ]
-  }
-,
+  },
   "17": {
     "bunkei": [
       {
@@ -5104,8 +5191,7 @@ export const LESSON_CONTENT = {
         ]
       }
     ]
-  }
-,
+  },
   "20": {
     "bunkei": [
       {
@@ -5617,8 +5703,7 @@ export const LESSON_CONTENT = {
         ]
       }
     ]
-  }
-,
+  },
   "23": {
     "bunkei": [
       {

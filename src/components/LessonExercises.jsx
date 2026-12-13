@@ -147,6 +147,25 @@ function normalizeMondai(rawList) {
   });
 }
 
+function normalizeToken(val) {
+  return String(val || '').replace(/\s+/g, ' ').trim();
+}
+
+function isOptionCorrect(opt, item) {
+  const cleanOpt = normalizeToken(opt);
+  const cleanAns = normalizeToken(item?.answerText);
+  if (!cleanOpt || !cleanAns) return false;
+  if (cleanOpt === cleanAns) return true;
+  // Support answers that prefix/suffix the chosen option like "は (Topic)"
+  const firstWord = cleanAns.split(/[（(\s]/)[0];
+  return Boolean(firstWord && firstWord === cleanOpt);
+}
+
+function hasDeterministicMatch(item) {
+  if (!Array.isArray(item?.options) || item.options.length < 2) return false;
+  return item.options.some(opt => isOptionCorrect(opt, item));
+}
+
 function SmallAudioButton({ text }) {
   if (!text) return null;
   return (
@@ -173,12 +192,14 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
   const [selectedDialogueIdx, setSelectedDialogueIdx] = useState('all');
   const [selectedMondaiIdx, setSelectedMondaiIdx] = useState(0);
   const [revealedKeys, setRevealedKeys] = useState({});
+  const [selectedChoices, setSelectedChoices] = useState({});
 
   useEffect(() => {
     setSelectedDrillIdx(0);
     setSelectedDialogueIdx('all');
     setSelectedMondaiIdx(0);
     setRevealedKeys({});
+    setSelectedChoices({});
   }, [lessonNum]);
 
   useEffect(() => {
@@ -256,19 +277,37 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
     );
   }
 
+  function chooseMondaiOption(key, value) {
+    setSelectedChoices(prev => ({ ...prev, [key]: value }));
+    setRevealedKeys(prev => ({ ...prev, [key]: true }));
+  }
+
+  function resetMondaiCard(prefix, count) {
+    setSelectedChoices(prev => {
+      const next = { ...prev };
+      for (let i = 1; i <= count; i++) delete next[`${prefix}-${i}`];
+      return next;
+    });
+    setRevealedKeys(prev => {
+      const next = { ...prev };
+      for (let i = 1; i <= count; i++) delete next[`${prefix}-${i}`];
+      return next;
+    });
+  }
+
   const activeDrill = renshuuB[selectedDrillIdx] || renshuuB[0];
   const activeMondai = mondai[selectedMondaiIdx] || mondai[0];
 
   const subTabs = [
-    { id: 'renshuuA', label: `A · Patterns (${renshuuA.length})` },
-    { id: 'renshuuB', label: `B · Drills (${renshuuB.length})` },
-    { id: 'renshuuC', label: `C · Speak (${renshuuC.length})` },
-    { id: 'mondai', label: `問題 · Review (${mondai.length})` },
+    { id: 'renshuuA', title: '練習 A', sub: `Patterns (${renshuuA.length})` },
+    { id: 'renshuuB', title: '練習 B', sub: `Drills (${renshuuB.length})` },
+    { id: 'renshuuC', title: '練習 C', sub: `Speak (${renshuuC.length})` },
+    { id: 'mondai', title: '問題', sub: `Mondai (${mondai.length})` },
   ];
 
   return (
     <div>
-      {/* Clean 4-Pill Switcher (No Nested Selects) */}
+      {/* Compact 4-Column Exercise Switcher (Mobile-friendly) */}
       <div className="ex-pill-bar" role="tablist" aria-label="Exercise Parts">
         {subTabs.map(t => (
           <button
@@ -279,7 +318,8 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
             className="ex-pill-btn"
             onClick={() => setActiveSubTab(t.id)}
           >
-            {t.label}
+            <span className="ex-pill-title jp">{t.title}</span>
+            <span className="ex-pill-sub">{t.sub}</span>
           </button>
         ))}
       </div>
@@ -290,7 +330,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
           {renshuuA.map((item, idx) => (
             <div key={`${item.id}-${idx}`} className="grammar-card">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span className="lesson-dir-badge">A-{idx + 1}</span>
+                <span className="study-soft-badge">A-{idx + 1}</span>
                 <span className="jp" style={{ fontSize: '16px', fontWeight: 800, color: 'var(--ink)' }}>
                   {item.pattern}
                 </span>
@@ -518,7 +558,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
             .map(item => (
               <div key={item.no} className="grammar-card">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <span className="lesson-dir-badge">Dialogue {item.no}</span>
+                  <span className="study-soft-badge">Dialogue {item.no}</span>
                   <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink)' }}>{item.title}</span>
                 </div>
                 {showMeaning && item.descMy && (
@@ -529,7 +569,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                   {item.dialogue.map((ln, lIdx) => (
                     <div key={lIdx} className={`kaiwa-bubble ${lIdx % 2 === 1 ? 'alt' : ''}`}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1 }}>
-                        <span className="lesson-dir-badge" style={{ background: lIdx % 2 === 0 ? 'var(--ink)' : 'var(--muted)' }}>
+                        <span className={`study-soft-badge ${lIdx % 2 === 0 ? 'neutral' : 'alt'}`}>
                           {ln.speaker}
                         </span>
                         <div style={{ flex: 1 }}>
@@ -620,9 +660,9 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                     <button
                       type="button"
                       className="ex-num-chip"
-                      onClick={() => setBatchReveal(`M${activeMondai.no}`, activeMondai.items.length, false)}
+                      onClick={() => resetMondaiCard(`M${activeMondai.no}`, activeMondai.items.length)}
                     >
-                      Hide
+                      Reset
                     </button>
                   </div>
                 )}
@@ -650,6 +690,9 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
               {activeMondai.items.map((it, idx) => {
                 const key = `M${activeMondai.no}-${idx + 1}`;
                 const isRevealed = Boolean(revealedKeys[key]);
+                const picked = selectedChoices[key];
+                const interactiveMcq = hasDeterministicMatch(it);
+                const interactiveTf = typeof it.isCorrect === 'boolean' && it.options.length === 0;
 
                 return (
                   <div key={key} style={{ border: '1px solid var(--line-soft)', borderRadius: '10px', padding: '12px' }}>
@@ -669,17 +712,74 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                         {showMeaning && it.meaning && (
                           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>{it.meaning}</div>
                         )}
+
+                        {/* Interactive Multiple Choice Options */}
                         {it.options.length > 0 && (
-                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
-                            {it.options.map((opt, oIdx) => (
-                              <span key={oIdx} className="word-tag" style={{ fontSize: '12px' }}>{opt}</span>
-                            ))}
+                          <div className="mondai-opts-row">
+                            {it.options.map((opt, oIdx) => {
+                              if (!interactiveMcq) {
+                                return (
+                                  <span key={oIdx} className="word-tag" style={{ fontSize: '12px' }}>{opt}</span>
+                                );
+                              }
+                              const isPicked = picked === opt;
+                              const isRight = isOptionCorrect(opt, it);
+                              let cls = 'mondai-opt-btn jp';
+                              if (picked) {
+                                if (isPicked && isRight) cls += ' selected-correct';
+                                else if (isPicked && !isRight) cls += ' selected-wrong';
+                                else if (isRight) cls += ' reveal-correct';
+                              } else if (isRevealed && isRight) {
+                                cls += ' reveal-correct';
+                              }
+                              return (
+                                <button
+                                  key={oIdx}
+                                  type="button"
+                                  className={cls}
+                                  onClick={() => chooseMondaiOption(key, opt)}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {/* Interactive True (◯) / False (✕) Quick Check */}
+                        {interactiveTf && (
+                          <div className="mondai-opts-row">
+                            {[
+                              { val: true, label: '◯ မှန် (True)' },
+                              { val: false, label: '✕ မှား (False)' },
+                            ].map(btn => {
+                              const isPicked = picked === btn.val;
+                              const isRight = it.isCorrect === btn.val;
+                              let cls = 'mondai-opt-btn';
+                              if (typeof picked === 'boolean') {
+                                if (isPicked && isRight) cls += ' selected-correct';
+                                else if (isPicked && !isRight) cls += ' selected-wrong';
+                                else if (isRight) cls += ' reveal-correct';
+                              } else if (isRevealed && isRight) {
+                                cls += ' reveal-correct';
+                              }
+                              return (
+                                <button
+                                  key={String(btn.val)}
+                                  type="button"
+                                  className={cls}
+                                  onClick={() => chooseMondaiOption(key, btn.val)}
+                                >
+                                  {btn.label}
+                                </button>
+                              );
+                            })}
                           </div>
                         )}
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <SmallAudioButton text={it.promptRd} />
+                        <SmallAudioButton text={it.promptRd || it.prompt} />
                         {(it.answerText || it.explanation) && (
                           <button
                             type="button"
@@ -703,6 +803,20 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                           borderLeft: `4px solid ${typeof it.isCorrect === 'boolean' ? (it.isCorrect ? 'var(--ok)' : 'var(--bad)') : 'var(--ink)'}`
                         }}
                       >
+                        {picked !== undefined && (interactiveMcq || interactiveTf) && (
+                          <div
+                            style={{
+                              fontSize: '12px',
+                              fontWeight: 900,
+                              marginBottom: '4px',
+                              color: (interactiveTf ? picked === it.isCorrect : isOptionCorrect(picked, it)) ? 'var(--ok)' : 'var(--bad)'
+                            }}
+                          >
+                            {(interactiveTf ? picked === it.isCorrect : isOptionCorrect(picked, it))
+                              ? '✓ မှန်ပါသည်!'
+                              : '✕ မမှန်သေးပါ — အဖြေမှန်ကို ကြည့်ပါ'}
+                          </div>
+                        )}
                         {it.answerText && (
                           <div className="jp ruby-text" style={{ fontWeight: 900, fontSize: '14.5px', color: typeof it.isCorrect === 'boolean' ? (it.isCorrect ? 'var(--ok)' : 'var(--bad)') : 'var(--ink)' }}>
                             <RubyText text={it.answerText} reading={it.answerRd} />
