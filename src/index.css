@@ -2793,6 +2793,51 @@ rt {
   color: var(--bad);
 }
 
+/* Collapsible Character Profiles */
+.char-profiles-details {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.char-profiles-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.char-profiles-summary::-webkit-details-marker {
+  display: none;
+}
+
+.char-profiles-chevron::after {
+  content: "Show ▾";
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 11.5px;
+}
+
+.char-profiles-details[open] .char-profiles-chevron::after {
+  content: "Hide ▴";
+  color: var(--muted);
+}
+
+.char-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
 /* Bottom Step Footer */
 .study-step-footer {
   display: flex;

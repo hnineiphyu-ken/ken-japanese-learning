@@ -382,11 +382,12 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
       {activeSubTab === 'renshuuB' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {characters.length > 0 && (
-            <div className="grammar-card" style={{ padding: '14px 16px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase' }}>
-                Character Profiles (ဇာတ်ကောင်များ)
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}>
+            <details key={`chars-${lessonNum}`} className="char-profiles-details">
+              <summary className="char-profiles-summary">
+                <span>👥 Character Profiles (ဇာတ်ကောင်များ · {characters.length})</span>
+                <span className="char-profiles-chevron" aria-hidden="true" />
+              </summary>
+              <div className="char-profiles-grid">
                 {characters.map(c => (
                   <div
                     key={c.id || c.name}
@@ -403,7 +404,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           )}
 
           {renshuuB.length > 1 && (
