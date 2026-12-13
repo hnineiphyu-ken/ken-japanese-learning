@@ -1673,6 +1673,10 @@ rt {
   flex-grow: 1;
 }
 
+.track-mobile-meta {
+  display: none;
+}
+
 .track-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1810,6 +1814,27 @@ rt {
   white-space: nowrap;
 }
 
+/* Mobile Highlights Toggle */
+.portal-highlights-toggle-row {
+  display: none;
+}
+
+.portal-highlights-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
 /* Architecture Highlights Strip */
 .portal-highlights-strip {
   display: grid;
@@ -1849,21 +1874,34 @@ rt {
 
 /* Mobile & Tablet Responsive Adjustments */
 @media (max-width: 768px) {
+  .landing-page-container {
+    padding: 16px 14px 32px;
+    gap: 16px;
+  }
   .portal-tracks-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .portal-highlights-toggle-row {
+    display: block;
   }
   .portal-highlights-strip {
+    display: none;
     grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: -6px;
+  }
+  .portal-highlights-strip.mobile-open {
+    display: grid;
   }
   .portal-title {
-    font-size: 24px;
+    font-size: 22px;
   }
   .portal-hero {
-    padding: 26px 18px 22px;
+    padding: 20px 16px 18px;
   }
   .portal-roadmap-card {
-    flex-direction: column;
-    align-items: flex-start;
+    padding: 12px 14px;
     gap: 10px;
   }
   .portal-indicator-pill {
@@ -1881,14 +1919,127 @@ rt {
   .header-portal-btn {
     padding: 6px 10px;
   }
+  .landing-page-container {
+    padding: 12px 12px 26px;
+    gap: 12px;
+  }
+  .portal-hero {
+    text-align: left;
+    padding: 14px 14px 12px;
+    border-radius: var(--radius-md);
+  }
+  .portal-kanji-tag {
+    font-size: 10px;
+    padding: 3px 9px;
+    margin-bottom: 6px;
+  }
+  .portal-title {
+    font-size: 18px;
+    margin-bottom: 0;
+    line-height: 1.3;
+  }
+  .portal-desc {
+    display: none;
+  }
+  .portal-tracks-section {
+    gap: 10px;
+  }
+  .section-title-label {
+    font-size: 11px;
+  }
+  .portal-track-card {
+    padding: 15px 14px;
+    border-width: 1.5px;
+    border-radius: var(--radius-md);
+  }
+  .portal-watermark {
+    display: none;
+  }
+  .card-header-row {
+    margin-bottom: 8px;
+  }
+  .track-card-title {
+    font-size: 18px;
+  }
+  .track-card-subtitle {
+    margin-bottom: 10px;
+  }
+  .track-card-desc,
+  .track-stats-grid {
+    display: none;
+  }
+  .track-mobile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .track-meta-chip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    padding: 3px 8px;
+  }
+  .portal-enter-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .track-quick-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .quick-chip {
+    text-align: center;
+    padding: 6px 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .portal-roadmap-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+  }
+  .roadmap-left {
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+  }
+  .roadmap-left > div {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .roadmap-pill {
+    font-size: 10px;
+    padding: 3px 8px;
+    flex-shrink: 0;
+  }
+  .roadmap-title {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .roadmap-sub {
+    display: none;
+  }
+  .roadmap-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
 }
 
 @media (max-width: 480px) {
   .portal-title {
-    font-size: 21px;
-  }
-  .track-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    font-size: 17px;
   }
 }
 
