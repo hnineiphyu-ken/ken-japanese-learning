@@ -137,7 +137,7 @@ export default function LessonsPage({ level: propLevel }) {
         {filteredLessons.map(meta => {
           const count = wordsByLesson[meta.l] || 0;
           const isDone = completed.includes(meta.l);
-          const hasPdfGuide = !isN4;
+          const hasPdfGuide = true;
 
           return (
             <Link
