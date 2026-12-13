@@ -16,7 +16,7 @@ const STEPS = [
   { id: 'grammar', num: 2, jp: '文法', label: 'Grammar', shortLabel: 'Grammar' },
   { id: 'examples', num: 3, jp: '例文', label: 'Examples', shortLabel: 'Rei' },
   { id: 'dialogue', num: 4, jp: '会話', label: 'Dialogue', shortLabel: 'Kaiwa' },
-  { id: 'practice', num: 5, jp: '練習', label: 'Practice・問題', shortLabel: '問題' },
+  { id: 'practice', num: 5, jp: '練習', label: 'Practice・問題', shortLabel: 'Practice' },
 ];
 
 const STEPS_PROGRESS_KEY = 'ken_jp_lesson_steps_v1';
