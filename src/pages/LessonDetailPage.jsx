@@ -996,7 +996,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                       </div>
                     )}
                     <h2 className="jp ruby-text" style={{ fontSize: '17px', fontWeight: 900, margin: 0 }}>
-                      第{currentLessonNum}課 会話: <RubyText text={kaiwa.title} />{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
+                      第{currentLessonNum}課 会話: <RubyText text={kaiwa.title} reading={kaiwa.titleRd || ''} />{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
                     </h2>
                     {showMeaning && (kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy) && (
                       <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 0' }}>
@@ -1022,38 +1022,54 @@ export default function LessonDetailPage({ level: propLevel }) {
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     {kaiwa.characters.map((c, cIdx) => (
                       <div key={cIdx} style={{ padding: '6px 10px', background: 'var(--bg-card-subtle)', borderRadius: '8px', border: '1px solid var(--line-soft)', fontSize: '12px' }}>
-                        <strong>{c.name}:</strong> <span style={{ color: 'var(--muted)' }}>{c.note}</span>
+                        <strong className="ruby-text"><RubyText text={c.name} />:</strong> <span style={{ color: 'var(--muted)' }}>{c.note}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
                 <div className="kaiwa-bubbles">
-                  {(kaiwa.lines || []).map((line, lIdx) => (
-                    <div
-                      key={lIdx}
-                      className={`kaiwa-bubble ${lIdx % 2 === 1 ? 'alt' : ''} ${playingLineIdx === lIdx ? 'speaking' : ''}`}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1, minWidth: 0 }}>
-                        <span
-                          className={`study-soft-badge ${line.role === 'A' ? 'neutral' : line.role === 'B' ? 'alt' : ''}`}
-                          style={{ minWidth: '52px', justifyContent: 'center' }}
+                  {(() => {
+                    const speakerOrder = [];
+                    (kaiwa.lines || []).forEach(ln => {
+                      if (ln.speaker && !speakerOrder.includes(ln.speaker)) speakerOrder.push(ln.speaker);
+                    });
+                    return (kaiwa.lines || []).map((line, lIdx) => {
+                      const roleLetter = line.role || ['A', 'B', 'C', 'D'][Math.max(0, speakerOrder.indexOf(line.speaker)) % 4];
+                      const isAltBubble = roleLetter !== 'A';
+                      const badgeTone = roleLetter === 'A' ? 'neutral' : roleLetter === 'B' ? 'alt' : '';
+                      const lineJp = line.jp || line.line || '';
+                      const lineRd = line.rd || line.lineRd || '';
+                      const lineRom = line.rom || line.lineRom || '';
+                      const lineMy = line.my || line.lineMy || '';
+
+                      return (
+                        <div
+                          key={lIdx}
+                          className={`kaiwa-bubble ${isAltBubble ? 'alt' : ''} ${playingLineIdx === lIdx ? 'speaking' : ''}`}
                         >
-                          {line.speaker}
-                        </span>
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <div className="jp ruby-text" style={{ fontSize: '15.5px', fontWeight: 800 }}>
-                            <RubyText text={line.jp} reading={line.rd || ''} />
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1, minWidth: 0 }}>
+                            <span
+                              className={`study-soft-badge ${badgeTone} ruby-text`}
+                              style={{ minWidth: '52px', justifyContent: 'center' }}
+                            >
+                              <RubyText text={line.speaker} />
+                            </span>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div className="jp ruby-text" style={{ fontSize: '15.5px', fontWeight: 800 }}>
+                                <RubyText text={lineJp} reading={lineRd} />
+                              </div>
+                              {showRomaji && lineRom && <div className="lesson-romaji">{lineRom}</div>}
+                              {showMeaning && lineMy && (
+                                <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '3px' }}>{lineMy}</div>
+                              )}
+                            </div>
                           </div>
-                          {showRomaji && line.rom && <div className="lesson-romaji">{line.rom}</div>}
-                          {showMeaning && line.my && (
-                            <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '3px' }}>{line.my}</div>
-                          )}
+                          <AudioIconButton text={lineRd || lineJp} />
                         </div>
-                      </div>
-                      <AudioIconButton text={line.rd || line.jp} />
-                    </div>
-                  ))}
+                      );
+                    });
+                  })()}
                 </div>
 
                 {showMeaning && Array.isArray(kaiwa.culturalNotes) && kaiwa.culturalNotes.length > 0 && (
