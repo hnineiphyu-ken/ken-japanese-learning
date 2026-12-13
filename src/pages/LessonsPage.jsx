@@ -104,7 +104,7 @@ export default function LessonsPage({ level: propLevel }) {
         </h1>
         <p className="hero-desc">
           {isN4
-            ? 'Choose a lesson card to open its dedicated 5-step study room (Words, Grammar, Examples, Dialogue & Practice).'
+            ? 'သင်ခန်းစာတစ်ခုချင်းစီ (Lesson 26–50) ကို နှိပ်ပြီး Step 1 → 5 (စကားလုံး → သဒ္ဒါ → နမူနာ → စကားပြော → လေ့ကျင့်ခန်း) အစဉ်လိုက် ရှင်းရှင်းလင်းလင်း လေ့လာပါ။'
             : 'သင်ခန်းစာတစ်ခုချင်းစီကို နှိပ်ပြီး Step 1 → 5 (စကားလုံး → သဒ္ဒါ → နမူနာ → စကားပြော → လေ့ကျင့်ခန်း) အစဉ်လိုက် ရှင်းရှင်းလင်းလင်း လေ့လာပါ။'}
         </p>
       </div>

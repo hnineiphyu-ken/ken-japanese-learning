@@ -540,8 +540,8 @@ export default function LessonDetailPage({ level: propLevel }) {
                   </h2>
                   <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
                     {showMeaning
-                      ? 'Tap the speaker icon to hear pronunciation before reading the grammar.'
-                      : 'Meaning is hidden — tap any word row to reveal its English/Myanmar translation.'}
+                      ? 'သဒ္ဒါမဖတ်မီ စပီကာပုံကို နှိပ်ပြီး ဝေါဟာရအသံထွက်များကို နားထောင်လေ့ကျင့်ပါ။'
+                      : 'အဓိပ္ပာယ်ကို ဖျောက်ထားပါတယ် — စကားလုံးအတန်းကို နှိပ်ပြီး English/Myanmar အဓိပ္ပာယ် ကြည့်နိုင်ပါတယ်။'}
                   </p>
                 </div>
                 <span style={{ fontSize: '12px', color: 'var(--faint)', fontWeight: 700 }}>
@@ -579,7 +579,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                           </>
                         ) : (
                           <span style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 700 }}>
-                            Tap to reveal meaning
+                            နှိပ်ပြီး အဓိပ္ပာယ်ကြည့်ပါ
                           </span>
                         )}
                       </span>
@@ -850,7 +850,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                       第{currentLessonNum}課 文型 (Core Sentence Patterns)
                     </h2>
                     <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
-                      Key sentence structures summarizing the lesson.
+                      ဒီသင်ခန်းစာအတွက် အဓိကဝါကျတည်ဆောက်ပုံများ။
                     </p>
                   </div>
 
@@ -885,7 +885,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                       第{currentLessonNum}課 例文 (Example Q&amp;A Dialogues)
                     </h2>
                     <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
-                      Natural question-and-answer pairs for daily use.
+                      နေ့စဉ်သုံး အမေး/အဖြေ နမူနာစာကြောင်းတွဲများ။
                     </p>
                   </div>
 
@@ -1110,7 +1110,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                         🎯 Lesson {currentLessonNum} Quick Vocab Check (10 Questions)
                       </h3>
                       <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
-                        Test yourself on this lesson's vocabulary before moving to the next chapter.
+                        နောက်သင်ခန်းစာသို့ မကူးမီ ဒီသင်ခန်းစာမှ ဝေါဟာရများကို စစ်ဆေးလေ့ကျင့်ပါ။
                       </p>
                     </div>
                     <button type="button" className="btn-primary" onClick={startMiniQuiz}>

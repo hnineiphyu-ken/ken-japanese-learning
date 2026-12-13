@@ -11,7 +11,7 @@ export default function HiraganaPage() {
         <div className="hero-tag">Kana Foundation</div>
         <h1 className="hero-title">Hiragana (ひらがな)</h1>
         <p className="hero-desc">
-          The basic phonetic alphabet of Japanese. Tap any character card to hear native Japanese audio pronunciation.
+          ဂျပန်စာ၏ အခြေခံအကျဆုံး အက္ခရာများ — စာလုံးကတ်တစ်ခုချင်းစီကို နှိပ်ပြီး အသံထွက်ကို နားထောင်လေ့ကျင့်ပါ။
         </p>
       </div>
 
@@ -19,7 +19,7 @@ export default function HiraganaPage() {
       <Accordion
         jp="あ"
         title="Basic 46 Characters (五十音)"
-        desc="5 Vowels + 9 Consonant rows (K, S, T, N, H, M, Y, R, W + n)"
+        desc="သရ ၅ လုံး နှင့် ဗျည်းတွဲ ၉ တန်း (K, S, T, N, H, M, Y, R, W + n)"
         defaultOpen={true}
       >
         {KANA_ROWS.map((row, idx) => (
@@ -53,7 +53,7 @@ export default function HiraganaPage() {
       <Accordion
         jp="が"
         title="Voiced & Semi-Voiced Sounds (濁音・半濁音 ゛゜)"
-        desc="G, Z, D, B (tenten ゛) and P (maru ゜) sounds"
+        desc="G, Z, D, B (゛ အသံလေး) နှင့် P (゜ အသံပေါ့) စာလုံးများ"
         defaultOpen={false}
       >
         <div className="kana-grid">
@@ -79,7 +79,7 @@ export default function HiraganaPage() {
       <Accordion
         jp="きゃ"
         title="Contracted Sounds (拗音 - YOON: ゃ・ゅ・ょ)"
-        desc="Compound sounds formed with small ya, yu, yo"
+        desc="や・ゆ・よ အသေးများဖြင့် ပေါင်းစပ်ထွက်သော အသံတွဲများ"
         defaultOpen={false}
       >
         <div className="kana-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(75px, 1fr))' }}>
@@ -107,11 +107,11 @@ export default function HiraganaPage() {
       <Accordion
         jp="長音"
         title="Long Vowels (長音・ちょうおん)"
-        desc="Rules and high-frequency example vocabulary"
+        desc="သရသံရှည် ဆွဲဖတ်ရမည့် စည်းမျဉ်း နှင့် ဥပမာဝေါဟာရများ"
         defaultOpen={false}
       >
         <p style={{ color: 'var(--muted)', fontSize: '13.5px', marginBottom: '16px', lineHeight: '1.6' }}>
-          A long vowel is held one extra beat. When vowels continue, the first vowel stretches.
+          သရသံရှည် (Long vowel) ဆိုသည်မှာ သာမန်အသံထက် တစ်စက္ကန့်ပိုရှည်အောင် ဆွဲဖတ်ရသော အသံဖြစ်ပါတယ်။ သရနှစ်လုံးဆက်လာပါက ပထမသရသံကို ဆွဲဖတ်ပါတယ်။
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {LONG_VOWELS.map((item, idx) => (

@@ -357,8 +357,8 @@ export default function QuizPage({ level: propLevel }) {
         <h1 className="hero-title">Interactive Quiz (練習問題) — {isN4 ? 'JLPT N4' : 'JLPT N5'}</h1>
         <p className="hero-desc">
           {isN4
-            ? 'Practice JLPT N4 Kotoba, Grammar patterns, and Particles & Conjunctions (စကားဆက်) across Lessons 26–50 with authentic Furigana and audio.'
-            : 'Practice JLPT N5 Kana, Kotoba, Grammar patterns, Particles & Conjunctions (စကားဆက်), and Basics across Lessons 1–25 with authentic Furigana and audio.'}
+            ? 'Lessons 26–50 အတွင်းရှိ N4 ဝေါဟာရ၊ သဒ္ဒါပုံစံများ နှင့် စကားဆက် (Particles & Conjunctions) များကို ဖတ်နည်း Furigana နှင့် အသံထွက်ပါဝင်သော Quiz ဖြင့် လေ့ကျင့်ပါ။'
+            : 'Lessons 1–25 အတွင်းရှိ N5 ဟိရဂန/ခတခန၊ ဝေါဟာရ၊ သဒ္ဒါ၊ စကားဆက် နှင့် အခြေခံအသုံးများကို ဖတ်နည်း Furigana နှင့် အသံထွက်ပါဝင်သော Quiz ဖြင့် လေ့ကျင့်ပါ။'}
         </p>
       </div>
 
@@ -370,7 +370,7 @@ export default function QuizPage({ level: propLevel }) {
               Customize Your Quiz
             </h3>
             <span style={{ fontSize: '13.5px', color: 'var(--muted)', fontWeight: 600 }}>
-              Select target skill, lesson scope (All / Single / From–To Range), and question count
+              လေ့ကျင့်လိုသော အမျိုးအစား၊ Lesson အပိုင်းအခြား (အားလုံး / တစ်ခန်းချင်း / အပိုင်းလိုက်) နှင့် မေးခွန်းအရေအတွက်ကို ရွေးချယ်ပါ
             </span>
           </div>
 
