@@ -10,16 +10,15 @@ const TRACKS = [
     btnClass: 'n5-btn',
     watermark: '五',
     pill: 'JLPT N5 · 初級 1',
-    status: '100% Ready',
+    status: 'Ready',
     title: 'Minna no Nihongo I',
-    subtitle: 'Beginner Foundation · Lessons 1–25',
-    desc: 'Master fundamental sentence patterns, Hiragana, Katakana, daily conversations, and 1,523 essential vocabulary words.',
-    mobileMeta: ['25 Lessons', '1,523 Vocab', '780 Ruby', 'Native Audio'],
+    subtitle: 'အခြေခံအဆင့် · Lessons 1–25',
+    desc: 'ဂျပန်စာ သုညမှ စတင်လေ့လာသူများအတွက် — ဟိရဂန/ခတခန၊ နေ့စဉ်သုံး စကားပြော၊ အခြေခံ သဒ္ဒါ နှင့် မရှိမဖြစ် ဝေါဟာရ ၁,၅၂၃ လုံး။',
+    mobileMeta: ['25 Lessons', '1,523 Vocab', 'Kana & Audio'],
     stats: [
       { value: '25', label: 'Lessons' },
-      { value: '1,523', label: 'Kotoba' },
-      { value: '780', label: 'Ruby Map' },
-      { value: '100%', label: 'Native Audio' },
+      { value: '1,523', label: 'Vocab' },
+      { value: 'Audio', label: 'Kana & Quiz' },
     ],
     enterTo: '/n5/lessons',
     enterLabel: 'Enter N5 Track',
@@ -38,16 +37,15 @@ const TRACKS = [
     btnClass: 'n4-btn',
     watermark: '四',
     pill: 'JLPT N4 · 初級 2',
-    status: '100% Ready',
+    status: 'Ready',
     title: 'Minna no Nihongo II',
-    subtitle: 'Pre-Intermediate · Lessons 26–50',
-    desc: 'Advance into potential verbs, conditionals (〜たら・〜ば), giving & receiving favors, passive, causation, and keigo.',
-    mobileMeta: ['25 Lessons', '918 Vocab', 'Grammar Guide', 'Audio'],
+    subtitle: 'အခြေခံတတ်ပြီးသူများ · Lessons 26–50',
+    desc: 'N5 ပြီးသူများအတွက် နောက်တစ်ဆင့် — လုပ်နိုင်စွမ်းပြဝါကျ၊ အခြေအနေပြ (~たら・~ば)၊ အပေးအယူ နှင့် ယဉ်ကျေးမှုအသုံး (Keigo) များ။',
+    mobileMeta: ['25 Lessons', '918 Vocab', 'Quiz & Audio'],
     stats: [
       { value: '25', label: 'Lessons' },
-      { value: '918', label: 'Kotoba' },
-      { value: 'Full', label: 'Coursework' },
-      { value: '100%', label: 'Drills & Key' },
+      { value: '918', label: 'Vocab' },
+      { value: 'Audio', label: 'Drills & Quiz' },
     ],
     enterTo: '/n4/lessons',
     enterLabel: 'Enter N4 Track',
@@ -55,26 +53,25 @@ const TRACKS = [
       { to: '/n4/lessons', label: '課 L26–50' },
       { to: '/n4/kotoba', label: '語 Vocab' },
       { to: '/n4/quiz', label: '問 Quiz' },
-      { to: '/n5/basics', label: '基 Basics' },
     ],
   },
 ];
 
 const HIGHLIGHTS = [
   {
-    icon: '💎',
-    title: 'Strict Dataset Isolation',
-    desc: 'N5 and N4 vocabulary and lessons never mix or clutter your workspace.',
+    icon: '📚',
+    title: 'N5 နှင့် N4 သီးသန့်ခွဲထားခြင်း',
+    desc: 'သင်ခန်းစာနှင့် ဝေါဟာရများ မရောထွေးဘဲ အဆင့်အလိုက် စနစ်တကျ လေ့လာနိုင်ပါတယ်။',
   },
   {
-    icon: '🌸',
-    title: 'Authentic Japanese Ruby',
-    desc: '780+ Kanji entries rendered with native furigana annotations directly above.',
+    icon: 'あ',
+    title: 'Kanji ဖတ်ရလွယ်သော Furigana',
+    desc: 'ခန်းဂျိစာလုံးများအပေါ်တွင် ဖတ်ရမည့် ဟိရဂန (Furigana) ကို အလွယ်တကူ ကြည့်ရှုနိုင်ပါတယ်။',
   },
   {
     icon: '🔊',
-    title: 'Native Audio Speech',
-    desc: 'Instant Web Speech API pronunciation for all vocabulary and quiz sentences.',
+    title: 'အသံထွက်နှင့် လေ့ကျင့်ခန်းများ',
+    desc: 'ဝေါဟာရနှင့် စာကြောင်းများကို အသံထွက်နားထောင်ပြီး Quiz / 練習 များဖြင့် စစ်ဆေးနိုင်ပါတယ်။',
   },
 ];
 
@@ -86,16 +83,16 @@ export default function LandingPage() {
       {/* Compact Hero Banner */}
       <section className="portal-hero">
         <span className="portal-kanji-tag">日本語学習ポータル · JLPT TRACKS</span>
-        <h1 className="portal-title">Master Japanese with Clarity &amp; Purpose</h1>
+        <h1 className="portal-title">Master Japanese Step by Step</h1>
         <p className="portal-desc">
-          Choose your target JLPT level to enter your dedicated coursework, vocabulary lexicon, and interactive drills with authentic furigana and native audio.
+          မိမိလေ့လာလိုသော JLPT အဆင့်ကို ရွေးချယ်ပြီး သင်ခန်းစာ၊ ဝေါဟာရ၊ အသံထွက် နှင့် လေ့ကျင့်ခန်းများကို အစဉ်လိုက် Self-Study လုပ်နိုင်ပါတယ်။
         </p>
       </section>
 
       {/* Track Selection Section */}
       <section className="portal-tracks-section">
         <div className="portal-section-header">
-          <span className="section-title-label">Select Your Learning Track (コースを選択)</span>
+          <span className="section-title-label">သင်ယူမည့်အဆင့် ရွေးချယ်ပါ (Select Track)</span>
         </div>
 
         <div className="portal-tracks-grid">
@@ -151,7 +148,7 @@ export default function LandingPage() {
             <span className="roadmap-pill">JLPT N3 · N2 · N1</span>
             <div>
               <h3 className="roadmap-title">Intermediate &amp; Advanced Tracks</h3>
-              <p className="roadmap-sub">Chukyu Coursework, Authentic Reading &amp; Advanced Grammar Roadmap</p>
+              <p className="roadmap-sub">အလယ်အလတ်နှင့် အဆင့်မြင့် သင်ခန်းစာများ ထပ်မံဖြည့်သွင်းပေးသွားပါမည်။</p>
             </div>
           </div>
           <span className="roadmap-badge">Upcoming</span>
@@ -166,7 +163,7 @@ export default function LandingPage() {
           aria-expanded={showHighlightsMobile}
           onClick={() => setShowHighlightsMobile(prev => !prev)}
         >
-          <span>Portal Features · Isolated Tracks, Ruby &amp; Audio</span>
+          <span>အသုံးပြုနိုင်သော Features များ ကြည့်ရန်</span>
           <span>{showHighlightsMobile ? '▴' : '▾'}</span>
         </button>
       </div>

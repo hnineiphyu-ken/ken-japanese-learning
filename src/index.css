@@ -1666,7 +1666,7 @@ rt {
 .track-card-desc {
   font-size: 13.5px;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.65;
   margin-bottom: 18px;
   position: relative;
   z-index: 1;
@@ -1679,7 +1679,7 @@ rt {
 
 .track-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   margin-bottom: 18px;
   position: relative;
