@@ -7,7 +7,6 @@ import { MINNA_N4 } from '../data/wordsDataN4';
 import { useActiveLevel } from '../utils/useActiveLevel';
 
 const COMPLETED_STORAGE_KEY = 'ken_jp_completed_lessons_v1';
-const PILOT_PDF_LESSONS = new Set([1, 10]);
 
 export function loadCompletedLessons() {
   try {
@@ -138,7 +137,7 @@ export default function LessonsPage({ level: propLevel }) {
         {filteredLessons.map(meta => {
           const count = wordsByLesson[meta.l] || 0;
           const isDone = completed.includes(meta.l);
-          const isPilotGuide = !isN4 && PILOT_PDF_LESSONS.has(meta.l);
+          const hasPdfGuide = !isN4;
 
           return (
             <Link
@@ -150,17 +149,9 @@ export default function LessonsPage({ level: propLevel }) {
                 <div className="lesson-dir-top">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     <span className="lesson-dir-badge">第{meta.l}課</span>
-                    {isPilotGuide && (
-                      <span
-                        className="word-tag"
-                        style={{
-                          background: '#fffbeb',
-                          color: '#b45309',
-                          border: '1px solid #fcd34d',
-                          fontWeight: 800
-                        }}
-                      >
-                        PDF Guide ✨
+                    {hasPdfGuide && (
+                      <span className="study-soft-badge alt">
+                        PDF Guide
                       </span>
                     )}
                   </div>
