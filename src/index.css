@@ -2411,14 +2411,6 @@ rt {
   max-width: 100%;
 }
 
-.step-done-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--ok);
-  flex-shrink: 0;
-}
-
 .study-rail {
   display: none;
 }

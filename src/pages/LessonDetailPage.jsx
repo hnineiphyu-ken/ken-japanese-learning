@@ -19,31 +19,6 @@ const STEPS = [
   { id: 'practice', num: 5, jp: '練習', label: 'Practice・問題', shortLabel: 'Practice' },
 ];
 
-const STEPS_PROGRESS_KEY = 'ken_jp_lesson_steps_v1';
-
-function loadVisitedStepsMap() {
-  try {
-    const raw = localStorage.getItem(STEPS_PROGRESS_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveVisitedStep(lessonKey, stepId) {
-  const map = loadVisitedStepsMap();
-  const prev = Array.isArray(map[lessonKey]) ? map[lessonKey] : [];
-  if (!prev.includes(stepId)) {
-    map[lessonKey] = [...prev, stepId];
-    try {
-      localStorage.setItem(STEPS_PROGRESS_KEY, JSON.stringify(map));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }
-  return map[lessonKey];
-}
-
 function AudioIconButton({ text, title = 'Listen Audio' }) {
   if (!text) return null;
   return (
@@ -87,7 +62,6 @@ export default function LessonDetailPage({ level: propLevel }) {
   const WORDS_PER_PAGE = 20;
 
   const [completed, setCompleted] = useState(() => loadCompletedLessons());
-  const [visitedSteps, setVisitedSteps] = useState(() => loadVisitedStepsMap());
   const [playingLineIdx, setPlayingLineIdx] = useState(-1);
   const [activeContent, setActiveContent] = useState({});
   const [activeExercises, setActiveExercises] = useState({});
@@ -95,7 +69,6 @@ export default function LessonDetailPage({ level: propLevel }) {
 
   const tabRefs = useRef({});
   const dialogueAbortRef = useRef(null);
-  const lessonKey = `${isN4 ? 'n4' : 'n5'}_${currentLessonNum}`;
 
   function stopDialogueSequence() {
     if (dialogueAbortRef.current) {
@@ -108,12 +81,6 @@ export default function LessonDetailPage({ level: propLevel }) {
     stopSpeaking();
     setPlayingLineIdx(-1);
   }
-
-  // Record visited step for self-study progress
-  useEffect(() => {
-    const updated = saveVisitedStep(lessonKey, activeStep);
-    setVisitedSteps(prev => ({ ...prev, [lessonKey]: updated }));
-  }, [lessonKey, activeStep]);
 
   // Reset per-lesson transient UI & stop any audio playback when switching lessons
   useEffect(() => {
@@ -209,7 +176,6 @@ export default function LessonDetailPage({ level: propLevel }) {
   const referenceNotes = Array.isArray(content.referenceNotes) ? content.referenceNotes : [];
   const kaiwa = content.kaiwa || null;
   const isDone = completed.includes(currentLessonNum);
-  const lessonVisited = Array.isArray(visitedSteps[lessonKey]) ? visitedSteps[lessonKey] : [activeStep];
 
   function playFullDialogue() {
     const lines = kaiwa?.lines || [];
@@ -377,26 +343,20 @@ export default function LessonDetailPage({ level: propLevel }) {
       {/* Mobile & Tablet Equal 5-Step Segmented Stepper (All 5 visible, zero clipping) */}
       <div className="study-stepper-wrap">
         <div className="study-stepper" role="tablist" aria-label="Lesson Study Steps">
-          {STEPS.map(s => {
-            const isStepVisited = lessonVisited.includes(s.id);
-            return (
-              <button
-                key={s.id}
-                ref={el => { tabRefs.current[s.id] = el; }}
-                type="button"
-                role="tab"
-                aria-selected={activeStep === s.id}
-                className="study-step-tab"
-                onClick={() => goStep(s.id)}
-              >
-                <span className="study-step-jp jp">
-                  {s.jp}
-                  {isStepVisited && <span className="step-done-dot" aria-hidden="true" />}
-                </span>
-                <span className="study-step-sub">{s.shortLabel}</span>
-              </button>
-            );
-          })}
+          {STEPS.map(s => (
+            <button
+              key={s.id}
+              ref={el => { tabRefs.current[s.id] = el; }}
+              type="button"
+              role="tab"
+              aria-selected={activeStep === s.id}
+              className="study-step-tab"
+              onClick={() => goStep(s.id)}
+            >
+              <span className="study-step-jp jp">{s.jp}</span>
+              <span className="study-step-sub">{s.shortLabel}</span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -404,28 +364,25 @@ export default function LessonDetailPage({ level: propLevel }) {
       <div className="study-room-shell">
         <aside className="study-rail" aria-label="Lesson Study Navigation">
           <div style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', color: 'var(--faint)', letterSpacing: '0.06em' }}>
-            5-Step Self-Study ({lessonVisited.length}/5)
+            5-Step Self-Study
           </div>
           <div role="tablist" aria-orientation="vertical" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            {STEPS.map(s => {
-              const isStepVisited = lessonVisited.includes(s.id);
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeStep === s.id}
-                  className="study-rail-item"
-                  onClick={() => goStep(s.id)}
-                >
-                  <span className="study-rail-num">{isStepVisited && activeStep !== s.id ? '✓' : s.num}</span>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: '13px', fontWeight: 800 }}>{s.label}</div>
-                    <div className="jp" style={{ fontSize: '11px', opacity: 0.78 }}>{s.jp}</div>
-                  </div>
-                </button>
-              );
-            })}
+            {STEPS.map(s => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={activeStep === s.id}
+                className="study-rail-item"
+                onClick={() => goStep(s.id)}
+              >
+                <span className="study-rail-num">{s.num}</span>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: '13px', fontWeight: 800 }}>{s.label}</div>
+                  <div className="jp" style={{ fontSize: '11px', opacity: 0.78 }}>{s.jp}</div>
+                </div>
+              </button>
+            ))}
           </div>
 
           {/* Quick Jump to Grammar Points when inside Step 2 */}
@@ -465,7 +422,6 @@ export default function LessonDetailPage({ level: propLevel }) {
               <span>Step {stepIndex + 1}/5</span>
               <span>·</span>
               <span className="jp">{STEPS[stepIndex]?.jp}</span>
-              <span>({lessonVisited.length}/5 visited)</span>
             </span>
 
             <div className="study-toggle-group">
