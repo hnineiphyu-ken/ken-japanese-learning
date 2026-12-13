@@ -1238,6 +1238,50 @@ rt {
   }
 }
 
+@media (max-width: 420px) {
+  .quiz-type-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 8px;
+    gap: 6px;
+  }
+  .quiz-type-grid > :last-child:nth-child(odd) {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .quiz-type-title {
+    font-size: 13px;
+  }
+  .quiz-type-desc {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .pill-select-row.pill-grid-3 {
+    gap: 6px;
+  }
+  .quiz-setup-card .pill-opt-btn {
+    padding: 8px 4px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 360px) {
+  .quiz-setup-card {
+    padding: 12px 10px !important;
+  }
+  .quiz-hero-card {
+    padding: 11px 12px !important;
+  }
+  .quiz-hero-card .hero-title {
+    font-size: 17px;
+  }
+}
+
 .quiz-type-card {
   min-width: 0;
   background: #ffffff;
