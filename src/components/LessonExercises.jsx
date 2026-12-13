@@ -1,10 +1,185 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { speakJapanese } from '../utils/speech';
 import RubyText from '../utils/RubyText';
 
-export default function LessonExercises({ lessonNum, exercisesData }) {
+function normalizeA(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList.map((item, idx) => ({
+    id: String(item?.id || item?.patternNo || idx + 1),
+    pattern: String(item?.pattern || item?.titleJp || item?.title || ''),
+    descMy: item?.descMy || item?.titleMy || item?.desc || '',
+    descEn: item?.descEn || '',
+    examples: Array.isArray(item?.examples) ? item.examples : [],
+    patterns: Array.isArray(item?.patterns) ? item.patterns : [],
+  }));
+}
+
+function normalizeB(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList.map((drill, idx) => {
+    const no = Number(drill?.no ?? drill?.drillNum ?? drill?.drillNo ?? idx + 1);
+    const rawEx = drill?.example;
+    const example = rawEx
+      ? {
+          prompt: rawEx.prompt || '',
+          jp: rawEx.answer || rawEx.jp || '',
+          rd: rawEx.answerRd || rawEx.rd || rawEx.promptRd || '',
+          rom: rawEx.rom || '',
+          my: rawEx.answerMy || rawEx.my || rawEx.promptMy || '',
+        }
+      : null;
+
+    const rawItems = Array.isArray(drill?.items)
+      ? drill.items
+      : Array.isArray(drill?.questions)
+        ? drill.questions
+        : [];
+
+    const items = rawItems.map((it, i) => ({
+      num: Number(it?.num ?? it?.no ?? i + 1),
+      prompt: String(it?.prompt || it?.q || ''),
+      promptRd: it?.promptRd || '',
+      answerJp: String(it?.answerJp || it?.answer || it?.jp || it?.solution || ''),
+      answerRd: it?.answerRd || it?.rd || '',
+      rom: it?.rom || '',
+      my: it?.my || it?.answerMy || it?.descMy || '',
+    }));
+
+    return {
+      no,
+      title: String(drill?.title || `Drill ${no}`),
+      instruction: drill?.instructionMy || drill?.instruction || drill?.titleMy || '',
+      example,
+      items,
+    };
+  });
+}
+
+function normalizeC(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList.map((d, idx) => {
+    const no = Number(d?.no ?? d?.num ?? d?.dialogueNo ?? idx + 1);
+    const rawLines = Array.isArray(d?.dialogue)
+      ? d.dialogue
+      : Array.isArray(d?.lines)
+        ? d.lines
+        : [];
+    const dialogue = rawLines.map(ln => ({
+      speaker: String(ln?.role || ln?.speaker || ln?.sp || ''),
+      jp: String(ln?.jp || ln?.line || ''),
+      rd: ln?.rd || ln?.lineRd || '',
+      rom: ln?.rom || '',
+      my: ln?.my || ln?.lineMy || ln?.en || '',
+    }));
+
+    const rawSubs = Array.isArray(d?.substitutions) ? d.substitutions : [];
+    const substitutions = rawSubs.map((sub, sIdx) => {
+      if (typeof sub === 'string') {
+        return { num: sIdx + 1, label: sub, descMy: '', lines: [] };
+      }
+      return {
+        num: Number(sub?.num ?? sIdx + 1),
+        label: String(sub?.label || `Variation ${sIdx + 1}`),
+        descMy: sub?.descMy || '',
+        lines: Array.isArray(sub?.lines)
+          ? sub.lines.map(sl => ({
+              speaker: String(sl?.role || sl?.speaker || ''),
+              jp: String(sl?.jp || sl?.line || ''),
+              rd: sl?.rd || sl?.lineRd || '',
+              rom: sl?.rom || '',
+            }))
+          : [],
+      };
+    });
+
+    return {
+      no,
+      title: String(d?.title || `Dialogue ${no}`),
+      descMy: d?.descMy || d?.titleMy || '',
+      dialogue,
+      substitutions,
+    };
+  });
+}
+
+function normalizeMondai(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList.map((m, idx) => {
+    const no = Number(m?.no ?? m?.qNo ?? idx + 1);
+    const title = m?.titleMy ? `${m.title} (${m.titleMy})` : String(m?.title || `Question ${no}`);
+    const rawItems = Array.isArray(m?.items)
+      ? m.items
+      : Array.isArray(m?.questions)
+        ? m.questions
+        : [];
+
+    const items = rawItems.map((it, i) => {
+      const answerText = it?.symbol
+        ? `${it.symbol} (${it.isCorrect ? 'မှန်ပါသည်' : 'မှားယွင်းပါသည်'})`
+        : String(it?.ans || it?.answer || it?.sampleAns || it?.correctOption || '');
+
+      return {
+        num: Number(it?.num ?? it?.no ?? i + 1),
+        prompt: String(it?.q || it?.dialogue || it?.prompt || ''),
+        promptRd: it?.qRd || it?.dialogueRd || '',
+        statement: it?.statement || '',
+        statementRd: it?.statementRd || '',
+        meaning: it?.meaningMy || it?.qMy || it?.statementMy || (!it?.ans && !it?.answer && !it?.sampleAns ? it?.my : ''),
+        options: Array.isArray(it?.options) ? it.options : [],
+        answerText,
+        answerRd: it?.sampleAnsRd || it?.answerRd || it?.ans || it?.answer || it?.sampleAns || '',
+        explanation: it?.reasonMy || it?.answerMy || it?.sampleAnsMy || it?.explanation || (it?.ans || it?.sampleAns ? it?.my : ''),
+        isCorrect: typeof it?.isCorrect === 'boolean' ? it.isCorrect : undefined,
+      };
+    });
+
+    return {
+      no,
+      title,
+      instruction: m?.instruction || '',
+      passage: m?.passage || '',
+      passageRd: m?.passageRd || '',
+      passageMy: m?.passageMy || '',
+      answerKey: m?.answerKey || '',
+      items,
+      template: Array.isArray(m?.template) ? m.template : [],
+    };
+  });
+}
+
+function SmallAudioButton({ text }) {
+  if (!text) return null;
+  return (
+    <button
+      type="button"
+      className="audio-btn"
+      onClick={() => speakJapanese(text)}
+      title="Listen Pronunciation"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </svg>
+    </button>
+  );
+}
+
+export default function LessonExercises({ lessonNum, exercisesData, showRomaji = true, showMeaning = true }) {
   const [loadedData, setLoadedData] = useState(exercisesData || null);
   const [loading, setLoading] = useState(!exercisesData);
+
+  const [activeSubTab, setActiveSubTab] = useState('renshuuA');
+  const [selectedDrillIdx, setSelectedDrillIdx] = useState(0);
+  const [selectedDialogueIdx, setSelectedDialogueIdx] = useState('all');
+  const [selectedMondaiIdx, setSelectedMondaiIdx] = useState(0);
+  const [revealedKeys, setRevealedKeys] = useState({});
+
+  useEffect(() => {
+    setSelectedDrillIdx(0);
+    setSelectedDialogueIdx('all');
+    setSelectedMondaiIdx(0);
+    setRevealedKeys({});
+  }, [lessonNum]);
 
   useEffect(() => {
     if (exercisesData) {
@@ -40,44 +215,21 @@ export default function LessonExercises({ lessonNum, exercisesData }) {
   }, [lessonNum, exercisesData]);
 
   const data = exercisesData || loadedData;
-
-  // Sub-tabs: 'renshuuA' | 'renshuuB' | 'renshuuC' | 'mondai'
-  const [activeSubTab, setActiveSubTab] = useState('renshuuA');
-
-  // Renshuu B selected drill number (1 to 7)
-  const [selectedDrillNo, setSelectedDrillNo] = useState(1);
-
-  // Renshuu C selected dialogue number ('all' | 1 | 2 | 3)
-  const [selectedDialogueNo, setSelectedDialogueNo] = useState('all');
-
-  // Mondai selected question number (1 to 6)
-  const [selectedMondaiNo, setSelectedMondaiNo] = useState(1);
-
-  // Answer reveal states: { [key: string]: boolean }
-  const [revealedKeys, setRevealedKeys] = useState({});
+  const renshuuA = useMemo(() => normalizeA(data?.renshuuA), [data]);
+  const renshuuB = useMemo(() => normalizeB(data?.renshuuB), [data]);
+  const renshuuC = useMemo(() => normalizeC(data?.renshuuC), [data]);
+  const mondai = useMemo(() => normalizeMondai(data?.mondai), [data]);
+  const characters = Array.isArray(data?.characters) ? data.characters : [];
 
   function toggleReveal(key) {
-    setRevealedKeys(prev => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
+    setRevealedKeys(prev => ({ ...prev, [key]: !prev[key] }));
   }
 
-  function revealAll(prefix, count) {
+  function setBatchReveal(prefix, count, val) {
     setRevealedKeys(prev => {
       const next = { ...prev };
       for (let i = 1; i <= count; i++) {
-        next[`${prefix}-${i}`] = true;
-      }
-      return next;
-    });
-  }
-
-  function hideAll(prefix, count) {
-    setRevealedKeys(prev => {
-      const next = { ...prev };
-      for (let i = 1; i <= count; i++) {
-        next[`${prefix}-${i}`] = false;
+        next[`${prefix}-${i}`] = val;
       }
       return next;
     });
@@ -85,7 +237,7 @@ export default function LessonExercises({ lessonNum, exercisesData }) {
 
   if (loading) {
     return (
-      <div style={{ padding: '28px 16px', textAlign: 'center', color: 'var(--muted)', fontSize: '13.5px', fontWeight: 700 }}>
+      <div className="card" style={{ textAlign: 'center', color: 'var(--muted)', fontWeight: 700 }}>
         Loading Lesson {lessonNum} Exercises...
       </div>
     );
@@ -93,1138 +245,504 @@ export default function LessonExercises({ lessonNum, exercisesData }) {
 
   if (!data) {
     return (
-      <div className="coming-soon-card" style={{ marginTop: '14px' }}>
-        <div style={{ fontSize: '28px', marginBottom: '8px' }}>📚</div>
+      <div className="coming-soon-card">
         <h4 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 6px', color: 'var(--ink)' }}>
           Lesson {lessonNum} Exercises (練習・問題)
         </h4>
-        <p style={{ color: 'var(--muted)', fontSize: '13.5px', maxWidth: '480px', margin: '0 auto 14px', lineHeight: '1.6' }}>
-          Textbook exercises (練習 A・B・C and 問題) for Lesson {lessonNum} will be added soon.
+        <p style={{ color: 'var(--muted)', fontSize: '13.5px', maxWidth: '480px', margin: '0 auto 14px' }}>
+          Textbook exercises for Lesson {lessonNum} will be added soon.
         </p>
-        <span className="badge-coming-soon">Coming Soon ⏳</span>
       </div>
     );
   }
 
+  const activeDrill = renshuuB[selectedDrillIdx] || renshuuB[0];
+  const activeMondai = mondai[selectedMondaiIdx] || mondai[0];
+
+  const subTabs = [
+    { id: 'renshuuA', label: `A · Patterns (${renshuuA.length})` },
+    { id: 'renshuuB', label: `B · Drills (${renshuuB.length})` },
+    { id: 'renshuuC', label: `C · Speak (${renshuuC.length})` },
+    { id: 'mondai', label: `問題 · Review (${mondai.length})` },
+  ];
+
   return (
-    <div style={{ marginTop: '14px' }}>
-      {/* Exercise Category Selector */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '12px',
-          flexWrap: 'wrap',
-          marginBottom: '18px',
-          padding: '10px 14px',
-          background: 'var(--bg-card-subtle)',
-          borderRadius: 'var(--radius-md)',
-          border: '1.5px solid var(--line-soft)'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 280px' }}>
-          <label htmlFor={`exercise-part-select-${lessonNum}`} style={{ fontSize: '13px', fontWeight: 800, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
-            📝 Exercise Part:
-          </label>
-          <select
-            id={`exercise-part-select-${lessonNum}`}
-            className="custom-select"
-            value={activeSubTab}
-            onChange={e => setActiveSubTab(e.target.value)}
-            style={{ flex: 1, minWidth: '220px' }}
+    <div>
+      {/* Clean 4-Pill Switcher (No Nested Selects) */}
+      <div className="ex-pill-bar" role="tablist" aria-label="Exercise Parts">
+        {subTabs.map(t => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={activeSubTab === t.id}
+            className="ex-pill-btn"
+            onClick={() => setActiveSubTab(t.id)}
           >
-            <option value="renshuuA">📐 練習 A — Grammar Structure Patterns (文法パターン · 6 patterns)</option>
-            <option value="renshuuB">⚡ 練習 B — Substitution Drills (ドリル練習 · 7 drills)</option>
-            <option value="renshuuC">💬 練習 C — Situational Dialogues (会話・場面練習 · 3 dialogues)</option>
-            <option value="mondai">📋 問題 — Review Questions &amp; Self-Check (復習問題 · 6 questions)</option>
-          </select>
-        </div>
+            {t.label}
+          </button>
+        ))}
       </div>
 
-      {/* ======================================================== */}
-      {/* SUB-TAB 1: RENSHUU A (GRAMMAR PATTERNS)                  */}
-      {/* ======================================================== */}
+      {/* PART A: GRAMMAR PATTERNS */}
       {activeSubTab === 'renshuuA' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div>
-              <h3 style={{ fontSize: '16px', fontWeight: 900, color: 'var(--ink)', margin: 0 }}>
-                第1課 練習 A — Grammar Structure Patterns (文法パターン)
-              </h3>
-              <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
-                Sentence structures and substitution formulas from textbook page 31.
-              </p>
-            </div>
-            <span className="badge-coming-soon" style={{ background: 'var(--ink)', color: '#fff' }}>
-              6 Core Patterns
-            </span>
-          </div>
-
-          {data.renshuuA.map((item, idx) => (
-            <div
-              key={item.id}
-              style={{
-                background: '#ffffff',
-                border: '1.5px solid var(--line)',
-                borderRadius: 'var(--radius-md)',
-                padding: '16px 20px',
-                boxShadow: 'var(--shadow-sm)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                <span
-                  style={{
-                    background: 'var(--ink)',
-                    color: '#ffffff',
-                    fontWeight: 900,
-                    fontSize: '12px',
-                    padding: '2px 8px',
-                    borderRadius: '6px'
-                  }}
-                >
-                  Pattern {idx + 1}
-                </span>
-                <span className="jp" style={{ fontSize: '17px', fontWeight: 800, color: 'var(--ink)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {renshuuA.map((item, idx) => (
+            <div key={`${item.id}-${idx}`} className="grammar-card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <span className="lesson-dir-badge">A-{idx + 1}</span>
+                <span className="jp" style={{ fontSize: '16px', fontWeight: 800, color: 'var(--ink)' }}>
                   {item.pattern}
                 </span>
               </div>
 
-              <div style={{ fontSize: '13.5px', color: 'var(--ink-secondary)', marginBottom: '14px', lineHeight: '1.5' }}>
-                <span>{item.descMy}</span>
-                {item.descEn && (
-                  <>
-                    <br />
-                    <span style={{ fontSize: '12px', color: 'var(--faint)' }}>{item.descEn}</span>
-                  </>
-                )}
-              </div>
+              {showMeaning && item.descMy && (
+                <div style={{ fontSize: '13px', color: 'var(--ink-secondary)', lineHeight: '1.55' }}>
+                  {item.descMy}
+                </div>
+              )}
+              {item.descEn && (
+                <div style={{ fontSize: '12px', color: 'var(--faint)' }}>{item.descEn}</div>
+              )}
 
-              {/* Example sentences list */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {item.examples.map((ex, exIdx) => (
+              {item.examples.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {item.examples.map((ex, eIdx) => (
+                    <div key={eIdx} className="grammar-example-row" style={{ background: 'var(--bg-card-subtle)' }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800 }}>
+                          <RubyText text={ex.jp} reading={ex.rd || ''} />
+                        </div>
+                        {showRomaji && ex.rom && <div className="lesson-romaji">{ex.rom}</div>}
+                        {showMeaning && ex.my && (
+                          <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '2px' }}>{ex.my}</div>
+                        )}
+                      </div>
+                      <SmallAudioButton text={ex.rd || ex.jp} />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {item.patterns.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  {item.patterns.map((p, pIdx) => (
+                    <div key={pIdx} className="grammar-example-row" style={{ background: 'var(--bg-card-subtle)' }}>
+                      <span className="jp" style={{ fontSize: '14px', fontWeight: 700 }}>{p.pattern}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* PART B: SUBSTITUTION DRILLS */}
+      {activeSubTab === 'renshuuB' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {characters.length > 0 && (
+            <div className="grammar-card" style={{ padding: '14px 16px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase' }}>
+                Character Profiles (ဇာတ်ကောင်များ)
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}>
+                {characters.map(c => (
                   <div
-                    key={exIdx}
+                    key={c.id || c.name}
                     style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      padding: '10px 14px',
+                      padding: '8px 10px',
                       background: 'var(--bg-card-subtle)',
                       borderRadius: '8px',
                       border: '1px solid var(--line-soft)',
-                      gap: '12px'
+                      fontSize: '12px'
                     }}
                   >
-                    <div style={{ flex: '1 1 auto' }}>
-                      <div className="jp ruby-text" style={{ fontSize: '15.5px', fontWeight: 800, color: 'var(--ink)' }}>
-                        <RubyText text={ex.jp} />
-                      </div>
-                      {ex.rom && (
-                        <div className="lesson-romaji">
-                          {ex.rom}
-                        </div>
-                      )}
-                      <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px' }}>
-                        {ex.my}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="audio-btn"
-                      onClick={() => speakJapanese(ex.rd || ex.jp)}
-                      title="Listen Sentence"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                      </svg>
-                    </button>
+                    <div style={{ fontWeight: 800 }}>{c.flag} {c.name} {c.age ? `(${c.age}歳)` : ''}</div>
+                    <div style={{ color: 'var(--muted)', fontSize: '11px' }}>{[c.country, c.job].filter(Boolean).join(' · ')}</div>
                   </div>
                 ))}
               </div>
             </div>
-          ))}
-        </div>
-      )}
+          )}
 
-      {/* ======================================================== */}
-      {/* SUB-TAB 2: RENSHUU B (DRILLS 1 TO 7)                      */}
-      {/* ======================================================== */}
-      {activeSubTab === 'renshuuB' && (
-        <div>
-          {/* Character reference overview card */}
-          <div
-            style={{
-              background: '#ffffff',
-              border: '1.5px solid var(--line)',
-              borderRadius: 'var(--radius-md)',
-              padding: '16px',
-              marginBottom: '16px'
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <span style={{ fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--muted)' }}>
-                👤 Character Profiles (ဇာတ်ကောင် အချက်အလက်များ)
-              </span>
-              <span style={{ fontSize: '11.5px', color: 'var(--faint)' }}>
-                Used in Exercises 1–7 (Textbook Pages 32–33)
-              </span>
-            </div>
-
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))',
-                gap: '8px'
-              }}
-            >
-              {data.characters.map(c => (
-                <div
-                  key={c.id}
-                  style={{
-                    padding: '8px 10px',
-                    background: 'var(--bg-card-subtle)',
-                    border: '1px solid var(--line-soft)',
-                    borderRadius: '8px',
-                    fontSize: '12.5px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '2px'
-                  }}
+          {renshuuB.length > 1 && (
+            <div className="ex-num-chips">
+              {renshuuB.map((d, i) => (
+                <button
+                  key={d.no}
+                  type="button"
+                  className={`ex-num-chip ${selectedDrillIdx === i ? 'active' : ''}`}
+                  onClick={() => setSelectedDrillIdx(i)}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontSize: '15px' }}>{c.flag}</span>
-                    <span className="jp" style={{ fontWeight: 800, color: 'var(--ink)' }}>
-                      {c.name}
-                    </span>
-                    <span style={{ fontSize: '11px', color: 'var(--faint)' }}>({c.age}歳)</span>
-                  </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--muted)' }}>
-                    {c.country} · {c.job}
-                  </div>
-                  {c.company && (
-                    <div style={{ fontSize: '11px', color: 'var(--faint)' }}>
-                      🏢 {c.company}
-                    </div>
-                  )}
-                </div>
+                  Drill {d.no}
+                </button>
               ))}
             </div>
-          </div>
+          )}
 
-          {/* Drill Selector Bar (replaces 7 buttons) */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '10px',
-              flexWrap: 'wrap',
-              marginBottom: '16px',
-              padding: '10px 14px',
-              background: '#ffffff',
-              border: '1.5px solid var(--line)',
-              borderRadius: 'var(--radius-md)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 260px' }}>
-              <label htmlFor="drill-select" style={{ fontSize: '13px', fontWeight: 800, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
-                ⚡ Select Drill:
-              </label>
-              <select
-                id="drill-select"
-                className="custom-select"
-                value={selectedDrillNo}
-                onChange={e => setSelectedDrillNo(Number(e.target.value))}
-                style={{ flex: 1, minWidth: '180px' }}
-              >
-                {data.renshuuB.map(drill => (
-                  <option key={drill.no} value={drill.no}>
-                    Drill {drill.no}: {drill.title} ({drill.items.length} items)
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <button
-                type="button"
-                className="lesson-action-btn"
-                disabled={selectedDrillNo <= 1}
-                onClick={() => setSelectedDrillNo(prev => Math.max(1, prev - 1))}
-                title="Previous Drill"
-                style={{ padding: '6px 12px', fontSize: '12.5px' }}
-              >
-                ◀ Prev
-              </button>
-              <span style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)', padding: '0 4px' }}>
-                {selectedDrillNo} / {data.renshuuB.length}
-              </span>
-              <button
-                type="button"
-                className="lesson-action-btn"
-                disabled={selectedDrillNo >= data.renshuuB.length}
-                onClick={() => setSelectedDrillNo(prev => Math.min(data.renshuuB.length, prev + 1))}
-                title="Next Drill"
-                style={{ padding: '6px 12px', fontSize: '12.5px' }}
-              >
-                Next ▶
-              </button>
-            </div>
-          </div>
-
-          {/* Active Drill Card */}
-          {(() => {
-            const drill = data.renshuuB.find(d => d.no === selectedDrillNo) || data.renshuuB[0];
-            const drillPrefix = `B${drill.no}`;
-
-            return (
-              <div
-                style={{
-                  background: '#ffffff',
-                  border: '1.5px solid var(--line)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '18px 20px',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px' }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 900, color: 'var(--ink)', margin: 0 }}>
-                    {drill.title}
-                  </h3>
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <button
-                      type="button"
-                      onClick={() => revealAll(drillPrefix, drill.items.length)}
-                      style={{ fontSize: '11.5px', padding: '3px 8px', background: 'transparent', border: '1px solid var(--line)', borderRadius: '4px', cursor: 'pointer' }}
-                    >
-                      Show All Answers
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => hideAll(drillPrefix, drill.items.length)}
-                      style={{ fontSize: '11.5px', padding: '3px 8px', background: 'transparent', border: '1px solid var(--line)', borderRadius: '4px', cursor: 'pointer' }}
-                    >
-                      Hide All
-                    </button>
-                  </div>
+          {activeDrill && (
+            <div className="grammar-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
+                  {activeDrill.title}
+                </h3>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <button
+                    type="button"
+                    className="ex-num-chip"
+                    onClick={() => setBatchReveal(`B${activeDrill.no}`, activeDrill.items.length, true)}
+                  >
+                    Show All
+                  </button>
+                  <button
+                    type="button"
+                    className="ex-num-chip"
+                    onClick={() => setBatchReveal(`B${activeDrill.no}`, activeDrill.items.length, false)}
+                  >
+                    Hide All
+                  </button>
                 </div>
+              </div>
 
-                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '6px 0 14px', lineHeight: '1.5' }}>
-                  {drill.instruction}
-                </p>
+              {activeDrill.instruction && (
+                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: 0 }}>{activeDrill.instruction}</p>
+              )}
 
-                {/* Example (例) */}
-                <div
-                  style={{
-                    background: 'var(--bg-card-subtle)',
-                    border: '1.5px dashed var(--line)',
-                    borderRadius: '8px',
-                    padding: '12px 14px',
-                    marginBottom: '16px'
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 900, color: 'var(--primary)', textTransform: 'uppercase' }}>
-                      နမူနာ (例) — Prompt: {drill.example.prompt}
+              {activeDrill.example && (
+                <div className="grammar-formula-box" style={{ color: 'var(--ink)', background: 'var(--bg-card-subtle)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '11.5px', color: 'var(--primary)', fontWeight: 900 }}>
+                      例 (Example){activeDrill.example.prompt ? ` — ${activeDrill.example.prompt}` : ''}
                     </span>
-                    <button
-                      type="button"
-                      className="audio-btn"
-                      onClick={() => speakJapanese(drill.example.rd || drill.example.jp)}
-                      title="Listen Example"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                      </svg>
-                    </button>
+                    <SmallAudioButton text={activeDrill.example.rd || activeDrill.example.jp} />
                   </div>
-                  <div className="jp ruby-text" style={{ fontSize: '15.5px', fontWeight: 800, color: 'var(--ink)', marginTop: '4px' }}>
-                    <RubyText text={drill.example.jp} />
+                  <div className="jp ruby-text" style={{ marginTop: '4px', fontSize: '15px' }}>
+                    <RubyText text={activeDrill.example.jp} reading={activeDrill.example.rd} />
                   </div>
-                  {drill.example.rom && (
-                    <div className="lesson-romaji">
-                      {drill.example.rom}
+                  {showRomaji && activeDrill.example.rom && <div className="lesson-romaji">{activeDrill.example.rom}</div>}
+                  {showMeaning && activeDrill.example.my && (
+                    <div style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 600, marginTop: '2px' }}>
+                      {activeDrill.example.my}
                     </div>
                   )}
-                  <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px' }}>
-                    {drill.example.my}
-                  </div>
                 </div>
+              )}
 
-                {/* Numbered Exercise Items */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  {drill.items.map(it => {
-                    const itemKey = `${drillPrefix}-${it.num}`;
-                    const isRevealed = !!revealedKeys[itemKey];
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {activeDrill.items.map((it, idx) => {
+                  const key = `B${activeDrill.no}-${idx + 1}`;
+                  const isRevealed = Boolean(revealedKeys[key]);
+                  return (
+                    <div key={key} style={{ border: '1px solid var(--line-soft)', borderRadius: '10px', padding: '12px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flex: '1 1 200px' }}>
+                          <span style={{ fontWeight: 800, color: 'var(--muted)', fontSize: '13px' }}>{it.num})</span>
+                          <span className="jp ruby-text" style={{ fontWeight: 800, fontSize: '15px' }}>
+                            <RubyText text={it.prompt} reading={it.promptRd} />
+                          </span>
+                        </div>
 
-                    return (
-                      <div
-                        key={it.num}
-                        style={{
-                          border: '1px solid var(--line-soft)',
-                          borderRadius: '8px',
-                          padding: '12px 14px',
-                          background: isRevealed ? '#fcfdfd' : '#ffffff'
-                        }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                            <span style={{ fontWeight: 800, fontSize: '14px', color: 'var(--muted)', marginTop: '2px' }}>
-                              {it.num})
-                            </span>
-                            <div>
-                              <span className="jp ruby-text" style={{ fontWeight: 800, fontSize: '15px', color: 'var(--ink)' }}>
-                                <RubyText text={it.prompt} />
-                              </span>
-                            </div>
-                          </div>
-
+                        {it.answerJp || it.my ? (
                           <button
                             type="button"
                             className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
-                            onClick={() => toggleReveal(itemKey)}
-                            style={{ fontSize: '11.5px', padding: '4px 10px' }}
+                            onClick={() => toggleReveal(key)}
+                            style={{ fontSize: '12px', padding: '5px 11px' }}
                           >
-                            <span>{isRevealed ? 'Hide Answer ▴' : 'Show Answer ▾'}</span>
+                            {isRevealed ? 'Hide ▴' : 'Check Answer ▾'}
                           </button>
-                        </div>
+                        ) : null}
+                      </div>
 
-                        {/* Revealed Answer Box */}
-                        {isRevealed && (
-                          <div
-                            style={{
-                              marginTop: '10px',
-                              padding: '10px 12px',
-                              background: 'var(--bg-card-subtle)',
-                              borderRadius: '6px',
-                              borderLeft: '4px solid var(--ink)',
-                              animation: 'fadeIn 0.15s ease-out'
-                            }}
-                          >
-                            {(() => {
-                              const ansJp = it.answerJp || it.jp;
-                              const ansRd = it.answerRd || it.rd;
-                              return (
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
-                                  <div style={{ flex: '1 1 auto' }}>
-                                    <span className="jp ruby-text" style={{ fontSize: '15.5px', fontWeight: 800, color: 'var(--ink)' }}>
-                                      <RubyText text={ansJp} />
-                                    </span>
-                                    {it.rom && (
-                                      <div className="lesson-romaji">
-                                        {it.rom}
-                                      </div>
-                                    )}
-                                  </div>
-                                  <button
-                                    type="button"
-                                    className="audio-btn"
-                                    onClick={() => speakJapanese(ansRd || ansJp)}
-                                    title="Listen Answer"
-                                  >
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                                    </svg>
-                                  </button>
-                                </div>
-                              );
-                            })()}
-                            <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px' }}>
-                              {it.my}
+                      {isRevealed && (
+                        <div
+                          style={{
+                            marginTop: '10px',
+                            padding: '10px 12px',
+                            background: 'var(--bg-card-subtle)',
+                            borderRadius: '8px',
+                            borderLeft: '4px solid var(--ink)'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                            <div style={{ flex: 1 }}>
+                              <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800 }}>
+                                <RubyText text={it.answerJp} reading={it.answerRd} />
+                              </div>
+                              {showRomaji && it.rom && <div className="lesson-romaji">{it.rom}</div>}
+                              {showMeaning && it.my && (
+                                <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '2px' }}>{it.my}</div>
+                              )}
                             </div>
+                            <SmallAudioButton text={it.answerRd || it.answerJp} />
                           </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-      )}
-
-      {/* ======================================================== */}
-      {/* SUB-TAB 3: RENSHUU C (SHORT DIALOGUES 1 TO 3)            */}
-      {/* ======================================================== */}
-      {activeSubTab === 'renshuuC' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div>
-            <h3 style={{ fontSize: '16px', fontWeight: 900, color: 'var(--ink)', margin: 0 }}>
-              第1課 練習 C — Short Situational Dialogues (会話ドリル)
-            </h3>
-            <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
-              Real-world practical conversational exchanges from textbook page 34.
-            </p>
-          </div>
-
-          {/* Dialogue Selector Bar */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '10px',
-              flexWrap: 'wrap',
-              padding: '10px 14px',
-              background: '#ffffff',
-              border: '1.5px solid var(--line)',
-              borderRadius: 'var(--radius-md)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 260px' }}>
-              <label htmlFor="dialogue-select" style={{ fontSize: '13px', fontWeight: 800, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
-                💬 Select Dialogue:
-              </label>
-              <select
-                id="dialogue-select"
-                className="custom-select"
-                value={selectedDialogueNo}
-                onChange={e => setSelectedDialogueNo(e.target.value === 'all' ? 'all' : Number(e.target.value))}
-                style={{ flex: 1, minWidth: '180px' }}
-              >
-                <option value="all">View All Dialogues (1–3)</option>
-                {data.renshuuC.map(d => (
-                  <option key={d.no} value={d.no}>
-                    Dialogue {d.no}: {d.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {selectedDialogueNo !== 'all' && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <button
-                  type="button"
-                  className="lesson-action-btn"
-                  disabled={selectedDialogueNo <= 1}
-                  onClick={() => setSelectedDialogueNo(prev => Math.max(1, prev - 1))}
-                  title="Previous Dialogue"
-                  style={{ padding: '6px 12px', fontSize: '12.5px' }}
-                >
-                  ◀ Prev
-                </button>
-                <span style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)', padding: '0 4px' }}>
-                  {selectedDialogueNo} / {data.renshuuC.length}
-                </span>
-                <button
-                  type="button"
-                  className="lesson-action-btn"
-                  disabled={selectedDialogueNo >= data.renshuuC.length}
-                  onClick={() => setSelectedDialogueNo(prev => Math.min(data.renshuuC.length, prev + 1))}
-                  title="Next Dialogue"
-                  style={{ padding: '6px 12px', fontSize: '12.5px' }}
-                >
-                  Next ▶
-                </button>
-                <button
-                  type="button"
-                  className="lesson-action-btn"
-                  onClick={() => setSelectedDialogueNo('all')}
-                  style={{ padding: '6px 12px', fontSize: '12.5px' }}
-                >
-                  View All
-                </button>
-              </div>
-            )}
-          </div>
-
-          {data.renshuuC
-            .filter(item => selectedDialogueNo === 'all' || item.no === selectedDialogueNo)
-            .map(item => (
-            <div
-              key={item.no}
-              style={{
-                background: '#ffffff',
-                border: '1.5px solid var(--line)',
-                borderRadius: 'var(--radius-md)',
-                padding: '16px 20px',
-                boxShadow: 'var(--shadow-sm)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '6px' }}>
-                <span
-                  style={{
-                    background: 'var(--ink)',
-                    color: '#ffffff',
-                    fontWeight: 900,
-                    fontSize: '12px',
-                    padding: '2px 8px',
-                    borderRadius: '6px'
-                  }}
-                >
-                  Dialogue {item.no}
-                </span>
-                <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink)' }}>
-                  {item.title}
-                </span>
-              </div>
-              <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '0 0 12px' }}>
-                {item.descMy}
-              </p>
-
-              {/* Base Dialogue Script */}
-              <div
-                style={{
-                  background: 'var(--bg-card-subtle)',
-                  borderRadius: '8px',
-                  padding: '12px 14px',
-                  border: '1px solid var(--line-soft)',
-                  marginBottom: '14px'
-                }}
-              >
-                <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--primary)', marginBottom: '8px' }}>
-                  စကားပြော မူရင်းပုံစံ (Original Script):
-                </div>
-                {item.dialogue.map((line, lIdx) => (
-                  <div key={lIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '6px' }}>
-                    <span
-                      style={{
-                        background: line.role === 'A' ? '#0f172a' : '#475569',
-                        color: '#fff',
-                        fontWeight: 900,
-                        fontSize: '11px',
-                        padding: '1px 6px',
-                        borderRadius: '4px',
-                        marginTop: '3px'
-                      }}
-                    >
-                      {line.role}
-                    </span>
-                    <div style={{ flex: '1 1 auto' }}>
-                      <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink)' }}>
-                        <RubyText text={line.jp} />
-                      </div>
-                      {line.rom && (
-                        <div className="lesson-romaji">{line.rom}</div>
+                        </div>
                       )}
-                      <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>{line.my}</div>
                     </div>
-                    <button
-                      type="button"
-                      className="audio-btn"
-                      onClick={() => speakJapanese(line.rd || line.jp)}
-                      title="Listen"
-                    >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                      </svg>
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              {/* Substitutions */}
-              <div style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)', marginBottom: '8px' }}>
-                အစားထိုးလေ့ကျင့်ရန်ပုံစံများ (Substitutions 1 &amp; 2):
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
-                {item.substitutions.map(sub => (
-                  <div
-                    key={sub.num}
-                    style={{
-                      border: '1.5px dashed var(--line)',
-                      borderRadius: '8px',
-                      padding: '10px 12px',
-                      background: '#ffffff'
-                    }}
-                  >
-                    <div style={{ fontWeight: 800, fontSize: '12px', color: 'var(--ink)', marginBottom: '6px' }}>
-                      {sub.num}) {sub.label}
-                    </div>
-                    {sub.lines.map((sLine, sIdx) => (
-                      <div key={sIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--muted)' }}>
-                          {sLine.role}:
-                        </span>
-                        <div style={{ flex: '1 1 auto' }}>
-                          <div className="jp ruby-text" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink)' }}>
-                            <RubyText text={sLine.jp} />
-                          </div>
-                          {sLine.rom && (
-                            <div className="lesson-romaji">{sLine.rom}</div>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          className="audio-btn"
-                          onClick={() => speakJapanese(sLine.rd || sLine.jp)}
-                          title="Listen"
-                          style={{ width: '24px', height: '24px' }}
-                        >
-                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                          </svg>
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
-          ))}
+          )}
         </div>
       )}
 
-      {/* ======================================================== */}
-      {/* SUB-TAB 4: MONDAI (REVIEW QUESTIONS 1 TO 6)               */}
-      {/* ======================================================== */}
-      {activeSubTab === 'mondai' && (
-        <div>
-          {/* Question Selector Bar (replaces 6 buttons) */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '10px',
-              flexWrap: 'wrap',
-              marginBottom: '16px',
-              padding: '10px 14px',
-              background: '#ffffff',
-              border: '1.5px solid var(--line)',
-              borderRadius: 'var(--radius-md)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 260px' }}>
-              <label htmlFor="mondai-select" style={{ fontSize: '13px', fontWeight: 800, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
-                📋 Select Question:
-              </label>
-              <select
-                id="mondai-select"
-                className="custom-select"
-                value={selectedMondaiNo}
-                onChange={e => setSelectedMondaiNo(Number(e.target.value))}
-                style={{ flex: 1, minWidth: '180px' }}
-              >
-                {data.mondai.map(m => (
-                  <option key={m.no} value={m.no}>
-                    Question {m.no}: {m.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+      {/* PART C: SITUATIONAL DIALOGUES */}
+      {activeSubTab === 'renshuuC' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {renshuuC.length > 1 && (
+            <div className="ex-num-chips">
               <button
                 type="button"
-                className="lesson-action-btn"
-                disabled={selectedMondaiNo <= 1}
-                onClick={() => setSelectedMondaiNo(prev => Math.max(1, prev - 1))}
-                title="Previous Question"
-                style={{ padding: '6px 12px', fontSize: '12.5px' }}
+                className={`ex-num-chip ${selectedDialogueIdx === 'all' ? 'active' : ''}`}
+                onClick={() => setSelectedDialogueIdx('all')}
               >
-                ◀ Prev Q
+                All ({renshuuC.length})
               </button>
-              <span style={{ fontSize: '12.5px', fontWeight: 800, color: 'var(--muted)', padding: '0 4px' }}>
-                {selectedMondaiNo} / {data.mondai.length}
-              </span>
-              <button
-                type="button"
-                className="lesson-action-btn"
-                disabled={selectedMondaiNo >= data.mondai.length}
-                onClick={() => setSelectedMondaiNo(prev => Math.min(data.mondai.length, prev + 1))}
-                title="Next Question"
-                style={{ padding: '6px 12px', fontSize: '12.5px' }}
-              >
-                Next Q ▶
-              </button>
+              {renshuuC.map((d, i) => (
+                <button
+                  key={d.no}
+                  type="button"
+                  className={`ex-num-chip ${selectedDialogueIdx === i ? 'active' : ''}`}
+                  onClick={() => setSelectedDialogueIdx(i)}
+                >
+                  Dialogue {d.no}
+                </button>
+              ))}
             </div>
-          </div>
+          )}
 
-          {/* Active Mondai Card */}
-          {(() => {
-            const m = data.mondai.find(item => item.no === selectedMondaiNo) || data.mondai[0];
-            const mPrefix = `M${m.no}`;
+          {renshuuC
+            .filter((_, i) => selectedDialogueIdx === 'all' || selectedDialogueIdx === i)
+            .map(item => (
+              <div key={item.no} className="grammar-card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span className="lesson-dir-badge">Dialogue {item.no}</span>
+                  <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink)' }}>{item.title}</span>
+                </div>
+                {showMeaning && item.descMy && (
+                  <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: 0 }}>{item.descMy}</p>
+                )}
 
-            return (
-              <div
-                style={{
-                  background: '#ffffff',
-                  border: '1.5px solid var(--line)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '18px 20px',
-                  boxShadow: 'var(--shadow-sm)'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px' }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 900, color: 'var(--ink)', margin: 0 }}>
-                    {m.title}
-                  </h3>
-                  {m.items && (
-                    <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        type="button"
-                        onClick={() => revealAll(mPrefix, m.items.length)}
-                        style={{ fontSize: '11.5px', padding: '3px 8px', background: 'transparent', border: '1px solid var(--line)', borderRadius: '4px', cursor: 'pointer' }}
-                      >
-                        Show Answers
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => hideAll(mPrefix, m.items.length)}
-                        style={{ fontSize: '11.5px', padding: '3px 8px', background: 'transparent', border: '1px solid var(--line)', borderRadius: '4px', cursor: 'pointer' }}
-                      >
-                        Hide
-                      </button>
+                <div className="kaiwa-bubbles">
+                  {item.dialogue.map((ln, lIdx) => (
+                    <div key={lIdx} className={`kaiwa-bubble ${lIdx % 2 === 1 ? 'alt' : ''}`}>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1 }}>
+                        <span className="lesson-dir-badge" style={{ background: lIdx % 2 === 0 ? 'var(--ink)' : 'var(--muted)' }}>
+                          {ln.speaker}
+                        </span>
+                        <div style={{ flex: 1 }}>
+                          <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800 }}>
+                            <RubyText text={ln.jp} reading={ln.rd} />
+                          </div>
+                          {showRomaji && ln.rom && <div className="lesson-romaji">{ln.rom}</div>}
+                          {showMeaning && ln.my && (
+                            <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '2px' }}>{ln.my}</div>
+                          )}
+                        </div>
+                      </div>
+                      <SmallAudioButton text={ln.rd || ln.jp} />
                     </div>
-                  )}
+                  ))}
                 </div>
 
-                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '6px 0 14px', lineHeight: '1.5' }}>
-                  {m.instruction}
-                </p>
-
-                {/* Mondai 1: Self Q&A */}
-                {m.no === 1 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {m.items.map(it => {
-                      const itemKey = `${mPrefix}-${it.num}`;
-                      const isRevealed = !!revealedKeys[itemKey];
-
-                      return (
+                {item.substitutions.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--muted)' }}>
+                      အစားထိုးလေ့ကျင့်ရန် (Variations):
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '8px' }}>
+                      {item.substitutions.map(sub => (
                         <div
-                          key={it.num}
+                          key={sub.num}
                           style={{
-                            border: '1px solid var(--line-soft)',
-                            borderRadius: '8px',
-                            padding: '12px 14px',
+                            border: '1.5px dashed var(--line)',
+                            borderRadius: '10px',
+                            padding: '10px 12px',
                             background: '#ffffff'
                           }}
                         >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                              <span style={{ fontWeight: 800, color: 'var(--muted)', marginTop: '2px' }}>{it.num})</span>
-                              <div>
-                                <span className="jp ruby-text" style={{ fontWeight: 800, fontSize: '15px', color: 'var(--ink)' }}>
-                                  <RubyText text={it.q} />
-                                </span>
-                              </div>
-                              <button
-                                type="button"
-                                className="audio-btn"
-                                onClick={() => speakJapanese(it.qRd || it.q)}
-                                title="Listen Question"
-                              >
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                                </svg>
-                              </button>
-                            </div>
-                            <button
-                              type="button"
-                              className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
-                              onClick={() => toggleReveal(itemKey)}
-                              style={{ fontSize: '11px', padding: '3px 8px' }}
-                            >
-                              {isRevealed ? 'Hide' : 'Answer'}
-                            </button>
+                          <div style={{ fontWeight: 800, fontSize: '12.5px', marginBottom: '6px' }}>
+                            {sub.num}) {sub.label}
                           </div>
-                          {isRevealed && (
-                            <div style={{ marginTop: '8px', padding: '8px 10px', background: 'var(--bg-card-subtle)', borderRadius: '6px', borderLeft: '3px solid var(--ink)' }}>
-                              <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ink)' }} className="jp ruby-text">
-                                ➔ <RubyText text={it.sampleAns} />
+                          {sub.descMy && <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{sub.descMy}</div>}
+                          {sub.lines.map((sl, sIdx) => (
+                            <div key={sIdx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginTop: '4px' }}>
+                              <div style={{ fontSize: '13.5px', fontWeight: 700 }} className="jp ruby-text">
+                                <span style={{ color: 'var(--muted)', marginRight: '4px' }}>{sl.speaker}:</span>
+                                <RubyText text={sl.jp} reading={sl.rd} />
                               </div>
-                              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
-                                {it.my}
-                              </div>
+                              <SmallAudioButton text={sl.rd || sl.jp} />
                             </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Mondai 2: Situation Match */}
-                {m.no === 2 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {m.items.map((it, idx) => {
-                      const itemKey = `${mPrefix}-${idx + 1}`;
-                      const isRevealed = !!revealedKeys[itemKey];
-
-                      return (
-                        <div
-                          key={idx}
-                          style={{
-                            border: '1px solid var(--line-soft)',
-                            borderRadius: '8px',
-                            padding: '12px 14px',
-                            background: '#ffffff'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flex: '1 1 auto' }}>
-                              <span style={{ fontWeight: 800, color: 'var(--muted)', marginTop: '2px' }}>{it.num})</span>
-                              <div>
-                                <div className="jp ruby-text" style={{ fontWeight: 800, fontSize: '14.5px', color: 'var(--ink)' }}>
-                                  <RubyText text={it.dialogue} />
-                                </div>
-                                <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
-                                  {it.meaningMy}
-                                </div>
-                              </div>
-                              <button
-                                type="button"
-                                className="audio-btn"
-                                onClick={() => speakJapanese(it.dialogueRd || it.dialogue)}
-                                title="Listen Script"
-                              >
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                                </svg>
-                              </button>
-                            </div>
-                            <button
-                              type="button"
-                              className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
-                              onClick={() => toggleReveal(itemKey)}
-                              style={{ fontSize: '11px', padding: '3px 8px' }}
-                            >
-                              {isRevealed ? 'Hide' : 'Answer'}
-                            </button>
-                          </div>
-                          {isRevealed && (
-                            <div style={{ marginTop: '8px', padding: '8px 10px', background: 'var(--bg-card-subtle)', borderRadius: '6px', borderLeft: '3px solid var(--ink)' }}>
-                              <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--ink)' }}>
-                                ✅ အဖြေမှန်: {it.correctOption}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Mondai 3: True / False */}
-                {m.no === 3 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {m.items.map(it => {
-                      const itemKey = `${mPrefix}-${it.num}`;
-                      const isRevealed = !!revealedKeys[itemKey];
-
-                      return (
-                        <div
-                          key={it.num}
-                          style={{
-                            border: '1px solid var(--line-soft)',
-                            borderRadius: '8px',
-                            padding: '12px 14px',
-                            background: '#ffffff'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
-                            <div style={{ flex: '1 1 auto' }}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <span style={{ fontWeight: 800, color: 'var(--muted)' }}>{it.num})</span>
-                                <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--faint)' }}>Conversation:</span>
-                                <button
-                                  type="button"
-                                  className="audio-btn"
-                                  onClick={() => speakJapanese(it.dialogueRd || it.dialogue)}
-                                  title="Listen Conversation"
-                                >
-                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                                  </svg>
-                                </button>
-                              </div>
-                              <div className="jp ruby-text" style={{ fontSize: '13.5px', color: 'var(--ink)', margin: '4px 0 6px', whiteSpace: 'pre-line', background: 'var(--bg-card-subtle)', padding: '6px 10px', borderRadius: '6px' }}>
-                                <RubyText text={it.dialogue} />
-                              </div>
-                              <div className="jp ruby-text" style={{ fontSize: '14.5px', fontWeight: 800, color: 'var(--ink)' }}>
-                                <RubyText text={it.statement} />
-                              </div>
-                              <div style={{ fontSize: '12px', color: 'var(--muted)' }}>
-                                {it.statementMy}
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
-                              onClick={() => toggleReveal(itemKey)}
-                              style={{ fontSize: '11px', padding: '3px 8px' }}
-                            >
-                              {isRevealed ? 'Hide' : 'Check'}
-                            </button>
-                          </div>
-                          {isRevealed && (
-                            <div style={{ marginTop: '8px', padding: '8px 10px', background: 'var(--bg-card-subtle)', borderRadius: '6px', borderLeft: `4px solid ${it.isCorrect ? '#16a34a' : '#dc2626'}` }}>
-                              <div style={{ fontSize: '14px', fontWeight: 900, color: it.isCorrect ? '#16a34a' : '#dc2626' }}>
-                                Result: {it.symbol} ({it.isCorrect ? 'မှန်ပါသည်' : 'မှားယွင်းပါသည်'})
-                              </div>
-                              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
-                                {it.reasonMy}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Mondai 4: Question Word Fill-in */}
-                {m.no === 4 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {m.items.map(it => {
-                      const itemKey = `${mPrefix}-${it.num}`;
-                      const isRevealed = !!revealedKeys[itemKey];
-
-                      return (
-                        <div
-                          key={it.num}
-                          style={{
-                            border: '1px solid var(--line-soft)',
-                            borderRadius: '8px',
-                            padding: '12px 14px',
-                            background: '#ffffff'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                            <div>
-                              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                                <span style={{ fontWeight: 800, color: 'var(--muted)', marginTop: '2px' }}>{it.num})</span>
-                                <div>
-                                  <span className="jp ruby-text" style={{ fontWeight: 800, fontSize: '14.5px', color: 'var(--ink)' }}>
-                                    <RubyText text={it.q} />
-                                  </span>
-                                </div>
-                              </div>
-                              <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
-                                {it.options.map((opt, oIdx) => (
-                                  <span key={oIdx} style={{ fontSize: '11.5px', background: 'var(--bg-card-subtle)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--line-soft)' }}>
-                                    {opt}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
-                              onClick={() => toggleReveal(itemKey)}
-                              style={{ fontSize: '11px', padding: '3px 8px' }}
-                            >
-                              {isRevealed ? 'Hide' : 'Answer'}
-                            </button>
-                          </div>
-                          {isRevealed && (
-                            <div style={{ marginTop: '8px', padding: '8px 10px', background: 'var(--bg-card-subtle)', borderRadius: '6px', borderLeft: '3px solid var(--ink)' }}>
-                              <div style={{ fontSize: '14px', fontWeight: 900, color: 'var(--ink)' }}>
-                                ✅ အဖြေမှန်: <span className="jp">{it.ans}</span>
-                              </div>
-                              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
-                                {it.my}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Mondai 5: Particle Practice */}
-                {m.no === 5 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {m.items.map(it => {
-                      const itemKey = `${mPrefix}-${it.num}`;
-                      const isRevealed = !!revealedKeys[itemKey];
-
-                      return (
-                        <div
-                          key={it.num}
-                          style={{
-                            border: '1px solid var(--line-soft)',
-                            borderRadius: '8px',
-                            padding: '12px 14px',
-                            background: '#ffffff'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                              <span style={{ fontWeight: 800, color: 'var(--muted)', marginTop: '2px' }}>{it.num})</span>
-                              <div>
-                                <span className="jp ruby-text" style={{ fontWeight: 800, fontSize: '15px', color: 'var(--ink)' }}>
-                                  <RubyText text={it.q} />
-                                </span>
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
-                              onClick={() => toggleReveal(itemKey)}
-                              style={{ fontSize: '11px', padding: '3px 8px' }}
-                            >
-                              {isRevealed ? 'Hide' : 'Answer'}
-                            </button>
-                          </div>
-                          {isRevealed && (
-                            <div style={{ marginTop: '8px', padding: '8px 10px', background: 'var(--bg-card-subtle)', borderRadius: '6px', borderLeft: '3px solid var(--ink)' }}>
-                              <div style={{ fontSize: '14px', fontWeight: 900, color: 'var(--ink)' }}>
-                                ✅ အဖြေမှန် ဝိဘတ်: <span className="jp">{it.ans}</span>
-                              </div>
-                              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
-                                {it.my}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Mondai 6: Self-Introduction Writing Template */}
-                {m.no === 6 && (
-                  <div
-                    style={{
-                      border: '1.5px solid var(--line)',
-                      borderRadius: '8px',
-                      padding: '16px',
-                      background: 'var(--bg-card-subtle)'
-                    }}
-                  >
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      {m.template.map((row, rIdx) => (
-                        <div key={rIdx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: '#ffffff', borderRadius: '6px', border: '1px solid var(--line-soft)' }}>
-                          <div>
-                            <div className="jp ruby-text" style={{ fontSize: '16px', fontWeight: 800, color: 'var(--ink)' }}>
-                              <RubyText text={row.jp} />
-                            </div>
-                            <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '2px' }}>
-                              {row.my}
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            className="audio-btn"
-                            onClick={() => speakJapanese(row.rd || row.jp)}
-                            title="Listen"
-                          >
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                            </svg>
-                          </button>
+                          ))}
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
               </div>
-            );
-          })()}
+            ))}
+        </div>
+      )}
+
+      {/* PART D: MONDAI REVIEW */}
+      {activeSubTab === 'mondai' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {mondai.length > 1 && (
+            <div className="ex-num-chips">
+              {mondai.map((m, i) => (
+                <button
+                  key={m.no}
+                  type="button"
+                  className={`ex-num-chip ${selectedMondaiIdx === i ? 'active' : ''}`}
+                  onClick={() => setSelectedMondaiIdx(i)}
+                >
+                  Q{m.no}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {activeMondai && (
+            <div className="grammar-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 900, margin: 0 }}>{activeMondai.title}</h3>
+                {activeMondai.items.length > 0 && (
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <button
+                      type="button"
+                      className="ex-num-chip"
+                      onClick={() => setBatchReveal(`M${activeMondai.no}`, activeMondai.items.length, true)}
+                    >
+                      Show Answers
+                    </button>
+                    <button
+                      type="button"
+                      className="ex-num-chip"
+                      onClick={() => setBatchReveal(`M${activeMondai.no}`, activeMondai.items.length, false)}
+                    >
+                      Hide
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {activeMondai.instruction && (
+                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: 0 }}>{activeMondai.instruction}</p>
+              )}
+
+              {activeMondai.passage && (
+                <div className="grammar-subrule">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="grammar-subrule-label">Reading Passage (読解)</span>
+                    <SmallAudioButton text={activeMondai.passageRd || activeMondai.passage} />
+                  </div>
+                  <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800, whiteSpace: 'pre-line' }}>
+                    <RubyText text={activeMondai.passage} reading={activeMondai.passageRd} />
+                  </div>
+                  {showMeaning && activeMondai.passageMy && (
+                    <div style={{ fontSize: '12.5px', color: 'var(--muted)' }}>{activeMondai.passageMy}</div>
+                  )}
+                </div>
+              )}
+
+              {activeMondai.items.map((it, idx) => {
+                const key = `M${activeMondai.no}-${idx + 1}`;
+                const isRevealed = Boolean(revealedKeys[key]);
+
+                return (
+                  <div key={key} style={{ border: '1px solid var(--line-soft)', borderRadius: '10px', padding: '12px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
+                      <div style={{ flex: '1 1 220px' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                          <span style={{ fontWeight: 800, color: 'var(--muted)', fontSize: '13px' }}>{it.num})</span>
+                          <div className="jp ruby-text" style={{ fontWeight: 800, fontSize: '14.5px', whiteSpace: 'pre-line' }}>
+                            <RubyText text={it.prompt} reading={it.promptRd} />
+                          </div>
+                        </div>
+                        {it.statement && (
+                          <div className="jp ruby-text" style={{ fontWeight: 800, fontSize: '14.5px', marginTop: '6px' }}>
+                            <RubyText text={it.statement} reading={it.statementRd} />
+                          </div>
+                        )}
+                        {showMeaning && it.meaning && (
+                          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>{it.meaning}</div>
+                        )}
+                        {it.options.length > 0 && (
+                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
+                            {it.options.map((opt, oIdx) => (
+                              <span key={oIdx} className="word-tag" style={{ fontSize: '12px' }}>{opt}</span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <SmallAudioButton text={it.promptRd} />
+                        {(it.answerText || it.explanation) && (
+                          <button
+                            type="button"
+                            className={`lesson-action-btn ${isRevealed ? 'primary' : ''}`}
+                            onClick={() => toggleReveal(key)}
+                            style={{ fontSize: '11.5px', padding: '4px 10px' }}
+                          >
+                            {isRevealed ? 'Hide' : 'Answer'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {isRevealed && (
+                      <div
+                        style={{
+                          marginTop: '10px',
+                          padding: '10px 12px',
+                          background: 'var(--bg-card-subtle)',
+                          borderRadius: '8px',
+                          borderLeft: `4px solid ${typeof it.isCorrect === 'boolean' ? (it.isCorrect ? 'var(--ok)' : 'var(--bad)') : 'var(--ink)'}`
+                        }}
+                      >
+                        {it.answerText && (
+                          <div className="jp ruby-text" style={{ fontWeight: 900, fontSize: '14.5px', color: typeof it.isCorrect === 'boolean' ? (it.isCorrect ? 'var(--ok)' : 'var(--bad)') : 'var(--ink)' }}>
+                            <RubyText text={it.answerText} reading={it.answerRd} />
+                          </div>
+                        )}
+                        {showMeaning && it.explanation && (
+                          <div style={{ fontSize: '12.5px', color: 'var(--muted)', marginTop: '3px' }}>{it.explanation}</div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {activeMondai.answerKey && (
+                <div className="grammar-subrule">
+                  <div className="grammar-subrule-label">Answer Key</div>
+                  <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontSize: '12.5px', fontFamily: 'inherit', color: 'var(--ink-secondary)' }}>
+                    {activeMondai.answerKey}
+                  </pre>
+                </div>
+              )}
+
+              {activeMondai.template.length > 0 && (
+                <div className="grammar-subrule">
+                  {activeMondai.template.map((row, rIdx) => (
+                    <div key={rIdx} className="grammar-example-row">
+                      <div>
+                        <div className="jp ruby-text" style={{ fontWeight: 800, fontSize: '15px' }}>
+                          <RubyText text={row.jp} reading={row.rd} />
+                        </div>
+                        {showMeaning && <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{row.my}</div>}
+                      </div>
+                      <SmallAudioButton text={row.rd || row.jp} />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
