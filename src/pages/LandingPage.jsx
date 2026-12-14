@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ANDROID_APK_URL, ANDROID_APK_VERSION } from '../utils/appRelease';
 
 const TRACKS = [
   {
@@ -157,15 +158,15 @@ export default function LandingPage() {
         {/* Android Mobile App Download Strip */}
         <div className="portal-app-download-card">
           <div className="portal-download-left">
-            <span className="portal-download-pill">ANDROID APK · v1.0.0</span>
+            <span className="portal-download-pill">ANDROID APK · {ANDROID_APK_VERSION}</span>
             <div>
               <h3 className="roadmap-title">Ken Japanese Learning App</h3>
               <p className="roadmap-sub">ဖုန်းထဲတွင် Offline အသုံးပြုနိုင်ရန် Android APK ကို တိုက်ရိုက်ဒေါင်းလုဒ်ဆွဲနိုင်ပါတယ်။</p>
             </div>
           </div>
           <a
-            href="/downloads/ken-japanese-learning-n5-v1.0.0.apk"
-            download="ken-japanese-learning-n5-v1.0.0.apk"
+            href={ANDROID_APK_URL}
+            rel="noopener noreferrer"
             className="portal-download-btn"
           >
             <span>Download App</span>

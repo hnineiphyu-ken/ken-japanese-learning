@@ -1,4 +1,5 @@
 import React from 'react';
+import { ANDROID_APK_URL } from '../utils/appRelease';
 
 export default function Footer() {
   return (
@@ -14,8 +15,8 @@ export default function Footer() {
         </p>
         <div className="footer-download-row">
           <a
-            href="/downloads/ken-japanese-learning-n5-v1.0.0.apk"
-            download="ken-japanese-learning-n5-v1.0.0.apk"
+            href={ANDROID_APK_URL}
+            rel="noopener noreferrer"
             className="footer-download-link"
           >
             Download App (Android APK)
