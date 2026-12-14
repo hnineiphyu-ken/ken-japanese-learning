@@ -2055,6 +2055,92 @@ rt {
   white-space: nowrap;
 }
 
+/* Android App Download Strip & Footer Action */
+.portal-app-download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  gap: 14px;
+}
+.portal-download-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.portal-download-pill {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--primary-faint);
+  border: 1px solid rgba(199, 62, 44, 0.25);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.portal-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.portal-download-btn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+.footer-download-row {
+  margin-top: 12px;
+}
+.footer-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--bg-card-subtle);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-download-link:hover {
+  border-color: var(--ink);
+  background: #ffffff;
+}
+@media (max-width: 640px) {
+  .portal-app-download-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 13px 14px;
+    gap: 10px;
+  }
+  .portal-download-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .portal-download-btn {
+    width: 100%;
+  }
+}
+
 /* Mobile Highlights Toggle */
 .portal-highlights-toggle-row {
   display: none;

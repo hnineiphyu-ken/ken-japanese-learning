@@ -153,6 +153,29 @@ export default function LandingPage() {
           </div>
           <span className="roadmap-badge">Upcoming</span>
         </div>
+
+        {/* Android Mobile App Download Strip */}
+        <div className="portal-app-download-card">
+          <div className="portal-download-left">
+            <span className="portal-download-pill">ANDROID APK · v1.0.0</span>
+            <div>
+              <h3 className="roadmap-title">Ken Japanese Learning App</h3>
+              <p className="roadmap-sub">ဖုန်းထဲတွင် Offline အသုံးပြုနိုင်ရန် Android APK ကို တိုက်ရိုက်ဒေါင်းလုဒ်ဆွဲနိုင်ပါတယ်။</p>
+            </div>
+          </div>
+          <a
+            href="/downloads/ken-japanese-learning-n5-v1.0.0.apk"
+            download="ken-japanese-learning-n5-v1.0.0.apk"
+            className="portal-download-btn"
+          >
+            <span>Download App</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
+        </div>
       </section>
 
       {/* Mobile Toggle for Highlights */}
