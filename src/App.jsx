@@ -1,6 +1,7 @@
-import React, { lazy } from 'react';
+import React, { lazy, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
+import { warmupSpeech } from './utils/speech';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const HiraganaPage = lazy(() => import('./pages/HiraganaPage'));
@@ -12,6 +13,10 @@ const LessonsPage = lazy(() => import('./pages/LessonsPage'));
 const LessonDetailPage = lazy(() => import('./pages/LessonDetailPage'));
 
 export default function App() {
+  useEffect(() => {
+    warmupSpeech();
+  }, []);
+
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
