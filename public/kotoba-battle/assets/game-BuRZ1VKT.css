@@ -2,3 +2,5 @@
 .kb-planet-ring{filter:drop-shadow(0 0 6px rgba(246,196,83,.75))}
 .kb-shield-star{animation:kb-shield-twinkle 1.8s ease-in-out infinite alternate}
 @keyframes kb-shield-twinkle{from{opacity:.25}to{opacity:1}}
+
+.kb-shield-svg-wrap{width:42%;height:58%;bottom:7%}.kb-shield-svg-wrap.boss{width:46%;height:64%;bottom:7.5%}.kb-shield-svg-wrap.kb-shield-back{z-index:19}
