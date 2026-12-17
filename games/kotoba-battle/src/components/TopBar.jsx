@@ -70,11 +70,11 @@ export default function TopBar({
         {screen === 'map' ? (
           <button
             type="button"
-            className="kb-nav-chip"
+            className="kb-nav-chip kb-show-tablet"
             onClick={onOpenCollection}
           >
-            <span>🎒</span>
-            <span className="kb-hide-xs">Collection</span>
+            <span>👑</span>
+            <span>Collection</span>
           </button>
         ) : null}
 

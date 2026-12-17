@@ -89,21 +89,26 @@ class ArenaScene extends Phaser.Scene {
 
   preload() {
     const base = '/kotoba-battle/assets/characters';
+    const outfit = findOutfit(this.state.outfitId);
+    const outfitPrefix = outfit?.texturePrefix || 'nebby';
     for (const pose of OUTFIT_POSES) {
-      this.load.image(`nebby-${pose}`, `${base}/nebby-${pose}.webp`);
+      this.load.image(`${outfitPrefix}-${pose}`, `${base}/${outfitPrefix}-${pose}.webp`);
     }
-    for (const slug of OUTFIT_SLUGS) {
-      for (const pose of OUTFIT_POSES) {
-        this.load.image(`nebby-${slug}-${pose}`, `${base}/nebby-${slug}-${pose}.webp`);
-      }
+    if (outfitPrefix !== 'nebby') {
+      this.load.image('nebby-front', `${base}/nebby-front.webp`);
     }
-    for (const monster of MONSTER_SPRITES) {
-      this.load.image(monster, `${base}/${monster}.webp`);
-      this.load.image(`devil-${monster}`, `${base}/devil-${monster}.webp`);
-      for (const pose of MONSTER_POSES) {
-        this.load.image(`${monster}-${pose}`, `${base}/${monster}-${pose}.webp`);
-        this.load.image(`devil-${monster}-${pose}`, `${base}/devil-${monster}-${pose}.webp`);
-      }
+
+    const companion = findFriend(this.state.companionId);
+    if (companion?.sprite) {
+      this.load.image(companion.sprite, `${base}/${companion.sprite}.webp`);
+    }
+
+    const monster = this.state.enemySprite || 'star-slime';
+    this.load.image(monster, `${base}/${monster}.webp`);
+    this.load.image(`devil-${monster}`, `${base}/devil-${monster}.webp`);
+    for (const pose of MONSTER_POSES) {
+      this.load.image(`${monster}-${pose}`, `${base}/${monster}-${pose}.webp`);
+      this.load.image(`devil-${monster}-${pose}`, `${base}/devil-${monster}-${pose}.webp`);
     }
   }
 

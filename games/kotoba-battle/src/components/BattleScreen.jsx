@@ -391,12 +391,12 @@ export default function BattleScreen({
 
   return (
     <div className="kb-battle-layout">
-      {/* LEFT / TOP: Phaser Battle Stage + HP Bars + Feedback */}
+      {/* LEFT / TOP: Seamless Starry Phaser Stage + Slim Floating HP Bars + Feedback */}
       <section className="kb-arena-column">
-        <div className="kb-arena-panel">
-          {/* Crisp HTML HP / Shield HUD anchored safely at top inside arena */}
+        <div className="kb-arena-stage-wrap">
+          {/* Slim Floating HP / Shield Bars */}
           <div className="kb-hp-hud">
-            <div className="kb-hp-card nebby">
+            <div className="kb-hp-bar nebby">
               <div className="kb-hp-label-row">
                 <strong>Nebby</strong>
                 <span>{hud.nebbyHp} / {nebbyMaxHp}</span>
@@ -411,14 +411,16 @@ export default function BattleScreen({
               ) : null}
             </div>
 
-            <div className="kb-hp-card enemy">
+            <div className="kb-hp-bar enemy">
               <div className="kb-hp-label-row">
                 <strong>
                   {monsterSpec.isBoss ? '👑 ' : ''}
                   {monsterSpec.name}
                   {enemyDevil ? ' (Devil)' : ''}
                 </strong>
-                <span>{hud.enemyHp} / {monsterSpec.maxHp}</span>
+                <span>
+                  {hud.enemyHp} / {monsterSpec.maxHp}
+                </span>
               </div>
               <div className="kb-hp-track">
                 <div className="kb-hp-fill enemy" style={{ width: `${enemyHpPct}%` }} />
@@ -449,48 +451,46 @@ export default function BattleScreen({
           />
         </div>
 
-        {/* Dedicated Status / Feedback Bar (zero overlap with sprites/bubbles) */}
+        {/* Clean Single-Line Starlight Feedback (no box clutter) */}
         <div className={`kb-status-bar ${statusMessage.tone}`} role="status" aria-live="polite">
           {statusMessage.text}
         </div>
       </section>
 
-      {/* RIGHT / BOTTOM: Question Card + Skills + 2x2 Options */}
+      {/* RIGHT / BOTTOM: Floating Question Card (top-border pills) + 2x2 Pastel Candy Buttons */}
       <section className="kb-command-column">
         {question ? (
           <div className="kb-question-card">
-            <div className="kb-q-header">
-              <span className="kb-q-type-pill">{question.typeLabelMy}</span>
-              <div className="kb-q-tools">
+            <span className="kb-q-type-pill">{question.typeLabelMy}</span>
+            <div className="kb-q-tools">
+              <button
+                type="button"
+                className="kb-tool-btn hint"
+                disabled={answerLocked || hud.hintsLeft <= 0 || disabledChoices.size > 0}
+                onClick={handleHint}
+              >
+                💡 Hint {hud.hintsLeft}
+              </button>
+              {nebbyStats.shieldBreakUnlocked ? (
                 <button
                   type="button"
-                  className="kb-tool-btn hint"
-                  disabled={answerLocked || hud.hintsLeft <= 0 || disabledChoices.size > 0}
-                  onClick={handleHint}
+                  className="kb-tool-btn skill"
+                  disabled={answerLocked || hud.shieldBreakUsed || hud.shieldLayers <= 0}
+                  onClick={handleShieldBreak}
                 >
-                  💡 Hint {hud.hintsLeft}
+                  🛡 Break
                 </button>
-                {nebbyStats.shieldBreakUnlocked ? (
-                  <button
-                    type="button"
-                    className="kb-tool-btn skill"
-                    disabled={answerLocked || hud.shieldBreakUsed || hud.shieldLayers <= 0}
-                    onClick={handleShieldBreak}
-                  >
-                    🛡 Break
-                  </button>
-                ) : null}
-                {nebbyStats.healUnlocked ? (
-                  <button
-                    type="button"
-                    className="kb-tool-btn heal"
-                    disabled={answerLocked || hud.healUsed || hud.nebbyHp >= nebbyMaxHp}
-                    onClick={handleHeal}
-                  >
-                    💚 Heal
-                  </button>
-                ) : null}
-              </div>
+              ) : null}
+              {nebbyStats.healUnlocked ? (
+                <button
+                  type="button"
+                  className="kb-tool-btn heal"
+                  disabled={answerLocked || hud.healUsed || hud.nebbyHp >= nebbyMaxHp}
+                  onClick={handleHeal}
+                >
+                  💚 Heal
+                </button>
+              ) : null}
             </div>
 
             <div className="kb-q-body">
