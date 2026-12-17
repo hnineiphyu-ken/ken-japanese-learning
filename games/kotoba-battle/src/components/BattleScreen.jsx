@@ -260,7 +260,7 @@ export default function BattleScreen({
               setEnemyBefriended(true);
             }
           });
-        }, 860);
+        }, 1180);
 
         queueTimer(() => {
           if (sessionRef.current !== activeSession) return;
@@ -286,12 +286,12 @@ export default function BattleScreen({
             wrongCount: b.wrongCount,
             bestCombo: b.bestCombo,
           });
-        }, victory ? 2750 : 2050);
+        }, victory ? 3200 : 2400);
       } else {
         queueTimer(() => {
           if (sessionRef.current !== activeSession) return;
           loadNextQuestion();
-        }, 1350);
+        }, 1500);
       }
     },
     [

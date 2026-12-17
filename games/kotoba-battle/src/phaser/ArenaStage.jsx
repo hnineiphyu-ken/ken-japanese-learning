@@ -159,7 +159,14 @@ const ArenaStage = forwardRef(function ArenaStage(
     isFriend: false,
   });
 
-  const [nebbyPose, setNebbyPose] = useState('front');
+  const [nebbyPose, setNebbyPoseRaw] = useState('front');
+  const [nebbyPrevPose, setNebbyPrevPose] = useState(null);
+  const nebbyPoseRef = useRef('front');
+  const setNebbyPose = useCallback((pose) => {
+    if (nebbyPoseRef.current !== pose) setNebbyPrevPose(nebbyPoseRef.current);
+    nebbyPoseRef.current = pose;
+    setNebbyPoseRaw(pose);
+  }, []);
   const [nebbyAnim, setNebbyAnim] = useState('idle');
   const [enemyPose, setEnemyPose] = useState('idle');
   const [enemyAnim, setEnemyAnim] = useState('idle');
@@ -306,14 +313,20 @@ const ArenaStage = forwardRef(function ArenaStage(
       setNebbyPose('anticipation');
       setNebbyAnim('anticipation');
 
-      // Beat 2 (140ms): snap release + lunge forward + launch spinning SVG star arc (260ms)
+      // Beat 2 (230ms): cast in-between pose (hands gather at chest star)
+      schedule(() => {
+        if (!battleActiveRef.current) return;
+        setNebbyPose('cast');
+        setNebbyAnim('cast');
+      }, 230);
+      // Beat 3 (420ms): release + lunge + star projectile
       schedule(() => {
         if (!battleActiveRef.current) return;
         setNebbyPose('release');
         setNebbyAnim('release');
         soundEngine.beam();
         setProjectile({ id: fxIdRef.current++, side: 'nebby' });
-      }, 140);
+      }, 420);
 
       // Beat 3 (400ms): impact flash + starburst + enemy horizontal knockback recoil
       schedule(() => {
@@ -346,16 +359,16 @@ const ArenaStage = forwardRef(function ArenaStage(
         } else if ((nextShield ?? 0) > 0) {
           triggerShieldRipple();
         }
-      }, 400);
+      }, 720);
 
-      // Beat 4 (680ms): clean return to grounded idle
+      // Beat 4 (1020ms): clean return to grounded idle
       schedule(() => {
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
         setEnemyPose('idle');
         setEnemyAnim('idle');
-      }, 680);
+      }, 1020);
     },
     [clearTimers, pushBurst, pushFloat, pushRing, schedule, triggerShieldRipple]
   );
@@ -376,7 +389,7 @@ const ArenaStage = forwardRef(function ArenaStage(
         setEnemyAnim('release');
         soundEngine.beam();
         setProjectile({ id: fxIdRef.current++, side: 'enemy' });
-      }, 170);
+      }, 240);
 
       // Beat 3 (430ms): impact (shield barrier pulse OR Nebby hurt horizontal knockback)
       schedule(() => {
@@ -398,7 +411,7 @@ const ArenaStage = forwardRef(function ArenaStage(
           setNebbyAnim('hurt');
           pushFloat(22, 40, `-${damage}`, '#f9a8d4', 21);
         }
-      }, 430);
+      }, 560);
 
       // Beat 4 (700ms): settle cleanly to grounded idle
       schedule(() => {
@@ -407,7 +420,7 @@ const ArenaStage = forwardRef(function ArenaStage(
         setNebbyAnim('idle');
         setEnemyPose('idle');
         setEnemyAnim('idle');
-      }, 700);
+      }, 980);
     },
     [clearTimers, pushBurst, pushFloat, pushRing, schedule]
   );
@@ -437,13 +450,13 @@ const ArenaStage = forwardRef(function ArenaStage(
           pushBurst(76, 58, '#67e8f9');
           pushFloat(76, 30, 'Shield အက်ပြီ', '#67e8f9', 16);
         }
-      }, 150);
+      }, 280);
 
       schedule(() => {
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
-      }, 520);
+      }, 820);
     },
     [clearTimers, pushBurst, pushFloat, pushRing, schedule, triggerShieldRipple]
   );
@@ -462,7 +475,7 @@ const ArenaStage = forwardRef(function ArenaStage(
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
-      }, 480);
+      }, 760);
     },
     [clearTimers, pushBurst, pushFloat, pushRing, schedule]
   );
@@ -506,7 +519,7 @@ const ArenaStage = forwardRef(function ArenaStage(
           setFriendFlash(false);
           setNebbyAnim('idle');
           setEnemyAnim('idle');
-        }, 1200);
+        }, 1750);
       } else {
         soundEngine.defeat();
         setNebbyPose('defeat');
@@ -786,7 +799,11 @@ const ArenaStage = forwardRef(function ArenaStage(
                   transform: `translateX(${(nebbyMetric.dx * 100) / 400}%) scale(${nebbyMetric.scale})`,
                 }}
               >
-                <img src={nebbyImgSrc} alt={outfit?.name || 'Nebby'} className="kb-actor-img" />
+                {nebbyPrevPose && nebbyPrevPose !== nebbyPose ? (
+                  <img key={`prev-${nebbyPrevPose}-${nebbyPose}`} src={`${CHAR_BASE}/${outfitPrefix}-${nebbyPrevPose}.webp`} alt="" aria-hidden="true" className="kb-actor-img kb-pose-prev" />
+                ) : null}
+                <img key={nebbyPose} src={nebbyImgSrc} alt={outfit?.name || 'Nebby'} className="kb-actor-img kb-pose-in" />
+                <img src={nebbyImgSrc} alt="" aria-hidden="true" className="kb-actor-img kb-hood-lag" />
               </div>
             </div>
           </div>

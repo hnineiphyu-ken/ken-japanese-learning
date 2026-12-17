@@ -529,3 +529,98 @@
   font-weight: 700;
   padding: 2px 5px;
 }
+
+/* ===== A: Pose In-Between + Secondary Motion (Nebby) ===== */
+.kb-actor-slot.nebby .kb-actor-norm { position: relative; }
+.kb-actor-slot.nebby .kb-actor-img { position: absolute; inset: 0; }
+.kb-pose-in { animation: kb-pose-in 190ms ease-out; }
+@keyframes kb-pose-in { from { opacity: .25; } to { opacity: 1; } }
+.kb-pose-prev { animation: kb-pose-out 190ms ease-out forwards; }
+@keyframes kb-pose-out { from { opacity: .85; } to { opacity: 0; } }
+/* Hood/cloak secondary lag: top slice of sprite, delayed sway, feathered seam */
+.kb-hood-lag {
+  clip-path: inset(0 0 52% 0);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
+  transform-origin: 50% 48%;
+  animation: kb-hood-sway 2.2s ease-in-out -0.55s infinite;
+  pointer-events: none;
+}
+@keyframes kb-hood-sway {
+  0%,100% { transform: rotate(-1.1deg) translateX(-1px); }
+  50% { transform: rotate(1.1deg) translateX(1px); }
+}
+.kb-actor-anim[data-state='anticipation'] .kb-hood-lag,
+.kb-actor-anim[data-state='cast'] .kb-hood-lag { animation: kb-hood-back 420ms ease-out forwards; }
+@keyframes kb-hood-back { 0%{transform:rotate(0)} 55%{transform:rotate(-3.2deg) translateX(-3px)} 100%{transform:rotate(-1.6deg) translateX(-1px)} }
+.kb-actor-anim[data-state='release'] .kb-hood-lag { animation: kb-hood-fwd 620ms ease-out forwards; }
+@keyframes kb-hood-fwd { 0%{transform:rotate(-2deg)} 35%{transform:rotate(3.4deg) translateX(3px)} 70%{transform:rotate(-1.4deg)} 100%{transform:rotate(0)} }
+.kb-actor-anim[data-state='hurt'] .kb-hood-lag { animation: kb-hood-hurt 520ms ease-out forwards; }
+@keyframes kb-hood-hurt { 0%{transform:rotate(0)} 30%{transform:rotate(-5deg) translateX(-4px)} 65%{transform:rotate(2.4deg)} 100%{transform:rotate(0)} }
+.kb-actor-anim[data-state='victory'] .kb-hood-lag { animation: kb-hood-jump 820ms ease-in-out 2; }
+@keyframes kb-hood-jump { 0%,100%{transform:rotate(0) translateY(0)} 30%{transform:rotate(-2.6deg) translateY(3px)} 55%{transform:rotate(2.2deg) translateY(-2px)} 80%{transform:rotate(-1.2deg) translateY(2px)} }
+.kb-actor-anim[data-state='defeat'] .kb-hood-lag { animation: kb-hood-droop 900ms ease-out forwards; }
+@keyframes kb-hood-droop { to { transform: rotate(2.8deg) translateY(4px); } }
+
+/* Idle: breath + sway, feet grounded */
+.kb-actor-slot.nebby .kb-actor-anim[data-state='idle'] { animation: kb-nebby-idle 2.6s ease-in-out infinite; }
+@keyframes kb-nebby-idle {
+  0%,100% { transform: scale(1,1) rotate(-.5deg); }
+  50% { transform: scale(.99,1.035) rotate(.5deg); }
+}
+/* Attack chain slower with in-between */
+.kb-actor-slot.nebby .kb-actor-anim[data-state='anticipation'] { animation: kb-nebby-anticipation 230ms ease-out forwards; }
+@keyframes kb-nebby-anticipation {
+  0% { transform: translateX(0) scale(1,1); }
+  55% { transform: translateX(-7px) scale(1.05,.93) rotate(-1.6deg); }
+  100% { transform: translateX(-9px) scale(1.06,.92) rotate(-2deg); }
+}
+.kb-actor-slot.nebby .kb-actor-anim[data-state='cast'] { animation: kb-nebby-cast 200ms ease-in-out forwards; }
+@keyframes kb-nebby-cast {
+  0% { transform: translateX(-9px) scale(1.06,.92) rotate(-2deg); }
+  100% { transform: translateX(-2px) scale(.98,1.04) rotate(.8deg); }
+}
+.kb-actor-slot.nebby .kb-actor-anim[data-state='release'] { animation: kb-nebby-release 620ms cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes kb-nebby-release {
+  0% { transform: translateX(-2px) scale(.98,1.04) rotate(.8deg); }
+  24% { transform: translateX(16px) scale(.96,1.05) rotate(2.4deg); }
+  55% { transform: translateX(15px) scale(1.01,.99) rotate(1deg); }
+  82% { transform: translateX(4px) scale(1.02,.98) rotate(-.6deg); }
+  100% { transform: translateX(0) scale(1,1) rotate(0); }
+}
+/* Hurt: recoil back, crouch, recover step */
+.kb-actor-slot.nebby .kb-actor-anim[data-state='hurt'] { animation: kb-nebby-hurt 540ms ease-out forwards; }
+@keyframes kb-nebby-hurt {
+  0% { transform: translateX(0) rotate(0); filter: brightness(1.5); }
+  22% { transform: translateX(-18px) scale(1.05,.93) rotate(-3.4deg); filter: brightness(1.35); }
+  48% { transform: translateX(-12px) scale(1.03,.96) rotate(-2deg); filter: brightness(1.12); }
+  74% { transform: translateX(3px) scale(.99,1.02) rotate(1deg); filter: brightness(1); }
+  100% { transform: translateX(0) scale(1,1) rotate(0); filter: brightness(1); }
+}
+.kb-actor-slot.nebby .kb-actor-anim[data-state='heal'] { animation: kb-nebby-heal 780ms ease-in-out forwards; }
+@keyframes kb-nebby-heal {
+  0% { transform: translateY(0) scale(1.03,.96); filter: drop-shadow(0 0 0 rgba(110,231,183,0)); }
+  38% { transform: translateY(-11px) scale(.97,1.05) rotate(-1deg); filter: drop-shadow(0 0 14px rgba(110,231,183,.9)); }
+  68% { transform: translateY(-7px) scale(.99,1.02) rotate(1deg); filter: drop-shadow(0 0 10px rgba(110,231,183,.7)); }
+  100% { transform: translateY(0) scale(1,1); filter: drop-shadow(0 0 0 rgba(110,231,183,0)); }
+}
+/* Victory jump: crouch -> stretch -> apex float -> fall -> landing squash */
+.kb-actor-slot.nebby .kb-actor-anim[data-state='victory'] { animation: kb-nebby-victory 820ms ease-in-out 2; }
+@keyframes kb-nebby-victory {
+  0% { transform: translateY(0) scale(1,1); }
+  14% { transform: translateY(2px) scale(1.09,.88); }
+  30% { transform: translateY(-20px) scale(.94,1.09) rotate(-1.6deg); }
+  46% { transform: translateY(-24px) scale(.99,1.02) rotate(1deg); }
+  62% { transform: translateY(-10px) scale(.96,1.06); }
+  76% { transform: translateY(0) scale(1.1,.87); }
+  88% { transform: translateY(-4px) scale(.98,1.03); }
+  100% { transform: translateY(0) scale(1,1); }
+}
+/* Defeat droop settle */
+.kb-actor-slot.nebby .kb-actor-anim[data-state='defeat'] { animation: kb-nebby-defeat 950ms ease-out forwards; }
+@keyframes kb-nebby-defeat {
+  0% { transform: translateY(0) scale(1,1) rotate(0); }
+  35% { transform: translateY(3px) scale(1.04,.94) rotate(-1.4deg); }
+  70% { transform: translateY(6px) scale(1.02,.95) rotate(1.8deg); }
+  100% { transform: translateY(7px) scale(1.03,.94) rotate(2.4deg); }
+}
