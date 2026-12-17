@@ -4,3 +4,14 @@
 @keyframes kb-shield-twinkle{from{opacity:.25}to{opacity:1}}
 
 .kb-shield-svg-wrap{width:42%;height:58%;bottom:7%}.kb-shield-svg-wrap.boss{width:46%;height:64%;bottom:7.5%}.kb-shield-svg-wrap.kb-shield-back{z-index:19}
+
+.kb-nebula-aura{transform-box:fill-box;transform-origin:center;animation:kb-aura-pulse 3.4s ease-in-out infinite}
+@keyframes kb-aura-pulse{0%,to{transform:scale(1);opacity:.92}50%{transform:scale(1.025,1.018);opacity:1}}
+.kb-nebula-veil{animation:kb-veil-breathe 3.4s ease-in-out infinite}
+@keyframes kb-veil-breathe{0%,to{opacity:.82}50%{opacity:1}}
+.kb-orbit-trail{animation:kb-trail-flow 2.6s linear infinite}
+@keyframes kb-trail-flow{to{stroke-dashoffset:-36.6}}
+.kb-constellation{animation:kb-constellation-twinkle 2.8s ease-in-out infinite alternate}
+@keyframes kb-constellation-twinkle{from{opacity:.45}to{opacity:.95}}
+.kb-shield-sparkle{transform-box:fill-box;transform-origin:center;animation:kb-sparkle-pulse 2.1s ease-in-out infinite alternate}
+@keyframes kb-sparkle-pulse{from{opacity:.45;scale:.82}to{opacity:1;scale:1.12}}
