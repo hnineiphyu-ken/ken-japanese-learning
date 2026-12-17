@@ -75,6 +75,7 @@ export default function BattleScreen({
   });
 
   const [battleOutcome, setBattleOutcome] = useState(null);
+  const [enemyBefriended, setEnemyBefriended] = useState(false);
   const savedWordStatsRef = useRef(save.wordStats);
   savedWordStatsRef.current = save.wordStats;
   const setupSnapshotRef = useRef(null);
@@ -157,6 +158,7 @@ export default function BattleScreen({
 
     soundEngine.setCombo(0);
     setBattleOutcome(null);
+    setEnemyBefriended(false);
     setStatusMessage({
       tone: 'intro',
       text: `${snap.monsterSpec.name}: "${snap.introTextMy}"`,
@@ -169,9 +171,8 @@ export default function BattleScreen({
     };
   }, [planet, clearAllTimers, syncHudFromEngine, loadNextQuestion]);
 
-  const enemyDevil =
-    monsterSpec.isBoss &&
-    (hud.shieldLayers === 0 || hud.enemyHp <= Math.round(monsterSpec.maxHp * 0.5));
+  // Monsters fight in Devil Form before becoming friends, then transform into Cute Form on victory
+  const enemyDevil = !enemyBefriended;
 
   const handleAnswer = useCallback(
     (choiceIdx) => {
@@ -191,24 +192,19 @@ export default function BattleScreen({
       soundEngine.setCombo(outcome.combo);
       syncHudFromEngine();
 
-      const nextEnemyHp = engineRef.current.enemyHp;
       const nextShield = engineRef.current.shieldLayers;
-      const nextDevil =
-        monsterSpec.isBoss &&
-        (nextShield === 0 || nextEnemyHp <= Math.round(monsterSpec.maxHp * 0.5));
 
       if (isCorrect) {
         soundEngine.correct(outcome.combo);
         arenaRef.current?.playNebbyAttack({
           ...outcome,
           shieldLayers: nextShield,
-          enemyDevil: nextDevil,
         });
 
         if (outcome.phase === 'victory') {
           setStatusMessage({
             tone: 'ok',
-            text: `နိုင်ပြီ — ${monsterSpec.name} ကို အနိုင်ရပြီ (မှန် ${engineRef.current.correctCount} · Best Combo ${engineRef.current.bestCombo})`,
+            text: `နိုင်ပြီ! Devil → Friend 💗 (${monsterSpec.name} ကို သူငယ်ချင်းဖွဲ့နိုင်ပြီ)`,
           });
         } else if (outcome.shieldBroken) {
           setStatusMessage({
@@ -259,8 +255,12 @@ export default function BattleScreen({
         const victory = outcome.phase === 'victory';
         queueTimer(() => {
           if (sessionRef.current !== activeSession) return;
-          arenaRef.current?.playEndPose(victory);
-        }, 720);
+          arenaRef.current?.playEndPose(victory, () => {
+            if (sessionRef.current === activeSession) {
+              setEnemyBefriended(true);
+            }
+          });
+        }, 860);
 
         queueTimer(() => {
           if (sessionRef.current !== activeSession) return;
@@ -286,12 +286,12 @@ export default function BattleScreen({
             wrongCount: b.wrongCount,
             bestCombo: b.bestCombo,
           });
-        }, 1650);
+        }, victory ? 2750 : 2050);
       } else {
         queueTimer(() => {
           if (sessionRef.current !== activeSession) return;
           loadNextQuestion();
-        }, 1250);
+        }, 1350);
       }
     },
     [
@@ -414,9 +414,9 @@ export default function BattleScreen({
             <div className="kb-hp-bar enemy">
               <div className="kb-hp-label-row">
                 <strong>
-                  {monsterSpec.isBoss ? '👑 ' : ''}
+                  {enemyBefriended ? '💗 ' : monsterSpec.isBoss ? '👑 ' : '👿 '}
                   {monsterSpec.name}
-                  {enemyDevil ? ' (Devil)' : ''}
+                  {enemyBefriended ? ' (Friend!)' : ' (Devil)'}
                 </strong>
                 <span>
                   {hud.enemyHp} / {monsterSpec.maxHp}

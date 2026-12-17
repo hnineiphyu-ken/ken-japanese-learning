@@ -17,6 +17,7 @@ function kotobaBattleDevPlugin() {
           if (fs.existsSync(target)) {
             res.statusCode = 200;
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
             res.end(fs.readFileSync(target, 'utf8'));
             return;
           }

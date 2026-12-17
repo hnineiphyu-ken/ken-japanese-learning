@@ -2,6 +2,7 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react
 import Phaser from 'phaser';
 import { findFriend, findOutfit } from '../engine/saveStore.js';
 import { soundEngine } from '../engine/soundEngine.js';
+import { getNebbyPoseMetric } from './nebbyPoseMetrics.js';
 
 const ARENA_W = 540;
 const ARENA_H = 360;
@@ -49,12 +50,58 @@ const MONSTER_POSES = [
   'victory',
 ];
 
+function clamp01(v) {
+  return Math.min(1, Math.max(0, v));
+}
+
 function organicEase(p) {
-  return p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+  const t = clamp01(p);
+  return t * t * (3 - 2 * t);
+}
+
+const JUMP_KEYFRAMES = [
+  { p: 0, lift: 0, scaleX: 1, scaleY: 1, tilt: 0 },
+  { p: 0.16, lift: 0, scaleX: 1.13, scaleY: 0.84, tilt: -2.5 },
+  { p: 0.27, lift: 0.42, scaleX: 0.89, scaleY: 1.15, tilt: 1.5 },
+  { p: 0.5, lift: 1, scaleX: 0.99, scaleY: 1.02, tilt: 3.5 },
+  { p: 0.73, lift: 0.42, scaleX: 0.92, scaleY: 1.1, tilt: 2 },
+  { p: 0.84, lift: 0, scaleX: 1.15, scaleY: 0.82, tilt: -1 },
+  { p: 0.93, lift: 0.03, scaleX: 0.96, scaleY: 1.05, tilt: 0.8 },
+  { p: 1, lift: 0, scaleX: 1, scaleY: 1, tilt: 0 },
+];
+
+function sampleKeyframes(frames, p) {
+  const n = clamp01(p);
+  for (let i = 1; i < frames.length; i += 1) {
+    if (n <= frames[i].p) {
+      const a = frames[i - 1];
+      const b = frames[i];
+      const k = organicEase((n - a.p) / (b.p - a.p));
+      return {
+        lift: a.lift + (b.lift - a.lift) * k,
+        scaleX: a.scaleX + (b.scaleX - a.scaleX) * k,
+        scaleY: a.scaleY + (b.scaleY - a.scaleY) * k,
+        tilt: a.tilt + (b.tilt - a.tilt) * k,
+      };
+    }
+  }
+  return frames[frames.length - 1];
+}
+
+function computeJumpFrame(p, squashAmp = 1) {
+  const curr = sampleKeyframes(JUMP_KEYFRAMES, p);
+  const prev = sampleKeyframes(JUMP_KEYFRAMES, clamp01(p - 0.07));
+  return {
+    lift: curr.lift,
+    scaleX: 1 + (curr.scaleX - 1) * squashAmp,
+    scaleY: 1 + (curr.scaleY - 1) * squashAmp,
+    tilt: curr.tilt,
+    lagTilt: (prev.tilt - curr.tilt) * 1.6,
+  };
 }
 
 function computeWalkFrame(p, steps = 2, squashAmp = 1) {
-  const e = organicEase(p);
+  const e = clamp01(p);
   const wave = Math.PI * 2 * steps * e;
   const envelope = Math.sin(Math.PI * Math.min(1, Math.max(0, e * 1.15))) ** 0.5;
   const lift = 0.5 - 0.5 * Math.cos(wave);
@@ -84,6 +131,8 @@ class ArenaScene extends Phaser.Scene {
     };
     this.onReady = onReady;
     this.battleActive = true;
+    this.nebbyActing = false;
+    this.enemyActing = false;
     this.poseTimers = [];
   }
 
@@ -186,9 +235,12 @@ class ArenaScene extends Phaser.Scene {
   }
 
   enemyKey(pose) {
-    const prefix = this.state.enemyDevil
-      ? `devil-${this.state.enemySprite}`
-      : this.state.enemySprite;
+    const sprite = this.state.enemySprite;
+    if (pose === 'friend') {
+      const cuteKey = `${sprite}-victory`;
+      return this.textures.exists(cuteKey) ? cuteKey : sprite;
+    }
+    const prefix = this.state.enemyDevil ? `devil-${sprite}` : sprite;
     if (!pose || pose === 'idle') return prefix;
     const key = `${prefix}-${pose}`;
     return this.textures.exists(key) ? key : prefix;
@@ -237,15 +289,15 @@ class ArenaScene extends Phaser.Scene {
     this.startNebbyBreath();
     this.startEnemyBreath();
 
-    // Natural eye blink cadence
+    // Natural eye blink & gentle breath cadence (paused cleanly while acting)
     this.time.addEvent({
       delay: 3200,
       loop: true,
       callback: () => {
-        if (!this.battleActive) return;
+        if (!this.battleActive || this.nebbyActing) return;
         this.setNebbyPose('blink', 90);
         this.time.delayedCall(150, () => {
-          if (this.battleActive) this.setNebbyPose('front', 100);
+          if (this.battleActive && !this.nebbyActing) this.setNebbyPose('front', 100);
         });
       },
     });
@@ -253,10 +305,10 @@ class ArenaScene extends Phaser.Scene {
       delay: 3700,
       loop: true,
       callback: () => {
-        if (!this.battleActive) return;
+        if (!this.battleActive || this.enemyActing) return;
         this.setEnemyPose('blink', 90);
         this.time.delayedCall(160, () => {
-          if (this.battleActive) this.setEnemyPose('idle', 100);
+          if (this.battleActive && !this.enemyActing) this.setEnemyPose('idle', 100);
         });
       },
     });
@@ -292,20 +344,24 @@ class ArenaScene extends Phaser.Scene {
     });
   }
 
-  refreshAll() {
+  getNebbyDisplaySize() {
+    // Exact 400:720 (5:9) aspect ratio across all 5 skins so no pose distorts or shrinks
     const isStarGuardian = this.state.outfitId === 'star-guardian';
-    const nw = isStarGuardian ? 116 : 124;
-    const nh = isStarGuardian ? 208 : 220;
+    return isStarGuardian ? { w: 120, h: 216 } : { w: 124, h: 223 };
+  }
+
+  refreshAll() {
+    const { w: nw, h: nh } = this.getNebbyDisplaySize();
     this.nebby.setDisplaySize(nw, nh);
     this.nebbyGhost.setDisplaySize(nw, nh);
-    this.setNebbyPose('front', 160);
+    this.setNebbyPose('front', 140);
 
     const isSlime = this.state.enemySprite === 'star-slime';
     const ew = this.state.isBoss ? 196 : 176;
     const eh = isSlime ? (this.state.isBoss ? 162 : 146) : ew;
     this.enemy.setDisplaySize(ew, eh);
     this.enemyGhost.setDisplaySize(ew, eh);
-    this.setEnemyPose('idle', 160);
+    this.setEnemyPose('idle', 140);
 
     this.refreshShieldVisual();
     this.refreshCompanion();
@@ -317,7 +373,6 @@ class ArenaScene extends Phaser.Scene {
     const prevOutfit = this.state.outfitId;
     const prevCompanion = this.state.companionId;
     const prevFriendShield = this.state.friendShieldLeft;
-    const prevDevil = this.state.enemyDevil;
 
     this.state = { ...this.state, ...nextState };
 
@@ -326,6 +381,8 @@ class ArenaScene extends Phaser.Scene {
 
     if (battleChanged) {
       this.battleActive = true;
+      this.nebbyActing = false;
+      this.enemyActing = false;
       this.clearPoseTimers();
       this.nebbyActor.setPosition(NEBBY_X, GROUND_Y).setAngle(0);
       this.enemyActor.setPosition(ENEMY_X, GROUND_Y).setAngle(0);
@@ -334,9 +391,7 @@ class ArenaScene extends Phaser.Scene {
     }
 
     if (prevOutfit !== this.state.outfitId) {
-      const isStarGuardian = this.state.outfitId === 'star-guardian';
-      const nw = isStarGuardian ? 116 : 124;
-      const nh = isStarGuardian ? 208 : 220;
+      const { w: nw, h: nh } = this.getNebbyDisplaySize();
       this.nebby.setDisplaySize(nw, nh);
       this.nebbyGhost.setDisplaySize(nw, nh);
       this.setNebbyPose('front', 140);
@@ -347,11 +402,6 @@ class ArenaScene extends Phaser.Scene {
       prevFriendShield !== this.state.friendShieldLeft
     ) {
       this.refreshCompanion();
-    }
-
-    if (!prevDevil && this.state.enemyDevil) {
-      this.createImpactRing(ENEMY_X, ENEMY_CENTER_Y, 0xc084fc);
-      this.floatingText(ENEMY_X, 118, 'Devil Form!', '#f0abfc', 24);
     }
   }
 
@@ -368,11 +418,16 @@ class ArenaScene extends Phaser.Scene {
     return timer;
   }
 
-  crossfadePose(mainImg, ghostImg, nextKey, duration = 160) {
+  // Solid snap-fade: keeps previous pose opaque beneath incoming pose (zero 75%-alpha ghosting)
+  crossfadePose(mainImg, ghostImg, nextKey, duration = 60, layout = null) {
     if (!mainImg || !ghostImg || !this.textures.exists(nextKey)) return;
+    const targetW = layout?.w ?? mainImg.displayWidth;
+    const targetH = layout?.h ?? mainImg.displayHeight;
+    const targetX = layout?.x ?? mainImg.x;
+
     if (mainImg.texture.key === nextKey) {
       this.tweens.killTweensOf([mainImg, ghostImg]);
-      mainImg.setAlpha(1);
+      mainImg.setDisplaySize(targetW, targetH).setPosition(targetX, 0).setAlpha(1);
       ghostImg.setAlpha(0);
       return;
     }
@@ -382,20 +437,37 @@ class ArenaScene extends Phaser.Scene {
       .setDisplaySize(mainImg.displayWidth, mainImg.displayHeight)
       .setPosition(mainImg.x, mainImg.y)
       .setAngle(mainImg.angle)
-      .setAlpha(Math.max(mainImg.alpha, 0.001));
+      .setAlpha(1);
     mainImg
       .setTexture(nextKey)
-      .setDisplaySize(ghostImg.displayWidth, ghostImg.displayHeight)
+      .setDisplaySize(targetW, targetH)
+      .setPosition(targetX, 0)
       .setAlpha(0);
-    this.tweens.add({ targets: mainImg, alpha: 1, duration, ease: 'Sine.easeInOut' });
-    this.tweens.add({ targets: ghostImg, alpha: 0, duration, ease: 'Sine.easeInOut' });
+    this.tweens.add({
+      targets: mainImg,
+      alpha: 1,
+      duration,
+      ease: 'Sine.easeOut',
+      onComplete: () => {
+        ghostImg?.setAlpha?.(0);
+      },
+    });
   }
 
-  setNebbyPose(pose, duration = 150) {
-    this.crossfadePose(this.nebby, this.nebbyGhost, this.nebbyKey(pose), duration);
+  setNebbyPose(pose, duration = 60) {
+    const outfit = findOutfit(this.state.outfitId);
+    const prefix = outfit ? outfit.texturePrefix : 'nebby';
+    const base = this.getNebbyDisplaySize();
+    const metric = getNebbyPoseMetric(prefix, pose);
+    const layout = {
+      w: base.w * metric.scale,
+      h: base.h * metric.scale,
+      x: metric.dx * (base.w / 400),
+    };
+    this.crossfadePose(this.nebby, this.nebbyGhost, this.nebbyKey(pose), duration, layout);
   }
 
-  setEnemyPose(pose, duration = 150) {
+  setEnemyPose(pose, duration = 70) {
     this.crossfadePose(this.enemy, this.enemyGhost, this.enemyKey(pose), duration);
   }
 
@@ -483,6 +555,30 @@ class ArenaScene extends Phaser.Scene {
     this.companionActor.add([halo, ring, sprite, shieldDot, shieldTxt]);
   }
 
+  organicJump(actor, motionLayer, { height = 34, duration = 680, dir = 1, squashAmp = 1, delay = 0, onComplete }) {
+    this.tweens.killTweensOf(motionLayer);
+    const state = { p: 0 };
+    this.tweens.add({
+      targets: state,
+      p: 1,
+      duration,
+      delay,
+      ease: 'Linear',
+      onUpdate: () => {
+        const frame = computeJumpFrame(state.p, squashAmp);
+        actor.setY(GROUND_Y - frame.lift * height);
+        actor.setAngle(dir * frame.tilt);
+        motionLayer.setScale(frame.scaleX, frame.scaleY);
+        motionLayer.setAngle(dir * frame.lagTilt);
+      },
+      onComplete: () => {
+        actor.setY(GROUND_Y).setAngle(0);
+        motionLayer.setScale(1, 1).setAngle(0);
+        onComplete?.();
+      },
+    });
+  }
+
   organicWalk(actor, motionLayer, { fromX, toX, duration = 260, steps = 1, bob = 6, delay = 0, squashAmp = 1, onComplete }) {
     const dir = toX >= fromX ? 1 : -1;
     this.tweens.killTweensOf(motionLayer);
@@ -510,70 +606,160 @@ class ArenaScene extends Phaser.Scene {
     });
   }
 
+  // Cute spinning 4-point star wand charge-up -> curved magical star arc with twinkling trail
   createCoreBeam(fromX, fromY, toX, toY, color, onHit) {
-    const aura = this.add.circle(fromX, fromY, 26, color, 0.35).setDepth(38);
-    const core = this.add.circle(fromX, fromY, 14, color, 1).setStrokeStyle(3, 0xffffff, 0.95).setDepth(39);
-    const flare = this.add.star(fromX, fromY, 4, 7, 20, 0xffffff, 0.95).setDepth(40);
-    const trail = this.add.graphics().setDepth(37);
+    const chargeGlow = this.add.circle(fromX, fromY, 24, color, 0.35).setScale(0.3).setDepth(36);
+    const chargeOuter = this.add.star(fromX, fromY, 4, 7, 18, color, 0.98).setScale(0.3).setDepth(38);
+    const chargeCore = this.add.star(fromX, fromY, 4, 4, 11, COLORS.white, 1).setScale(0.3).setDepth(39);
+
     this.tweens.add({
-      targets: [core, aura, flare],
-      x: toX,
-      y: toY,
-      duration: 240,
-      ease: 'Cubic.easeOut',
-      onUpdate: () => {
-        flare.angle += 14;
-        trail.clear();
-        trail.lineStyle(12, color, 0.34);
-        trail.lineBetween(fromX, fromY, core.x, core.y);
-        trail.lineStyle(5, 0xffffff, 0.85);
-        trail.lineBetween(fromX, fromY, core.x, core.y);
-      },
+      targets: [chargeGlow, chargeOuter, chargeCore],
+      scaleX: 1,
+      scaleY: 1,
+      angle: 45,
+      duration: 200,
+      ease: 'Sine.easeInOut',
       onComplete: () => {
-        core.destroy();
-        aura.destroy();
-        flare.destroy();
-        trail.destroy();
-        onHit?.();
+        chargeGlow.destroy();
+        chargeOuter.destroy();
+        chargeCore.destroy();
+
+        const glow = this.add.circle(fromX, fromY, 22, color, 0.4).setDepth(37);
+        const starOuter = this.add.star(fromX, fromY, 4, 8, 20, color, 1).setDepth(38);
+        const starInner = this.add.star(fromX, fromY, 4, 4, 11, COLORS.white, 1).setDepth(39);
+        const arcState = { t: 0 };
+        let lastSparkT = 0;
+
+        this.tweens.add({
+          targets: arcState,
+          t: 1,
+          duration: 380,
+          ease: 'Sine.easeIn',
+          onUpdate: () => {
+            const p = arcState.t;
+            const sx = fromX + (toX - fromX) * p;
+            const sy = fromY + (toY - fromY) * p - Math.sin(p * Math.PI) * 16;
+            glow.setPosition(sx, sy);
+            starOuter.setPosition(sx, sy).setAngle(p * 240);
+            starInner.setPosition(sx, sy).setAngle(p * 240);
+
+            if (p - lastSparkT > 0.07) {
+              lastSparkT = p;
+              const spark = this.add
+                .star(sx, sy, 4, 2, Phaser.Math.Between(6, 10), color, 0.85)
+                .setDepth(36);
+              this.tweens.add({
+                targets: spark,
+                alpha: 0,
+                scaleX: 0.35,
+                scaleY: 0.35,
+                duration: 380,
+                ease: 'Cubic.easeOut',
+                onComplete: () => spark.destroy(),
+              });
+            }
+          },
+          onComplete: () => {
+            onHit?.();
+            this.tweens.add({
+              targets: [glow, starOuter, starInner],
+              scaleX: 1.55,
+              scaleY: 1.55,
+              alpha: 0,
+              duration: 340,
+              ease: 'Cubic.easeOut',
+              onComplete: () => {
+                glow.destroy();
+                starOuter.destroy();
+                starInner.destroy();
+              },
+            });
+          },
+        });
       },
     });
   }
 
   createImpactRing(x, y, color) {
-    const ring = this.add.circle(x, y, 16, color, 0).setStrokeStyle(4, color, 0.95).setDepth(36);
+    const ring = this.add
+      .circle(x, y, 38)
+      .setStrokeStyle(5, color, 0.9)
+      .setFillStyle(color, 0.1)
+      .setScale(0.55)
+      .setDepth(36);
     this.tweens.add({
       targets: ring,
-      scaleX: 2.8,
-      scaleY: 2.8,
+      scaleX: 1.45,
+      scaleY: 1.45,
       alpha: 0,
-      duration: 360,
+      duration: 620,
       ease: 'Cubic.easeOut',
       onComplete: () => ring.destroy(),
     });
   }
 
-  createStarBurst(x, y, color) {
-    for (let i = 0; i < 8; i += 1) {
-      const ang = (Math.PI * 2 * i) / 8;
-      const dot = this.add.circle(x, y, 4.5, color, 0.95).setDepth(37);
+  createStarBurst(x, y, color = COLORS.gold) {
+    for (let i = 0; i < 10; i += 1) {
+      const ang = (Math.PI * 2 * i) / 10;
+      const dist = Phaser.Math.Between(48, 82);
+      const star = this.add.star(x, y, 4, 3, 12, color, 0.96).setDepth(37);
       this.tweens.add({
-        targets: dot,
-        x: x + Math.cos(ang) * 44,
-        y: y + Math.sin(ang) * 44,
+        targets: star,
+        x: x + Math.cos(ang) * dist,
+        y: y + Math.sin(ang) * dist,
         alpha: 0,
-        scale: 0.3,
-        duration: 380,
+        scaleX: 0.3,
+        scaleY: 0.3,
+        duration: 740,
         ease: 'Cubic.easeOut',
-        onComplete: () => dot.destroy(),
+        onComplete: () => star.destroy(),
+      });
+    }
+  }
+
+  shieldRipple() {
+    if (!this.shieldGraphics) return;
+    this.tweens.killTweensOf(this.shieldGraphics);
+    this.shieldGraphics.setScale(1);
+    this.tweens.add({
+      targets: this.shieldGraphics,
+      scaleX: 1.05,
+      scaleY: 1.05,
+      duration: 220,
+      yoyo: true,
+      ease: 'Sine.easeInOut',
+      onComplete: () => this.shieldGraphics?.setScale(1),
+    });
+  }
+
+  shieldShatter() {
+    for (let i = 0; i < 10; i += 1) {
+      const ang = (Math.PI * 2 * i) / 10;
+      const shard = this.add
+        .star(ENEMY_X, ENEMY_CENTER_Y, 4, 3, 11, COLORS.cyan, 0.95)
+        .setDepth(38);
+      this.tweens.add({
+        targets: shard,
+        x: ENEMY_X + Math.cos(ang) * Phaser.Math.Between(55, 92),
+        y: ENEMY_CENTER_Y + Math.sin(ang) * Phaser.Math.Between(55, 92),
+        angle: 140,
+        alpha: 0,
+        scale: 0.25,
+        duration: 620,
+        ease: 'Cubic.easeOut',
+        onComplete: () => shard.destroy(),
       });
     }
   }
 
   flashHurt(img, ghostImg) {
     if (!img) return;
-    img.setTint(0xff99aa);
-    this.time.delayedCall(180, () => img?.clearTint?.());
-    if (ghostImg) ghostImg.clearTint?.();
+    img.setTint(0xffd9d9);
+    if (ghostImg) ghostImg.setTint(0xffd9d9);
+    this.time.delayedCall(200, () => {
+      img?.clearTint?.();
+      ghostImg?.clearTint?.();
+    });
   }
 
   floatingText(x, y, message, color = '#fde68a', fontSize = 24) {
@@ -599,52 +785,50 @@ class ArenaScene extends Phaser.Scene {
     });
   }
 
-  playNebbyAttack({ damage, healed, combo, shieldCracked, shieldBroken, enemyDevil, shieldLayers }) {
+  playNebbyAttack({ damage, healed, combo, shieldCracked, shieldBroken, shieldLayers }) {
     this.clearPoseTimers();
-    this.setNebbyPose('anticipation', 140);
-    this.schedulePose(190, () => this.setNebbyPose('cast', 140));
-    this.schedulePose(360, () => {
-      this.setNebbyPose('release', 140);
-      soundEngine.beam();
+    this.nebbyActing = true;
+    this.enemyActing = true;
+
+    // 1. Grounded Cute Brace (0ms - 180ms): feet stay planted, slight cozy crouch squish
+    this.tweens.killTweensOf([this.nebbyActor, this.nebbyMotionLayer, this.nebbyPoseLayer]);
+    this.nebbyActor.setPosition(NEBBY_X, GROUND_Y).setAngle(0);
+    this.nebbyPoseLayer.setScale(1, 1);
+    this.setNebbyPose('anticipation', 55);
+    this.tweens.add({
+      targets: this.nebbyMotionLayer,
+      scaleX: 1.07,
+      scaleY: 0.92,
+      duration: 160,
+      ease: 'Sine.easeOut',
     });
 
-    this.organicWalk(this.nebbyActor, this.nebbyMotionLayer, {
-      fromX: NEBBY_X,
-      toX: NEBBY_X - 8,
-      duration: 180,
-      bob: 4,
-      onComplete: () =>
-        this.organicWalk(this.nebbyActor, this.nebbyMotionLayer, {
-          fromX: NEBBY_X - 8,
-          toX: NEBBY_X + 16,
-          duration: 210,
-          bob: 6,
-          onComplete: () =>
-            this.organicWalk(this.nebbyActor, this.nebbyMotionLayer, {
-              fromX: NEBBY_X + 16,
-              toX: NEBBY_X,
-              duration: 340,
-              steps: 2,
-              bob: 5,
-              delay: 220,
-              onComplete: () => {
-                if (this.battleActive) {
-                  this.setNebbyPose('front', 160);
-                  this.startNebbyBreath();
-                }
-              },
-            }),
-        }),
-    });
+    // 2. Cute Pop-Hop Cast (190ms - 410ms): joyful mini lift while gathering spinning 4-point star
+    this.schedulePose(190, () => {
+      if (!this.battleActive) return;
+      this.setNebbyPose('cast', 55);
+      this.tweens.add({
+        targets: this.nebbyActor,
+        x: NEBBY_X + 6,
+        y: GROUND_Y - 8,
+        angle: 1.5,
+        duration: 190,
+        ease: 'Sine.easeOut',
+      });
+      this.tweens.add({
+        targets: this.nebbyMotionLayer,
+        scaleX: 0.97,
+        scaleY: 1.04,
+        duration: 190,
+        ease: 'Sine.easeOut',
+      });
 
-    this.schedulePose(160, () => {
-      this.createCoreBeam(NEBBY_X + 34, NEBBY_CENTER_Y, ENEMY_X - 42, ENEMY_CENTER_Y, COLORS.gold, () => {
-        const becameDevil = Boolean(enemyDevil) && !this.state.enemyDevil;
+      // Charge star (200ms) -> fires right on release pose (390ms) -> lands ~770ms
+      this.createCoreBeam(NEBBY_X + 46, NEBBY_CENTER_Y + 4, ENEMY_X - 42, ENEMY_CENTER_Y, COLORS.gold, () => {
         this.state.shieldLayers = shieldLayers;
-        this.state.enemyDevil = Boolean(enemyDevil);
         this.createImpactRing(ENEMY_X - 24, ENEMY_CENTER_Y, COLORS.gold);
         this.createStarBurst(ENEMY_X - 24, ENEMY_CENTER_Y, COLORS.gold);
-        this.setEnemyPose('hurt', 140);
+        this.setEnemyPose('hurt', 65);
         this.flashHurt(this.enemy, this.enemyGhost);
         this.floatingText(ENEMY_X, 148, `-${damage}`, '#fde68a', 30);
 
@@ -657,80 +841,170 @@ class ArenaScene extends Phaser.Scene {
 
         if (shieldBroken) {
           soundEngine.shieldBreak();
-          this.cameras.main.shake(140, 0.0045);
-          this.createStarBurst(ENEMY_X, ENEMY_CENTER_Y, COLORS.cyan);
+          this.shieldShatter();
           this.floatingText(ENEMY_X, 110, 'Shield ကျိုးပြီ!', '#67e8f9', 22);
         } else if (shieldCracked) {
           soundEngine.shieldCrack();
-          this.cameras.main.shake(90, 0.003);
+          this.shieldRipple();
           this.floatingText(ENEMY_X, 110, 'Shield အက်ပြီ', '#67e8f9', 20);
-        }
-
-        if (becameDevil) {
-          this.cameras.main.shake(160, 0.005);
-          this.createImpactRing(ENEMY_X, ENEMY_CENTER_Y, 0xc084fc);
-          this.floatingText(ENEMY_X, 78, 'Devil Awakening!', '#f0abfc', 22);
+        } else if (this.state.shieldLayers > 0) {
+          this.shieldRipple();
         }
 
         this.refreshShieldVisual();
-        this.schedulePose(450, () => {
-          if (this.battleActive) {
-            this.setEnemyPose('idle', 160);
-            this.startEnemyBreath();
-          }
+        this.tweens.killTweensOf([this.enemyActor, this.enemyPoseLayer]);
+        this.tweens.add({
+          targets: this.enemyPoseLayer,
+          scaleX: 1.06,
+          scaleY: 0.92,
+          duration: 160,
+          yoyo: true,
+          ease: 'Sine.easeInOut',
+          onComplete: () => {
+            if (this.battleActive) this.startEnemyBreath();
+          },
         });
+        this.organicWalk(this.enemyActor, this.enemyMotionLayer, {
+          fromX: ENEMY_X,
+          toX: ENEMY_X + 12,
+          duration: 180,
+          bob: 4,
+          squashAmp: 0.85,
+          onComplete: () =>
+            this.organicWalk(this.enemyActor, this.enemyMotionLayer, {
+              fromX: ENEMY_X + 12,
+              toX: ENEMY_X,
+              duration: 300,
+              steps: 2,
+              bob: 5,
+              squashAmp: 0.85,
+              onComplete: () => {
+                this.enemyActing = false;
+                if (this.battleActive) {
+                  this.setEnemyPose('idle', 80);
+                }
+              },
+            }),
+        });
+      });
+    });
+
+    // 3. Snappy Cute Release Pop (390ms): forward landing push as golden star launches
+    this.schedulePose(390, () => {
+      if (!this.battleActive) return;
+      this.setNebbyPose('release', 55);
+      soundEngine.beam();
+      this.tweens.add({
+        targets: this.nebbyActor,
+        x: NEBBY_X + 12,
+        y: GROUND_Y,
+        angle: 2.5,
+        duration: 140,
+        ease: 'Cubic.easeOut',
+      });
+      this.tweens.add({
+        targets: this.nebbyMotionLayer,
+        scaleX: 1.04,
+        scaleY: 0.97,
+        duration: 140,
+        ease: 'Cubic.easeOut',
+      });
+    });
+
+    // 4. Light Single-Hop Settle Back (860ms -> 1140ms)
+    this.schedulePose(860, () => {
+      if (!this.battleActive) return;
+      this.organicWalk(this.nebbyActor, this.nebbyMotionLayer, {
+        fromX: this.nebbyActor.x,
+        toX: NEBBY_X,
+        duration: 280,
+        steps: 1,
+        bob: 7,
+        onComplete: () => {
+          this.nebbyActing = false;
+          if (this.battleActive) {
+            this.setNebbyPose('front', 75);
+            this.startNebbyBreath();
+          }
+        },
       });
     });
   }
 
   playEnemyAttack({ damage, friendShieldBlocked, friendShieldLeft }) {
     this.clearPoseTimers();
-    this.setEnemyPose('inhale', 140);
-    this.schedulePose(190, () => this.setEnemyPose('charge', 140));
-    this.schedulePose(360, () => {
-      this.setEnemyPose('release', 140);
+    this.enemyActing = true;
+    this.nebbyActing = true;
+    this.setEnemyPose('inhale', 65);
+    this.schedulePose(210, () => this.setEnemyPose('charge', 65));
+    this.schedulePose(410, () => {
+      this.setEnemyPose('release', 65);
       soundEngine.beam();
+    });
+
+    this.tweens.killTweensOf([this.enemyActor, this.enemyPoseLayer]);
+    this.tweens.add({
+      targets: this.enemyPoseLayer,
+      scaleX: 1.05,
+      scaleY: 0.93,
+      duration: 200,
+      ease: 'Sine.easeInOut',
+      onComplete: () => {
+        this.tweens.add({
+          targets: this.enemyPoseLayer,
+          scaleX: 0.97,
+          scaleY: 1.04,
+          duration: 190,
+          hold: 180,
+          yoyo: true,
+          ease: 'Sine.easeInOut',
+          onComplete: () => {
+            if (this.battleActive) this.startEnemyBreath();
+          },
+        });
+      },
     });
 
     this.organicWalk(this.enemyActor, this.enemyMotionLayer, {
       fromX: ENEMY_X,
       toX: ENEMY_X + 8,
-      duration: 180,
-      bob: 4,
+      duration: 200,
+      bob: 5,
       squashAmp: 0.85,
       onComplete: () =>
         this.organicWalk(this.enemyActor, this.enemyMotionLayer, {
           fromX: ENEMY_X + 8,
-          toX: ENEMY_X - 18,
-          duration: 210,
+          toX: ENEMY_X - 16,
+          duration: 220,
           bob: 6,
           squashAmp: 0.85,
           onComplete: () =>
             this.organicWalk(this.enemyActor, this.enemyMotionLayer, {
-              fromX: ENEMY_X - 18,
+              fromX: ENEMY_X - 16,
               toX: ENEMY_X,
-              duration: 340,
+              duration: 360,
               steps: 2,
               bob: 5,
               delay: 220,
+              squashAmp: 0.85,
               onComplete: () => {
+                this.enemyActing = false;
                 if (this.battleActive) {
-                  this.setEnemyPose('idle', 160);
-                  this.startEnemyBreath();
+                  this.setEnemyPose('idle', 80);
                 }
               },
             }),
         }),
     });
 
-    this.schedulePose(160, () => {
+    this.schedulePose(210, () => {
       this.createCoreBeam(ENEMY_X - 42, ENEMY_CENTER_Y, NEBBY_X + 26, NEBBY_CENTER_Y, COLORS.nebulaPink, () => {
         this.state.friendShieldLeft = friendShieldLeft;
         this.refreshCompanion();
 
         if (friendShieldBlocked) {
           const barrier = this.add
-            .circle(NEBBY_X, NEBBY_CENTER_Y, 74, COLORS.cyan, 0.16)
+            .circle(NEBBY_X, NEBBY_CENTER_Y, 72, COLORS.cyan, 0.16)
             .setStrokeStyle(4, 0x93c5fd, 0.95)
             .setDepth(36);
           this.tweens.add({
@@ -742,19 +1016,27 @@ class ArenaScene extends Phaser.Scene {
             onComplete: () => barrier.destroy(),
           });
           this.createStarBurst(NEBBY_X, NEBBY_CENTER_Y, 0x93c5fd);
-          this.floatingText(NEBBY_X, 130, '🛡 Shield!', '#93c5fd', 22);
+          this.floatingText(NEBBY_X, 130, '🛡 0', '#93c5fd', 24);
+          this.nebbyActing = false;
         } else {
           this.createImpactRing(NEBBY_X, NEBBY_CENTER_Y, COLORS.nebulaPink);
           this.createStarBurst(NEBBY_X, NEBBY_CENTER_Y, COLORS.nebulaPink);
-          this.setNebbyPose('hurt', 140);
+          this.setNebbyPose('hurt', 55);
           this.flashHurt(this.nebby, this.nebbyGhost);
-          this.cameras.main.shake(110, 0.0035);
-          this.floatingText(NEBBY_X, 148, `-${damage}`, '#fda4af', 28);
-          this.schedulePose(450, () => {
-            if (this.battleActive) {
-              this.setNebbyPose('front', 160);
-              this.startNebbyBreath();
-            }
+          this.floatingText(NEBBY_X, 148, `-${damage}`, '#f9a8d4', 28);
+          this.tweens.killTweensOf([this.nebbyActor, this.nebbyMotionLayer]);
+          this.organicJump(this.nebbyActor, this.nebbyMotionLayer, {
+            height: 16,
+            duration: 460,
+            dir: -1,
+            squashAmp: 0.85,
+            onComplete: () => {
+              this.nebbyActing = false;
+              if (this.battleActive) {
+                this.setNebbyPose('front', 75);
+                this.startNebbyBreath();
+              }
+            },
           });
         }
       });
@@ -762,38 +1044,144 @@ class ArenaScene extends Phaser.Scene {
   }
 
   playSkillBreak({ shieldCracked, shieldBroken, shieldLayers }) {
-    this.state.shieldLayers = shieldLayers;
-    this.refreshShieldVisual();
-    this.createImpactRing(ENEMY_X, ENEMY_CENTER_Y, COLORS.cyan);
-    this.createStarBurst(ENEMY_X, ENEMY_CENTER_Y, COLORS.cyan);
-    if (shieldBroken) {
-      soundEngine.shieldBreak();
-      this.cameras.main.shake(140, 0.0045);
-      this.floatingText(ENEMY_X, 114, 'Shield Break!', '#67e8f9', 24);
-    } else if (shieldCracked) {
-      soundEngine.shieldCrack();
-      this.floatingText(ENEMY_X, 114, 'Shield အက်ပြီ', '#67e8f9', 21);
-    }
+    this.nebbyActing = true;
+    this.setNebbyPose('cast', 100);
+    this.schedulePose(180, () => {
+      this.setNebbyPose('release', 100);
+      this.state.shieldLayers = shieldLayers;
+      this.refreshShieldVisual();
+      this.createImpactRing(ENEMY_X, ENEMY_CENTER_Y, COLORS.cyan);
+      if (shieldBroken) {
+        soundEngine.shieldBreak();
+        this.shieldShatter();
+        this.floatingText(ENEMY_X, 114, 'Shield Break!', '#67e8f9', 24);
+      } else if (shieldCracked) {
+        soundEngine.shieldCrack();
+        this.shieldRipple();
+        this.createStarBurst(ENEMY_X, ENEMY_CENTER_Y, COLORS.cyan);
+        this.floatingText(ENEMY_X, 114, 'Shield အက်ပြီ', '#67e8f9', 21);
+      }
+      this.schedulePose(320, () => {
+        this.nebbyActing = false;
+        if (this.battleActive) this.setNebbyPose('front', 160);
+      });
+    });
   }
 
   playSkillHeal({ healed }) {
+    this.nebbyActing = true;
+    this.setNebbyPose('cast', 110);
+    this.organicJump(this.nebbyActor, this.nebbyMotionLayer, {
+      height: 18,
+      duration: 460,
+      squashAmp: 0.75,
+      onComplete: () => {
+        this.nebbyActing = false;
+        if (this.battleActive) {
+          this.setNebbyPose('front', 160);
+          this.startNebbyBreath();
+        }
+      },
+    });
     this.createImpactRing(NEBBY_X, NEBBY_CENTER_Y, 0x6ee7b7);
     this.createStarBurst(NEBBY_X, NEBBY_CENTER_Y, 0x6ee7b7);
     this.floatingText(NEBBY_X, 136, `+${healed} HP`, '#6ee7b7', 24);
   }
 
-  playEndPose(victory) {
+  playEndPose(victory, onFriendTransform) {
     this.battleActive = false;
+    this.nebbyActing = true;
+    this.enemyActing = true;
     this.clearPoseTimers();
+    this.tweens.killTweensOf([this.nebbyActor, this.enemyActor, this.enemyPoseLayer]);
+
     if (victory) {
-      this.setNebbyPose('victory', 180);
-      this.setEnemyPose('defeat', 180);
-      this.createStarBurst(NEBBY_X, 135, COLORS.gold);
       soundEngine.victory();
+      this.setNebbyPose('victory', 220);
+      this.createStarBurst(NEBBY_X, 145, COLORS.gold);
+      this.createStarBurst(ENEMY_X, 155, COLORS.cyan);
+
+      // Nebby performs 3 playful alternating cute hops
+      let nebbyHops = 3;
+      const runNebbyHop = () => {
+        this.organicJump(this.nebbyActor, this.nebbyMotionLayer, {
+          height: 36,
+          duration: 620,
+          dir: nebbyHops % 2 === 0 ? -1 : 1,
+          onComplete: () => {
+            nebbyHops -= 1;
+            if (nebbyHops > 0) runNebbyHop();
+            else this.startNebbyBreath();
+          },
+        });
+      };
+      runNebbyHop();
+
+      // Devil -> Cute Friend transformation celebration
+      this.enemy.clearTint();
+      this.enemyGhost?.clearTint?.();
+      this.setEnemyPose('defeat', 240);
+
+      this.schedulePose(750, () => {
+        this.state.enemyDevil = false;
+        this.setEnemyPose('friend', 460);
+        this.createStarBurst(ENEMY_X, ENEMY_CENTER_Y - 12, 0xf9a8d4);
+        this.floatingText(ENEMY_X, 114, '💗 Friend!', '#f9a8d4', 28);
+        onFriendTransform?.();
+
+        this.enemyPoseLayer.setScale(1, 1);
+        this.tweens.add({
+          targets: this.enemyPoseLayer,
+          scaleX: 1.07,
+          scaleY: 1.07,
+          duration: 380,
+          yoyo: true,
+          ease: 'Sine.easeInOut',
+          onComplete: () => {
+            let friendHops = 2;
+            const runFriendHop = () => {
+              this.organicJump(this.enemyActor, this.enemyMotionLayer, {
+                height: 22,
+                duration: 580,
+                squashAmp: 0.85,
+                onComplete: () => {
+                  friendHops -= 1;
+                  if (friendHops > 0) runFriendHop();
+                  else this.startEnemyBreath();
+                },
+              });
+            };
+            runFriendHop();
+          },
+        });
+      });
     } else {
-      this.setNebbyPose('defeat', 180);
-      this.setEnemyPose('victory', 180);
       soundEngine.defeat();
+      this.setNebbyPose('defeat', 300);
+      this.tweens.add({
+        targets: this.nebbyActor,
+        y: GROUND_Y + 4,
+        angle: 4,
+        duration: 650,
+        ease: 'Cubic.easeOut',
+      });
+      this.floatingText(228, 86, '💗 အားမလျော့နဲ့!', '#f9a8d4', 21);
+      this.setEnemyPose('victory', 220);
+
+      let enemyHops = 2;
+      const runEnemyHop = () => {
+        this.organicJump(this.enemyActor, this.enemyMotionLayer, {
+          height: 18,
+          duration: 560,
+          squashAmp: 0.8,
+          dir: -1,
+          onComplete: () => {
+            enemyHops -= 1;
+            if (enemyHops > 0) runEnemyHop();
+          },
+        });
+      };
+      runEnemyHop();
     }
   }
 }
@@ -840,8 +1228,8 @@ const ArenaStage = forwardRef(function ArenaStage(
     playSkillHeal(outcome) {
       sceneRef.current?.playSkillHeal(outcome);
     },
-    playEndPose(victory) {
-      sceneRef.current?.playEndPose(victory);
+    playEndPose(victory, onFriendTransform) {
+      sceneRef.current?.playEndPose(victory, onFriendTransform);
     },
   }));
 
