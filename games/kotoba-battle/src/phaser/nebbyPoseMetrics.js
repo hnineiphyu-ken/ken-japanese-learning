@@ -3,7 +3,7 @@
 export const NEBBY_POSE_METRICS = {
   nebby: {
     front: { scale: 1.0, dx: 0.0 },
-    blink: { scale: 0.981, dx: -1.4 },
+    blink: { scale: 1.0, dx: 0.0 },
     breath: { scale: 1.001, dx: -1.8 },
     anticipation: { scale: 0.981, dx: -15.7 },
     cast: { scale: 0.981, dx: -13.3 },
@@ -14,7 +14,7 @@ export const NEBBY_POSE_METRICS = {
   },
   'nebby-comet-rider': {
     front: { scale: 1.0, dx: 0.0 },
-    blink: { scale: 1.003, dx: 0.3 },
+    blink: { scale: 1.0, dx: 0.0 },
     breath: { scale: 1.003, dx: 0.6 },
     anticipation: { scale: 1.106, dx: -0.4 },
     cast: { scale: 1.111, dx: 8.9 },
@@ -25,7 +25,7 @@ export const NEBBY_POSE_METRICS = {
   },
   'nebby-void-bat': {
     front: { scale: 1.0, dx: 0.0 },
-    blink: { scale: 0.998, dx: 0.8 },
+    blink: { scale: 1.0, dx: 0.0 },
     breath: { scale: 0.992, dx: 1.8 },
     anticipation: { scale: 1.033, dx: 4.8 },
     cast: { scale: 1.048, dx: -0.4 },
@@ -36,7 +36,7 @@ export const NEBBY_POSE_METRICS = {
   },
   'nebby-meteor-knight': {
     front: { scale: 1.0, dx: 0.0 },
-    blink: { scale: 1.0, dx: 0.6 },
+    blink: { scale: 1.0, dx: 0.0 },
     breath: { scale: 1.0, dx: 0.6 },
     anticipation: { scale: 1.095, dx: 6.6 },
     cast: { scale: 1.066, dx: 3.0 },
@@ -47,7 +47,7 @@ export const NEBBY_POSE_METRICS = {
   },
   'nebby-nebula-dragon': {
     front: { scale: 1.0, dx: 0.0 },
-    blink: { scale: 1.0, dx: 1.8 },
+    blink: { scale: 1.0, dx: 0.0 },
     breath: { scale: 1.0, dx: 0.7 },
     anticipation: { scale: 1.041, dx: -2.3 },
     cast: { scale: 1.038, dx: 2.1 },

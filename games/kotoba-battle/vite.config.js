@@ -15,9 +15,6 @@ export default defineConfig({
         entryFileNames: 'assets/game-[hash].js',
         chunkFileNames: 'assets/chunk-[name]-[hash].js',
         assetFileNames: 'assets/game-[hash][extname]',
-        manualChunks: {
-          phaser: ['phaser'],
-        },
       },
     },
   },
