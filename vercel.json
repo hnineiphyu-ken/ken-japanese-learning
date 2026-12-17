@@ -1,6 +1,8 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/kotoba-battle", "destination": "/kotoba-battle/index.html" },
+    { "source": "/kotoba-battle/", "destination": "/kotoba-battle/index.html" },
+    { "source": "/((?!kotoba-battle/|downloads/|assets/).*)", "destination": "/index.html" }
   ]
 }
