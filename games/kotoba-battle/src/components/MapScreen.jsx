@@ -111,7 +111,7 @@ export default function MapScreen({
             <p className="kb-quest-text">
               {activeChapterInfo.story.questMy}{' '}
               <span className="kb-quest-word">
-                ({activeChapterInfo.story.jp.word})
+                ({activeChapterInfo.story.jp.word}（{activeChapterInfo.story.jp.kana}）)
               </span>
             </p>
           </div>

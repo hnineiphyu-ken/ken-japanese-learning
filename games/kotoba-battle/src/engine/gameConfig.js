@@ -1,5 +1,5 @@
 // Set to false before production release to restore milestone-based progression locks
-export const DEV_UNLOCK_ALL = true;
+export const DEV_UNLOCK_ALL = false;
 
 export const BALANCE = {
   nebbyMaxHp: 80,

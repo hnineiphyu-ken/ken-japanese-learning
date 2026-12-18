@@ -109,46 +109,155 @@ function PeakFriendFlashSvg() {
   );
 }
 
-function ShieldDomeSvg({ layers, isBoss }) {
+function ShieldDomeSvg({ layers, isBoss, part }) {
   if (layers <= 0) return null;
-  const rx = isBoss ? 104 : 96;
-  const domeTop = isBoss ? 16 : 28;
-  const baseY = 196;
-  const midY = domeTop + (baseY - domeTop) * 0.44;
   const cx = 110;
-  const domePath = `M ${cx - rx} ${baseY} L ${cx - rx * 0.92} ${midY} L ${cx - rx * 0.45} ${domeTop} L ${cx + rx * 0.45} ${domeTop} L ${cx + rx * 0.92} ${midY} L ${cx + rx} ${baseY} Z`;
+  const cy = 105;
+  const rx = isBoss ? 104 : 100;
+  const ry = isBoss ? 98 : 95;
+  const back = part !== 'front';
+  const front = part !== 'back';
+  const glow = layers >= 3 ? 1 : layers === 2 ? 0.92 : 0.58;
+  const trails = [
+    { cy: 56, rx: 94, ry: 23, rot: -13 },
+    { cy: 134, rx: 100, ry: 29, rot: 13 },
+    { cy: 98, rx: 105, ry: 47, rot: -5 },
+  ].slice(0, layers >= 3 ? 3 : layers === 2 ? 2 : 1);
+  const stars = [
+    [36, 36, 1.7], [62, 20, 1.2], [160, 24, 1.6],
+    [188, 58, 1.2], [184, 150, 1.7], [38, 152, 1.4],
+    [110, 12, 1.4], [24, 96, 1.1], [198, 104, 1.1],
+  ];
+  const sparkles = [
+    [22, 70, 1], [198, 42, 0.85], [16, 116, 0.8],
+    [204, 156, 1], [112, 50, 0.7], [150, 176, 0.75],
+  ];
+  const arc = (t, top) => `M ${cx - t.rx} ${t.cy} A ${t.rx} ${t.ry} 0 0 ${top ? 1 : 0} ${cx + t.rx} ${t.cy}`;
+  const trailEls = (top) =>
+    trails.flatMap((t, ti) => [
+      <path
+        key={`tb${ti}`}
+        d={arc(t, top)}
+        fill="none"
+        stroke="#f6c453"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeOpacity={(top ? 0.34 : 0.5) * glow}
+        transform={`rotate(${t.rot} ${cx} ${t.cy})`}
+        className="kb-orbit-trail-base"
+      />,
+      <path
+        key={`td${ti}`}
+        d={arc(t, top)}
+        fill="none"
+        stroke="#fde68a"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeOpacity={(top ? 0.55 : 0.85) * glow}
+        strokeDasharray={layers === 1 ? '2 7 26 12' : '0.1 6'}
+        transform={`rotate(${t.rot} ${cx} ${t.cy})`}
+        className="kb-orbit-trail"
+      />,
+    ]);
 
   return (
-    <svg viewBox="0 0 220 200" width="100%" height="100%" aria-hidden="true">
-      <path
-        d={domePath}
-        fill="#67e8f9"
-        fillOpacity={layers >= 2 ? 0.14 : 0.1}
-        stroke="#67e8f9"
-        strokeWidth={layers >= 2 ? 3 : 2.2}
-        strokeOpacity={layers >= 2 ? 0.92 : 0.72}
-      />
-      <line
-        x1={cx - rx + 8}
-        y1={baseY - 2}
-        x2={cx + rx - 8}
-        y2={baseY - 2}
-        stroke="#a5f3fc"
-        strokeWidth="2.5"
-        strokeOpacity="0.72"
-      />
-      {layers === 1 ? (
+    <svg viewBox="0 0 220 200" width="100%" height="100%" aria-hidden="true" style={{ overflow: 'visible' }}>
+      <defs>
+        <radialGradient id={`kbNeb${part}`} cx="42%" cy="36%" r="68%">
+          <stop offset="0%" stopColor="#93c5fd" stopOpacity="0.30" />
+          <stop offset="42%" stopColor="#818cf8" stopOpacity="0.20" />
+          <stop offset="74%" stopColor="#c084fc" stopOpacity="0.15" />
+          <stop offset="92%" stopColor="#ec4899" stopOpacity="0.10" />
+          <stop offset="100%" stopColor="#312e81" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`kbVeil${part}`} cx="50%" cy="48%" r="55%">
+          <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0" />
+          <stop offset="64%" stopColor="#93c5fd" stopOpacity="0.03" />
+          <stop offset="87%" stopColor="#a78bfa" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#f0abfc" stopOpacity="0.30" />
+        </radialGradient>
+        <linearGradient id={`kbAuraRim${part}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#7dd3fc" />
+          <stop offset="48%" stopColor="#c4b5fd" />
+          <stop offset="100%" stopColor="#f0abfc" />
+        </linearGradient>
+        <filter id={`kbBlur${part}`} x="-45%" y="-45%" width="190%" height="190%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+      </defs>
+
+      {back ? (
+        <g className="kb-nebula-aura">
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#kbNeb${part})`} opacity={glow} />
+          <g filter={`url(#kbBlur${part})`} opacity={glow}>
+            <ellipse cx="76" cy="68" rx="58" ry="40" fill="#38bdf8" opacity="0.22" />
+            <ellipse cx="148" cy="130" rx="62" ry="44" fill="#ec4899" opacity="0.18" />
+            <ellipse cx="132" cy="56" rx="52" ry="32" fill="#a78bfa" opacity="0.24" />
+            <ellipse cx="70" cy="142" rx="46" ry="30" fill="#6366f1" opacity="0.16" />
+          </g>
+          <ellipse cx={cx} cy={cy} rx={rx - 2} ry={ry - 2} fill="none" stroke={`url(#kbAuraRim${part})`} strokeWidth="1.7" strokeOpacity={0.5 * glow} />
+        </g>
+      ) : null}
+
+      {back ? (
+        <g className="kb-constellation" fill="none" stroke="#fde68a" strokeWidth="1" strokeOpacity={0.8 * glow}>
+          <polyline points="34,40 54,26 74,38 94,27" />
+          <polyline points="146,168 166,152 188,164" />
+          <polyline points="28,128 44,142 62,136" />
+        </g>
+      ) : null}
+
+      {back
+        ? stars.map((s, i) => (
+            <circle
+              key={`st${i}`}
+              cx={s[0]}
+              cy={s[1]}
+              r={s[2]}
+              fill={i % 3 ? '#ffffff' : '#fde68a'}
+              opacity={(0.45 + (i % 3) * 0.18) * glow}
+              className="kb-shield-star"
+              style={{ animationDelay: `${i * 0.37}s` }}
+            />
+          ))
+        : null}
+
+      {back ? trailEls(true) : null}
+
+      {front ? <ellipse cx={cx} cy={cy} rx={rx - 2} ry={ry - 2} fill={`url(#kbVeil${part})`} opacity={glow} className="kb-nebula-veil" /> : null}
+      {front ? (
+        <path
+          d={`M ${cx - rx + 2} ${cy} A ${rx - 2} ${ry - 2} 0 0 0 ${cx + rx - 2} ${cy}`}
+          fill="none"
+          stroke={`url(#kbAuraRim${part})`}
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeOpacity={0.72 * glow}
+          strokeDasharray={layers === 1 ? '44 14 70 16' : 'none'}
+        />
+      ) : null}
+
+      {front ? trailEls(false) : null}
+
+      {front
+        ? sparkles.slice(0, layers >= 3 ? 6 : layers === 2 ? 5 : 3).map((s, i) => (
+            <path
+              key={`sp${i}`}
+              d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z"
+              fill="#fde68a"
+              opacity={0.95 * glow}
+              transform={`translate(${s[0]} ${s[1]}) scale(${s[2]})`}
+              className="kb-shield-sparkle"
+              style={{ animationDelay: `${i * 0.41}s` }}
+            />
+          ))
+        : null}
+
+      {front && layers === 1 ? (
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path
-            d={`M ${cx - rx * 0.52} ${domeTop + 42} L ${cx - rx * 0.25} ${domeTop + 72} L ${cx} ${domeTop + 56} L ${cx + rx * 0.34} ${domeTop + 98}`}
-            stroke="#ffffff"
-            strokeWidth="2.2"
-          />
-          <path
-            d={`M ${cx - rx * 0.4} ${domeTop + 78} L ${cx - rx * 0.14} ${domeTop + 112} L ${cx + rx * 0.22} ${domeTop + 128}`}
-            stroke="#f6c453"
-            strokeWidth="1.6"
-          />
+          <path d={`M ${cx - 74} 38 L ${cx - 56} 58 L ${cx - 70} 78`} stroke="#ffffff" strokeWidth="2.2" strokeOpacity="0.9" />
+          <path d={`M ${cx + 62} 30 L ${cx + 74} 52 L ${cx + 58} 72`} stroke="#f0abfc" strokeWidth="1.8" strokeOpacity="0.85" />
+          <path d={`M ${cx - 34} 176 L ${cx - 16} 190 L ${cx + 4} 180`} stroke="#ffffff" strokeWidth="2" strokeOpacity="0.85" />
         </g>
       ) : null}
     </svg>
@@ -179,7 +288,14 @@ const ArenaStage = forwardRef(function ArenaStage(
     isFriend: false,
   });
 
-  const [nebbyPose, setNebbyPose] = useState('front');
+  const [nebbyPose, setNebbyPoseRaw] = useState('front');
+  const [nebbyPrevPose, setNebbyPrevPose] = useState(null);
+  const nebbyPoseRef = useRef('front');
+  const setNebbyPose = useCallback((pose) => {
+    if (nebbyPoseRef.current !== pose) setNebbyPrevPose(nebbyPoseRef.current);
+    nebbyPoseRef.current = pose;
+    setNebbyPoseRaw(pose);
+  }, []);
   const [nebbyAnim, setNebbyAnim] = useState('idle');
   const [enemyPose, setEnemyPose] = useState('idle');
   const [enemyAnim, setEnemyAnim] = useState('idle');
@@ -634,7 +750,7 @@ const ArenaStage = forwardRef(function ArenaStage(
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
-      }, 480);
+      }, 760);
     },
     [clearTimers, pushBurst, pushFloat, pushRing, pushSparks, schedule, triggerPoseFlash]
   );
@@ -972,6 +1088,12 @@ const ArenaStage = forwardRef(function ArenaStage(
                   alt={outfit?.name || 'Nebby'}
                   className={`kb-actor-img ${nebbyFlash ? 'pose-flash' : ''}`}
                 />
+                <img
+                  src={nebbyImgSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className="kb-actor-img kb-hood-lag"
+                />
               </div>
             </div>
           </div>
@@ -991,11 +1113,16 @@ const ArenaStage = forwardRef(function ArenaStage(
             </div>
           </div>
 
-          {/* Enemy Shield Dome SVG */}
+          {/* Nebula Aura Shield SVG (Back + Front Orbit Trails) */}
           {stageState.shieldLayers > 0 ? (
-            <div className={`kb-shield-svg-wrap ${shieldRipple ? 'ripple' : ''}`}>
-              <ShieldDomeSvg layers={stageState.shieldLayers} isBoss={isBoss} />
-            </div>
+            <>
+              <div className={`kb-shield-svg-wrap kb-shield-back ${isBoss ? 'boss ' : ''}${shieldRipple ? 'ripple' : ''}`}>
+                <ShieldDomeSvg layers={stageState.shieldLayers} isBoss={isBoss} part="back" />
+              </div>
+              <div className={`kb-shield-svg-wrap ${isBoss ? 'boss ' : ''}${shieldRipple ? 'ripple' : ''}`}>
+                <ShieldDomeSvg layers={stageState.shieldLayers} isBoss={isBoss} part="front" />
+              </div>
+            </>
           ) : null}
 
           {/* Muzzle Charge Orb */}
