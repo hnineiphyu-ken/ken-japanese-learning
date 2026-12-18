@@ -278,6 +278,32 @@ button {
   line-height: 1;
 }
 
+.kb-portal-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 196, 83, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.kb-portal-link:hover {
+  background: rgba(246, 196, 83, 0.18);
+}
+
+.kb-portal-link-label {
+  display: none;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 /* ================= MAIN CONTAINER ================= */
 .kb-main {
   position: relative;
@@ -1624,6 +1650,17 @@ button {
   }
 
   .kb-next-unlock {
+    display: inline;
+  }
+
+  .kb-portal-link {
+    width: auto;
+    padding: 0 12px;
+    gap: 6px;
+    border-radius: 999px;
+  }
+
+  .kb-portal-link-label {
     display: inline;
   }
 

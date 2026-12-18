@@ -32,13 +32,32 @@ function FourPointStarSvg({ color = '#f6c453', core = '#ffffff' }) {
   return (
     <svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true">
       <circle cx="24" cy="24" r="20" fill={color} opacity="0.28" />
+      <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill={color} />
+      <path d="M24 11 L27 21 L37 24 L27 27 L24 37 L21 27 L11 24 L21 21 Z" fill={core} />
+    </svg>
+  );
+}
+
+function BeamRibbonSvg({ side }) {
+  const main = side === 'nebby' ? '#fde68a' : '#f9a8d4';
+  const core = '#ffffff';
+  return (
+    <svg viewBox="0 0 260 80" width="100%" height="100%" aria-hidden="true">
       <path
-        d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z"
-        fill={color}
+        d="M 10 48 Q 130 14 250 44"
+        stroke={main}
+        strokeWidth="8"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.58"
       />
       <path
-        d="M24 11 L27 21 L37 24 L27 27 L24 37 L21 27 L11 24 L21 21 Z"
-        fill={core}
+        d="M 10 48 Q 130 14 250 44"
+        stroke={core}
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.92"
       />
     </svg>
   );
@@ -142,12 +161,13 @@ const ArenaStage = forwardRef(function ArenaStage(
 ) {
   const isAnimTest =
     typeof window !== 'undefined' && window.location.search.includes('animTest=1');
+  const [testOutfitId, setTestOutfitId] = useState(outfitId || 'nebby');
+  const [testEnemySprite, setTestEnemySprite] = useState(enemySprite || 'star-slime');
+  const [slowMo, setSlowMo] = useState(false);
 
-  const [testOutfitId, setTestOutfitId] = useState(null);
-  const [testEnemySprite, setTestEnemySprite] = useState(null);
+  const effectiveOutfitId = isAnimTest ? testOutfitId : outfitId;
+  const effectiveEnemySprite = isAnimTest ? testEnemySprite : enemySprite;
 
-  const effectiveOutfitId = testOutfitId || outfitId || 'star-guardian';
-  const effectiveEnemySprite = testEnemySprite || enemySprite || 'star-slime';
   const outfit = findOutfit(effectiveOutfitId);
   const outfitPrefix = outfit?.texturePrefix || 'nebby';
   const companion = findFriend(companionId);
@@ -163,61 +183,160 @@ const ArenaStage = forwardRef(function ArenaStage(
   const [nebbyAnim, setNebbyAnim] = useState('idle');
   const [enemyPose, setEnemyPose] = useState('idle');
   const [enemyAnim, setEnemyAnim] = useState('idle');
+  const [nebbyFlash, setNebbyFlash] = useState(false);
+  const [enemyFlash, setEnemyFlash] = useState(false);
+  const [stageShake, setStageShake] = useState(false);
   const [shieldRipple, setShieldRipple] = useState(false);
   const [barrierPulse, setBarrierPulse] = useState(false);
   const [friendFlash, setFriendFlash] = useState(false);
 
-  const [projectile, setProjectile] = useState(null); // { id, side: 'nebby' | 'enemy' }
+  const [muzzleOrb, setMuzzleOrb] = useState(null);
+  const [beam, setBeam] = useState(null);
+  const [projectile, setProjectile] = useState(null);
   const [bursts, setBursts] = useState([]);
   const [rings, setRings] = useState([]);
+  const [sparks, setSparks] = useState([]);
+  const [dusts, setDusts] = useState([]);
+  const [smears, setSmears] = useState([]);
   const [floats, setFloats] = useState([]);
 
   const timersRef = useRef([]);
   const fxIdRef = useRef(1);
   const battleActiveRef = useRef(true);
   const nebbyAnimRef = useRef('idle');
-  const enemyAnimRef = useRef('idle');
   const prevStateRef = useRef({ enemySprite, isBoss });
+  const slowMoRef = useRef(slowMo);
 
   nebbyAnimRef.current = nebbyAnim;
-  enemyAnimRef.current = enemyAnim;
+  slowMoRef.current = slowMo;
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
       window.clearTimeout(id);
     }
     timersRef.current = [];
+    setMuzzleOrb(null);
+    setBeam(null);
+    setProjectile(null);
+    setBursts([]);
+    setRings([]);
+    setSparks([]);
+    setDusts([]);
+    setSmears([]);
+    setFloats([]);
+    setNebbyFlash(false);
+    setEnemyFlash(false);
+    setStageShake(false);
   }, []);
 
   const schedule = useCallback((fn, ms) => {
-    const id = window.setTimeout(fn, ms);
+    const mult = slowMoRef.current ? 2 : 1;
+    const id = window.setTimeout(fn, Math.round(ms * mult));
     timersRef.current.push(id);
     return id;
   }, []);
 
-  const pushBurst = useCallback((xPct, yPct, color, hearts = false) => {
-    const id = fxIdRef.current++;
-    setBursts((prev) => [...prev, { id, xPct, yPct, color, hearts }]);
-    schedule(() => {
-      setBursts((prev) => prev.filter((item) => item.id !== id));
-    }, 600);
+  const triggerPoseFlash = useCallback(
+    (who) => {
+      const setter = who === 'nebby' ? setNebbyFlash : setEnemyFlash;
+      setter(false);
+      window.requestAnimationFrame(() => setter(true));
+      schedule(() => setter(false), 75);
+    },
+    [schedule]
+  );
+
+  const triggerStageShake = useCallback(() => {
+    setStageShake(false);
+    window.requestAnimationFrame(() => setStageShake(true));
+    schedule(() => setStageShake(false), 145);
   }, [schedule]);
 
-  const pushRing = useCallback((xPct, yPct, color) => {
-    const id = fxIdRef.current++;
-    setRings((prev) => [...prev, { id, xPct, yPct, color }]);
-    schedule(() => {
-      setRings((prev) => prev.filter((item) => item.id !== id));
-    }, 460);
-  }, [schedule]);
+  const pushBurst = useCallback(
+    (xPct, yPct, color, hearts = false) => {
+      const id = fxIdRef.current++;
+      setBursts((prev) => [...prev, { id, xPct, yPct, color, hearts }]);
+      schedule(() => {
+        setBursts((prev) => prev.filter((item) => item.id !== id));
+      }, 420);
+    },
+    [schedule]
+  );
 
-  const pushFloat = useCallback((xPct, yPct, text, color = '#fde68a', sizePx = 20) => {
-    const id = fxIdRef.current++;
-    setFloats((prev) => [...prev, { id, xPct, yPct, text, color, sizePx }]);
-    schedule(() => {
-      setFloats((prev) => prev.filter((item) => item.id !== id));
-    }, 920);
-  }, [schedule]);
+  const pushRing = useCallback(
+    (xPct, yPct, color) => {
+      const id = fxIdRef.current++;
+      setRings((prev) => [...prev, { id, xPct, yPct, color }]);
+      schedule(() => {
+        setRings((prev) => prev.filter((item) => item.id !== id));
+      }, 360);
+    },
+    [schedule]
+  );
+
+  const pushSparks = useCallback(
+    (xPct, yPct, color = '#fde68a', count = 8) => {
+      const batch = Array.from({ length: count }, (_, i) => {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 22 + Math.random() * 26;
+        return {
+          id: fxIdRef.current++,
+          xPct,
+          yPct,
+          color: i % 2 === 0 ? '#ffffff' : color,
+          dx: `${Math.round(Math.cos(ang) * dist)}px`,
+          dy: `${Math.round(Math.sin(ang) * dist)}px`,
+        };
+      });
+      setSparks((prev) => [...prev, ...batch]);
+      const ids = new Set(batch.map((s) => s.id));
+      schedule(() => {
+        setSparks((prev) => prev.filter((item) => !ids.has(item.id)));
+      }, 280);
+    },
+    [schedule]
+  );
+
+  const pushDust = useCallback(
+    (xPct, yPct = 89, dir = 1) => {
+      const batch = Array.from({ length: 4 }, (_, i) => ({
+        id: fxIdRef.current++,
+        xPct,
+        yPct,
+        size: 7 + (i % 3) * 2.5,
+        dx: `${Math.round(dir * (10 + i * 5))}px`,
+        dy: `${-Math.round(7 + i * 3)}px`,
+      }));
+      setDusts((prev) => [...prev, ...batch]);
+      const ids = new Set(batch.map((d) => d.id));
+      schedule(() => {
+        setDusts((prev) => prev.filter((item) => !ids.has(item.id)));
+      }, 290);
+    },
+    [schedule]
+  );
+
+  const pushSmear = useCallback(
+    (xPct, yPct, color, dir = 1) => {
+      const id = fxIdRef.current++;
+      setSmears((prev) => [...prev, { id, xPct, yPct, color, dx: `${16 * dir}px` }]);
+      schedule(() => {
+        setSmears((prev) => prev.filter((item) => item.id !== id));
+      }, 140);
+    },
+    [schedule]
+  );
+
+  const pushFloat = useCallback(
+    (xPct, yPct, text, color = '#fde68a', sizePx = 20) => {
+      const id = fxIdRef.current++;
+      setFloats((prev) => [...prev, { id, xPct, yPct, text, color, sizePx }]);
+      schedule(() => {
+        setFloats((prev) => prev.filter((item) => item.id !== id));
+      }, 800);
+    },
+    [schedule]
+  );
 
   const triggerShieldRipple = useCallback(() => {
     setShieldRipple(false);
@@ -260,7 +379,6 @@ const ArenaStage = forwardRef(function ArenaStage(
       setNebbyAnim('idle');
       setEnemyPose('idle');
       setEnemyAnim('idle');
-      setProjectile(null);
       setFriendFlash(false);
       setStageState({
         shieldLayers,
@@ -279,54 +397,88 @@ const ArenaStage = forwardRef(function ArenaStage(
     }));
   }, [enemySprite, isBoss, shieldLayers, friendShieldLeft, enemyDevil, clearTimers]);
 
-  // Natural grounded blink cadence — strictly skipped whenever actor is not in idle
+  // Randomized natural grounded blink + occasional double-blink when idle
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (!battleActiveRef.current || nebbyAnimRef.current !== 'idle') return;
-      setNebbyPose('blink');
-      schedule(() => {
+    let active = true;
+    let blinkTimeout;
+    const queueBlink = () => {
+      const delay = 2500 + Math.random() * 1400;
+      blinkTimeout = window.setTimeout(() => {
+        if (!active) return;
         if (battleActiveRef.current && nebbyAnimRef.current === 'idle') {
-          setNebbyPose('front');
+          setNebbyPose('blink');
+          schedule(() => {
+            if (!active || !battleActiveRef.current || nebbyAnimRef.current !== 'idle') return;
+            setNebbyPose('front');
+            if (Math.random() < 0.2) {
+              schedule(() => {
+                if (!active || !battleActiveRef.current || nebbyAnimRef.current !== 'idle') return;
+                setNebbyPose('blink');
+                schedule(() => {
+                  if (active && battleActiveRef.current && nebbyAnimRef.current === 'idle') {
+                    setNebbyPose('front');
+                  }
+                }, 105);
+              }, 95);
+            }
+          }, 125);
         }
-      }, 130);
-    }, 3200);
-    return () => window.clearInterval(timer);
+        queueBlink();
+      }, delay);
+    };
+    queueBlink();
+    return () => {
+      active = false;
+      window.clearTimeout(blinkTimeout);
+    };
   }, [schedule]);
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
-  // Actions implementing Yuki's Path 1 Spec
+  // Tier 1+2 Actions (~540ms snappy rhythm, zero frozen hold, muzzle charge + beam + hit-stop + sparks)
   const playNebbyAttack = useCallback(
     ({ damage, healed, combo, shieldCracked, shieldBroken, shieldLayers: nextShield }) => {
       clearTimers();
       battleActiveRef.current = true;
       setFriendFlash(false);
 
-      // Beat 1 (0ms): snap anticipation + slight pull-back
+      // Beat 1 (0ms): snap anticipation + pose-mask flash + muzzle charge orb
       setNebbyPose('anticipation');
       setNebbyAnim('anticipation');
+      triggerPoseFlash('nebby');
+      setMuzzleOrb({ id: fxIdRef.current++, xPct: 27, yPct: 57, color: '#fde68a' });
 
-      // Beat 2 (140ms): snap release + lunge forward + launch spinning SVG star arc (260ms)
+      // Beat 2 (115ms): lunge + smear + dust + beam ribbon + 4 staggered comet stars
       schedule(() => {
         if (!battleActiveRef.current) return;
+        setMuzzleOrb(null);
         setNebbyPose('release');
         setNebbyAnim('release');
+        triggerPoseFlash('nebby');
+        pushSmear(23, 62, '#fde68a', 1);
+        pushDust(18, 89, -1);
         soundEngine.beam();
-        setProjectile({ id: fxIdRef.current++, side: 'nebby' });
-      }, 140);
+        const fxId = fxIdRef.current++;
+        setBeam({ id: fxId, side: 'nebby' });
+        setProjectile({ id: fxId, side: 'nebby' });
+      }, 115);
 
-      // Beat 3 (400ms): impact flash + starburst + enemy horizontal knockback recoil
+      // Beat 3 (275ms): hit-stop + stage shake + impact sparks + enemy tilt knockback
       schedule(() => {
         setProjectile(null);
+        setBeam(null);
         setStageState((prev) => ({
           ...prev,
           shieldLayers: nextShield ?? prev.shieldLayers,
         }));
-        pushRing(76, 59, '#f6c453');
-        pushBurst(76, 59, '#f6c453');
+        triggerStageShake();
+        pushRing(76, 58, '#f6c453');
+        pushBurst(76, 58, '#f6c453');
+        pushSparks(76, 58, '#fde68a', 8);
+        pushDust(77, 89, 1);
         setEnemyPose('hurt');
         setEnemyAnim('hurt');
-        pushFloat(76, 40, `-${damage}`, '#fde68a', 22);
+        pushFloat(76, 38, `-${damage}`, '#fde68a', 22);
 
         if (healed > 0) {
           pushFloat(22, 42, `+${healed} HP`, '#6ee7b7', 16);
@@ -338,6 +490,7 @@ const ArenaStage = forwardRef(function ArenaStage(
           soundEngine.shieldBreak();
           pushBurst(76, 58, '#67e8f9');
           pushRing(76, 58, '#67e8f9');
+          pushSparks(76, 58, '#67e8f9', 8);
           pushFloat(76, 26, 'Shield ကျိုးပြီ!', '#67e8f9', 16);
         } else if (shieldCracked) {
           soundEngine.shieldCrack();
@@ -346,18 +499,18 @@ const ArenaStage = forwardRef(function ArenaStage(
         } else if ((nextShield ?? 0) > 0) {
           triggerShieldRipple();
         }
-      }, 400);
+      }, 275);
 
-      // Beat 4 (680ms): clean return to grounded idle
+      // Beat 4 (540ms): clean return to grounded idle
       schedule(() => {
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
         setEnemyPose('idle');
         setEnemyAnim('idle');
-      }, 680);
+      }, 540);
     },
-    [clearTimers, pushBurst, pushFloat, pushRing, schedule, triggerShieldRipple]
+    [clearTimers, pushBurst, pushDust, pushFloat, pushRing, pushSmear, pushSparks, schedule, triggerPoseFlash, triggerShieldRipple, triggerStageShake]
   );
 
   const playEnemyAttack = useCallback(
@@ -365,51 +518,64 @@ const ArenaStage = forwardRef(function ArenaStage(
       clearTimers();
       battleActiveRef.current = true;
 
-      // Beat 1 (0ms): snap inhale + pull back
+      // Beat 1 (0ms): snap inhale + pose-mask flash + muzzle charge orb
       setEnemyPose('inhale');
       setEnemyAnim('inhale');
+      triggerPoseFlash('enemy');
+      setMuzzleOrb({ id: fxIdRef.current++, xPct: 68, yPct: 57, color: '#f9a8d4' });
 
-      // Beat 2 (170ms): snap release + lunge left + launch pink/violet SVG projectile (260ms)
+      // Beat 2 (125ms): lunge left + smear + dust + beam ribbon + comet stars
       schedule(() => {
         if (!battleActiveRef.current) return;
+        setMuzzleOrb(null);
         setEnemyPose('release');
         setEnemyAnim('release');
+        triggerPoseFlash('enemy');
+        pushSmear(73, 62, '#f9a8d4', -1);
+        pushDust(78, 89, 1);
         soundEngine.beam();
-        setProjectile({ id: fxIdRef.current++, side: 'enemy' });
-      }, 170);
+        const fxId = fxIdRef.current++;
+        setBeam({ id: fxId, side: 'enemy' });
+        setProjectile({ id: fxId, side: 'enemy' });
+      }, 125);
 
-      // Beat 3 (430ms): impact (shield barrier pulse OR Nebby hurt horizontal knockback)
+      // Beat 3 (290ms): hit-stop + stage shake + barrier pulse OR Nebby tilted recoil
       schedule(() => {
         setProjectile(null);
+        setBeam(null);
         setStageState((prev) => ({
           ...prev,
           friendShieldLeft: nextFriendShield ?? prev.friendShieldLeft,
         }));
+        triggerStageShake();
 
         if (friendShieldBlocked) {
           setBarrierPulse(true);
-          schedule(() => setBarrierPulse(false), 540);
-          pushBurst(22, 59, '#93c5fd');
+          schedule(() => setBarrierPulse(false), 480);
+          pushBurst(22, 58, '#93c5fd');
+          pushSparks(22, 58, '#93c5fd', 6);
           pushFloat(22, 36, '🛡 0', '#93c5fd', 18);
         } else {
-          pushRing(22, 59, '#d86bb7');
-          pushBurst(22, 59, '#d86bb7');
+          pushRing(22, 58, '#d86bb7');
+          pushBurst(22, 58, '#d86bb7');
+          pushSparks(22, 58, '#f9a8d4', 7);
+          pushDust(19, 89, -1);
           setNebbyPose('hurt');
           setNebbyAnim('hurt');
-          pushFloat(22, 40, `-${damage}`, '#f9a8d4', 21);
+          pushFloat(22, 38, `-${damage}`, '#f9a8d4', 21);
         }
-      }, 430);
+      }, 290);
 
-      // Beat 4 (700ms): settle cleanly to grounded idle
+      // Beat 4 (560ms): settle cleanly to grounded idle
       schedule(() => {
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
         setEnemyPose('idle');
         setEnemyAnim('idle');
-      }, 700);
+      }, 560);
     },
-    [clearTimers, pushBurst, pushFloat, pushRing, schedule]
+    [clearTimers, pushBurst, pushDust, pushFloat, pushRing, pushSmear, pushSparks, schedule, triggerPoseFlash, triggerStageShake]
   );
 
   const playSkillBreak = useCallback(
@@ -418,15 +584,19 @@ const ArenaStage = forwardRef(function ArenaStage(
       battleActiveRef.current = true;
       setNebbyPose('cast');
       setNebbyAnim('cast');
+      triggerPoseFlash('nebby');
 
       schedule(() => {
         setNebbyPose('release');
         setNebbyAnim('release');
+        triggerPoseFlash('nebby');
+        triggerStageShake();
         setStageState((prev) => ({
           ...prev,
           shieldLayers: nextShield ?? prev.shieldLayers,
         }));
         pushRing(76, 58, '#67e8f9');
+        pushSparks(76, 58, '#67e8f9', 8);
         if (shieldBroken) {
           soundEngine.shieldBreak();
           pushBurst(76, 58, '#67e8f9');
@@ -437,15 +607,15 @@ const ArenaStage = forwardRef(function ArenaStage(
           pushBurst(76, 58, '#67e8f9');
           pushFloat(76, 30, 'Shield အက်ပြီ', '#67e8f9', 16);
         }
-      }, 150);
+      }, 135);
 
       schedule(() => {
         if (!battleActiveRef.current) return;
         setNebbyPose('front');
         setNebbyAnim('idle');
-      }, 520);
+      }, 510);
     },
-    [clearTimers, pushBurst, pushFloat, pushRing, schedule, triggerShieldRipple]
+    [clearTimers, pushBurst, pushFloat, pushRing, pushSparks, schedule, triggerPoseFlash, triggerShieldRipple, triggerStageShake]
   );
 
   const playSkillHeal = useCallback(
@@ -454,8 +624,10 @@ const ArenaStage = forwardRef(function ArenaStage(
       battleActiveRef.current = true;
       setNebbyPose('cast');
       setNebbyAnim('heal');
+      triggerPoseFlash('nebby');
       pushRing(22, 59, '#6ee7b7');
       pushBurst(22, 59, '#6ee7b7');
+      pushSparks(22, 59, '#6ee7b7', 6);
       pushFloat(22, 36, `+${healed} HP`, '#6ee7b7', 18);
 
       schedule(() => {
@@ -464,14 +636,13 @@ const ArenaStage = forwardRef(function ArenaStage(
         setNebbyAnim('idle');
       }, 480);
     },
-    [clearTimers, pushBurst, pushFloat, pushRing, schedule]
+    [clearTimers, pushBurst, pushFloat, pushRing, pushSparks, schedule, triggerPoseFlash]
   );
 
   const playEndPose = useCallback(
     (victory, onFriendTransform) => {
       clearTimers();
       battleActiveRef.current = false;
-      setProjectile(null);
 
       if (victory) {
         soundEngine.victory();
@@ -480,13 +651,17 @@ const ArenaStage = forwardRef(function ArenaStage(
         setEnemyPose('defeat');
         setEnemyAnim('defeat-shake');
         pushBurst(22, 42, '#f6c453');
+        pushDust(21, 89, 1);
 
-        // 420ms: trigger expanding white/pink SVG starburst flash covering enemy
+        // 420ms: expanding flash + zoom punch + ring + sparks
         schedule(() => {
           setFriendFlash(true);
+          triggerStageShake();
+          pushRing(76, 56, '#f9a8d4');
+          pushSparks(76, 56, '#f9a8d4', 8);
         }, 420);
 
-        // 580ms (AT PEAK FLASH): 0ms instant swap to Cute Friend + celebration bounce!
+        // 580ms (AT PEAK FLASH): 0ms instant swap to Cute Friend + landing bounce + dust
         schedule(() => {
           setStageState((prev) => ({
             ...prev,
@@ -497,16 +672,17 @@ const ArenaStage = forwardRef(function ArenaStage(
           setEnemyPose('friend');
           setEnemyAnim('friend-bounce');
           pushBurst(76, 56, '#f9a8d4', true);
+          pushDust(76, 89, 1);
           pushFloat(76, 30, '💗 Friend!', '#f9a8d4', 20);
           onFriendTransform?.();
         }, 580);
 
-        // Clear flash & settle cleanly into idle
+        // Settle cleanly
         schedule(() => {
           setFriendFlash(false);
           setNebbyAnim('idle');
           setEnemyAnim('idle');
-        }, 1200);
+        }, 1220);
       } else {
         soundEngine.defeat();
         setNebbyPose('defeat');
@@ -516,19 +692,16 @@ const ArenaStage = forwardRef(function ArenaStage(
         pushFloat(44, 24, '💗 အားမလျော့နဲ့!', '#f9a8d4', 16);
       }
     },
-    [clearTimers, pushBurst, pushFloat, schedule]
+    [clearTimers, pushBurst, pushDust, pushFloat, pushRing, pushSparks, schedule, triggerStageShake]
   );
 
-  const syncSetup = useCallback(
-    (nextState) => {
-      setStageState((prev) => ({
-        ...prev,
-        ...nextState,
-        enemyDevil: prev.isFriend ? false : (nextState.enemyDevil ?? prev.enemyDevil),
-      }));
-    },
-    []
-  );
+  const syncSetup = useCallback((nextState) => {
+    setStageState((prev) => ({
+      ...prev,
+      ...nextState,
+      enemyDevil: prev.isFriend ? false : (nextState.enemyDevil ?? prev.enemyDevil),
+    }));
+  }, []);
 
   useImperativeHandle(
     ref,
@@ -543,7 +716,6 @@ const ArenaStage = forwardRef(function ArenaStage(
     [syncSetup, playNebbyAttack, playEnemyAttack, playSkillBreak, playSkillHeal, playEndPose]
   );
 
-  // Resolve image paths cleanly with zero ghost overlap
   const nebbyImgSrc = `${CHAR_BASE}/${outfitPrefix}-${nebbyPose}.webp`;
   const nebbyMetric = useMemo(
     () => getNebbyPoseMetric(outfitPrefix, nebbyPose),
@@ -567,12 +739,10 @@ const ArenaStage = forwardRef(function ArenaStage(
   const isStarGuardian = outfitPrefix === 'nebby';
   const isSlime = effectiveEnemySprite === 'star-slime';
 
-  // Reset helper for ?animTest=1 bar
   const resetAnimPreview = () => {
     clearTimers();
     battleActiveRef.current = true;
     setFriendFlash(false);
-    setProjectile(null);
     setNebbyPose('front');
     setNebbyAnim('idle');
     setEnemyPose('idle');
@@ -587,7 +757,7 @@ const ArenaStage = forwardRef(function ArenaStage(
 
   return (
     <div className="kb-arena-canvas-host" aria-label="Kotoba Battle Arena">
-      <div className="kb-stage-viewport">
+      <div className="kb-stage-viewport" style={{ '--kb-speed': slowMo ? 2 : 1 }}>
         {isAnimTest ? (
           <div className="kb-anim-test-bar">
             <select
@@ -616,6 +786,13 @@ const ArenaStage = forwardRef(function ArenaStage(
                 <option key={m.sprite} value={m.sprite}>{m.name}</option>
               ))}
             </select>
+            <button
+              type="button"
+              className={`kb-anim-test-btn ${slowMo ? 'active' : ''}`}
+              onClick={() => setSlowMo((v) => !v)}
+            >
+              {slowMo ? '0.5x ON' : '0.5x Slow-Mo'}
+            </button>
             <button
               type="button"
               className="kb-anim-test-btn"
@@ -689,7 +866,7 @@ const ArenaStage = forwardRef(function ArenaStage(
           </div>
         ) : null}
 
-        <div className="kb-stage-canvas">
+        <div className={`kb-stage-canvas ${stageShake ? 'shake' : ''}`}>
           {/* Cosmic Ambient Glow + Stars + Lavender-Gold Crystal Platform */}
           <svg
             className="kb-stage-backdrop-svg"
@@ -759,6 +936,10 @@ const ArenaStage = forwardRef(function ArenaStage(
             />
           </svg>
 
+          {/* Ground Contact Shadows */}
+          <div className="kb-shadow nebby" data-state={nebbyAnim} aria-hidden="true" />
+          <div className="kb-shadow enemy" data-state={enemyAnim} aria-hidden="true" />
+
           {/* Companion Floating Badge */}
           {companion ? (
             <div className="kb-companion-badge">
@@ -777,7 +958,7 @@ const ArenaStage = forwardRef(function ArenaStage(
 
           {barrierPulse ? <div className="kb-barrier-pulse" aria-hidden="true" /> : null}
 
-          {/* Nebby Actor (0ms frame swap, single state enum, normalized pose scale & dx) */}
+          {/* Nebby Actor */}
           <div className={`kb-actor-slot nebby ${isStarGuardian ? 'star-guardian' : ''}`}>
             <div className="kb-actor-anim" data-state={nebbyAnim}>
               <div
@@ -786,19 +967,27 @@ const ArenaStage = forwardRef(function ArenaStage(
                   transform: `translateX(${(nebbyMetric.dx * 100) / 400}%) scale(${nebbyMetric.scale})`,
                 }}
               >
-                <img src={nebbyImgSrc} alt={outfit?.name || 'Nebby'} className="kb-actor-img" />
+                <img
+                  src={nebbyImgSrc}
+                  alt={outfit?.name || 'Nebby'}
+                  className={`kb-actor-img ${nebbyFlash ? 'pose-flash' : ''}`}
+                />
               </div>
             </div>
           </div>
 
-          {/* Enemy Actor (Devil before friend -> 0ms instant swap to Cute Friend on victory flash) */}
+          {/* Enemy Actor */}
           <div
             className={`kb-actor-slot enemy ${isSlime ? 'slime' : ''} ${
               isBoss ? 'boss' : ''
             }`}
           >
             <div className="kb-actor-anim" data-state={enemyAnim}>
-              <img src={enemyImgSrc} alt={effectiveEnemySprite} className="kb-actor-img" />
+              <img
+                src={enemyImgSrc}
+                alt={effectiveEnemySprite}
+                className={`kb-actor-img ${enemyFlash ? 'pose-flash' : ''}`}
+              />
             </div>
           </div>
 
@@ -809,15 +998,104 @@ const ArenaStage = forwardRef(function ArenaStage(
             </div>
           ) : null}
 
-          {/* Spinning 4-Point SVG Projectile */}
-          {projectile ? (
-            <div key={projectile.id} className={`kb-projectile ${projectile.side}`}>
-              <FourPointStarSvg
-                color={projectile.side === 'nebby' ? '#f6c453' : '#d86bb7'}
-                core="#ffffff"
-              />
+          {/* Muzzle Charge Orb */}
+          {muzzleOrb ? (
+            <div
+              key={muzzleOrb.id}
+              className="kb-muzzle-orb"
+              style={{
+                left: `${muzzleOrb.xPct}%`,
+                top: `${muzzleOrb.yPct}%`,
+                background: `radial-gradient(circle, #ffffff 0%, ${muzzleOrb.color} 55%, rgba(255,255,255,0) 75%)`,
+              }}
+              aria-hidden="true"
+            />
+          ) : null}
+
+          {/* Luminous Beam Ribbon */}
+          {beam ? (
+            <div key={`beam-${beam.id}`} className={`kb-beam-ribbon ${beam.side}`} aria-hidden="true">
+              <BeamRibbonSvg side={beam.side} />
             </div>
           ) : null}
+
+          {/* Spinning 4-Point SVG Projectile + 3 Staggered Ghost Comet Stars */}
+          {projectile ? (
+            <>
+              <div key={`${projectile.id}-g3`} className={`kb-projectile ${projectile.side} ghost-3`}>
+                <FourPointStarSvg
+                  color={projectile.side === 'nebby' ? '#fde68a' : '#f9a8d4'}
+                  core="#ffffff"
+                />
+              </div>
+              <div key={`${projectile.id}-g2`} className={`kb-projectile ${projectile.side} ghost-2`}>
+                <FourPointStarSvg
+                  color={projectile.side === 'nebby' ? '#fde68a' : '#f9a8d4'}
+                  core="#ffffff"
+                />
+              </div>
+              <div key={`${projectile.id}-g1`} className={`kb-projectile ${projectile.side} ghost-1`}>
+                <FourPointStarSvg
+                  color={projectile.side === 'nebby' ? '#fde68a' : '#f9a8d4'}
+                  core="#ffffff"
+                />
+              </div>
+              <div key={projectile.id} className={`kb-projectile ${projectile.side}`}>
+                <FourPointStarSvg
+                  color={projectile.side === 'nebby' ? '#f6c453' : '#d86bb7'}
+                  core="#ffffff"
+                />
+              </div>
+            </>
+          ) : null}
+
+          {/* Motion Smear Streaks */}
+          {smears.map((s) => (
+            <div
+              key={s.id}
+              className="kb-fx-smear"
+              style={{ left: `${s.xPct}%`, top: `${s.yPct}%`, '--smear-dx': s.dx }}
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 80 28" width="100%" height="100%">
+                <path d="M 6 14 Q 40 2 76 14 Q 40 26 6 14 Z" fill={s.color} opacity="0.58" />
+              </svg>
+            </div>
+          ))}
+
+          {/* Impact Sparks */}
+          {sparks.map((sp) => (
+            <div
+              key={sp.id}
+              className="kb-spark-dot"
+              style={{
+                left: `${sp.xPct}%`,
+                top: `${sp.yPct}%`,
+                background: sp.color,
+                boxShadow: `0 0 8px ${sp.color}`,
+                '--dx': sp.dx,
+                '--dy': sp.dy,
+              }}
+              aria-hidden="true"
+            />
+          ))}
+
+          {/* Feet Dust Puffs */}
+          {dusts.map((d) => (
+            <div
+              key={d.id}
+              className="kb-dust-puff"
+              style={{
+                left: `${d.xPct}%`,
+                top: `${d.yPct}%`,
+                width: `${d.size}px`,
+                height: `${d.size}px`,
+                '--dx': d.dx,
+                '--dy': d.dy,
+              }}
+              aria-hidden="true"
+            />
+          ))}
 
           {/* Impact Rings & Starbursts */}
           {rings.map((r) => (

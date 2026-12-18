@@ -143,6 +143,37 @@ export default function LandingPage() {
           ))}
         </div>
 
+        {/* Kotoba Battle Featured Game Strip */}
+        <div className="portal-game-card">
+          <div className="portal-game-left">
+            <div className="portal-game-avatar" aria-hidden="true">
+              <img
+                src="/kotoba-battle/assets/characters/nebby-front.webp"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+              />
+            </div>
+            <div className="portal-game-copy">
+              <div className="portal-game-badge-row">
+                <span className="portal-game-pill">N5 KOTOBA GAME · 25 PLANETS</span>
+                <span className="portal-game-status">Playable</span>
+              </div>
+              <h3 className="portal-game-title">Kotoba Battle · Space Odyssey</h3>
+              <p className="portal-game-sub">
+                Nebby နဲ့အတူ ဂြိုဟ် ၂၅ ခုကို ဖြတ်ကျော်ပြီး N5 ဝေါဟာရများကို Game ကစားရင်း အလွတ်ကျက်မယ်။
+              </p>
+            </div>
+          </div>
+          <a href="/kotoba-battle/" className="portal-game-btn">
+            <span>Play Kotoba Battle</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </a>
+        </div>
+
         {/* Future Expansion Roadmap Strip */}
         <div className="portal-roadmap-card">
           <div className="roadmap-left">
