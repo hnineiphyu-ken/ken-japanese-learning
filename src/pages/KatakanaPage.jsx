@@ -11,7 +11,7 @@ export default function KatakanaPage() {
         <div className="hero-tag">Kana Foundation</div>
         <h1 className="hero-title">Katakana (カタカナ)</h1>
         <p className="hero-desc">
-          Used primarily for loanwords from foreign languages, scientific names, onomatopoeia, and technical terminology. Tap any character card to hear native Japanese audio pronunciation.
+          နိုင်ငံခြားမွေးစားစကားလုံး (Loanwords) များ၊ နိုင်ငံခြားနာမည်များ နှင့် အသံတုစကားလုံးများ ရေးသားရာတွင် အဓိကသုံးပါတယ်။ ကတ်တစ်ခုချင်းစီကို နှိပ်ပြီး အသံထွက်နားထောင်ပါ။
         </p>
       </div>
 
@@ -19,7 +19,7 @@ export default function KatakanaPage() {
       <Accordion
         jp="ア"
         title="Basic 46 Characters (五十音)"
-        desc="5 Vowels + 9 Consonant rows in Katakana script"
+        desc="Katakana အခြေခံ သရ ၅ လုံး နှင့် ဗျည်းတွဲ ၉ တန်း"
         defaultOpen={true}
       >
         {KANA_ROWS.map((row, idx) => (
@@ -53,7 +53,7 @@ export default function KatakanaPage() {
       <Accordion
         jp="ガ"
         title="Voiced & Semi-Voiced Sounds (濁音・半濁音 ゛゜)"
-        desc="G, Z, D, B and P sounds in Katakana"
+        desc="Katakana ရှိ G, Z, D, B နှင့် P အသံများ"
         defaultOpen={false}
       >
         <div className="kana-grid">
@@ -79,7 +79,7 @@ export default function KatakanaPage() {
       <Accordion
         jp="キャ"
         title="Contracted Sounds (拗音 - YOON: ャ・ュ・ョ)"
-        desc="Katakana compound sounds"
+        desc="Katakana အသံတွဲပေါင်းစပ်စာလုံးများ"
         defaultOpen={false}
       >
         <div className="kana-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(75px, 1fr))' }}>
@@ -107,7 +107,7 @@ export default function KatakanaPage() {
       <Accordion
         jp="ファ"
         title="Special Foreign Katakana (特別なカタカナ)"
-        desc="Fa, Fi, Fe, Fo, She, Che, Ti, Di and loanword combinations"
+        desc="Fa, Fi, Fe, Fo, She, Che, Ti, Di စသည့် မွေးစားစကားလုံးသုံး အသံတွဲများ"
         defaultOpen={false}
       >
         <div className="kana-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(75px, 1fr))' }}>
@@ -133,11 +133,11 @@ export default function KatakanaPage() {
       <Accordion
         jp="ー"
         title="Katakana Long Vowel Mark (長音符 ー)"
-        desc="The dash symbol (ー) extends the vowel for loanwords"
+        desc="မွေးစားစကားလုံးများတွင် သရသံရှည်ဆွဲရန် မျဉ်းတို (ー) သုံးပုံ"
         defaultOpen={false}
       >
         <p style={{ color: 'var(--muted)', fontSize: '13.5px', marginBottom: '14px', lineHeight: '1.6' }}>
-          In Katakana, long vowels are written with a straight horizontal dash mark <b>ー</b> (Chouonpu).
+          Katakana စာလုံးများတွင် သရသံရှည် ဆွဲဖတ်လိုပါက အလျားလိုက်မျဉ်းတို <b>ー</b> (Chouonpu) ကို ထည့်ရေးပါတယ်။
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px' }}>
           {[

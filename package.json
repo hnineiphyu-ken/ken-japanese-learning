@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:game": "vite build --config games/kotoba-battle/vite.config.js",
     "preview": "vite preview"
   },
   "dependencies": {

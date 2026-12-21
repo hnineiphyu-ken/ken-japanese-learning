@@ -40,5 +40,16 @@ npm run preview
 `vocabulary/` — CSV + PDF, Japanese + reading + romaji + English + Burmese (Unicode).
 
 ## Books
-`books/` — reference textbooks (PDF).
-- `minna-no-nihongo-shokyu-1-main-textbook.pdf` — Minna no Nihongo Shokyu I (初級 I), 2nd edition, Main Textbook (本冊), 3A Network, 331 pages.
+`books/` — deduplicated, size-optimized reference textbooks & Myanmar study notes (PDF):
+
+### `books/n5/`
+- `minna-no-nihongo-shokyu-1-main-textbook.pdf` — Minna no Nihongo Shokyu I (初級 I), 2nd Edition Main Textbook (本冊), 3A Network, 331 pages (`4.29 MB`).
+- `minna-no-nihongo-shokyu-1-grammar-notes-my.pdf` — Minna no Nihongo I 2nd Edition Translation & Grammar Notes (Myanmar), 203 pages (`11.89 MB`).
+- `minna-no-nihongo-shokyu-1-answers.pdf` — Minna no Nihongo I 2nd Edition Answer Key (`解答例・問題のスクリプト`), 56 pages (`2.53 MB`).
+- `n5-grammar-notes-hikaru-my.pdf` — N5 Grammar Notes by Hikaru (Myanmar), 77 pages (`5.30 MB`).
+- `n5-minna-vocab-mmbiz-jlc.pdf` — N5 Minna no Nihongo Vocabulary by MM Biz JLC (Myanmar), 25 pages (`0.85 MB`).
+- `n5-grammar-revision-light-jls-my.pdf` — N5 Grammar Revision Summary by LIGHT JLS (Myanmar), 13 pages (`0.57 MB`).
+
+### `books/n4/`
+- `n4-grammar-notes-hikaru-my.pdf` — N4 Grammar Notes by Hikaru (Myanmar), 63 pages (`5.39 MB`).
+- `n4-minna-vocab-mmbiz-jlc.pdf` — N4 Minna no Nihongo Vocabulary by MM Biz JLC (Myanmar), 25 pages (`0.90 MB`).

@@ -108,7 +108,7 @@ export default function BasicsPage() {
         <div className="hero-tag">Grammar &amp; Number Foundation</div>
         <h1 className="hero-title">Essential Basics (基本)</h1>
         <p className="hero-desc">
-          Numbers 0–100,000,000, 11 Counters, 20 Core Greetings, Time &amp; Clock, and Calendar Dates with native pronunciation audio.
+          ဂျပန်ဂဏန်း (၀ မှ သိန်း ၁,၀၀၀)၊ ရေတွက်နည်း ၁၁ မျိုး၊ နေ့စဉ်နှုတ်ဆက်စကား ၂၀ ခု၊ အချိန်နာရီ နှင့် ပြက္ခဒိန်ရက်စွဲများကို အသံထွက်နှင့်တကွ လေ့လာပါ။
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export default function BasicsPage() {
       <Accordion
         jp="かず"
         title="Numbers (0 – 100,000,000)"
-        desc="Counting, hundreds, thousands, and ten-thousands with pagination"
+        desc="အခြေခံဂဏန်းများ၊ ရာဂဏန်း၊ ထောင်ဂဏန်း နှင့် သောင်းဂဏန်း ရေတွက်နည်းများ"
         defaultOpen={true}
       >
         <div className="rt-table">
@@ -151,7 +151,7 @@ export default function BasicsPage() {
       <Accordion
         jp="助数詞"
         title="11 Core Japanese Counters (助数詞)"
-        desc="Age, People, Floors, General Things, Flat things, Long items, Animals, Books, Machines, Small objects, Cups"
+        desc="အသက်၊ လူ၊ အထပ်၊ ပစ္စည်းအထွေထွေ၊ အပြား၊ အချောင်း၊ တိရစ္ဆာန်၊ စာအုပ်၊ စက်ပစ္စည်း၊ အသေးအမွှား နှင့် ခွက် ရေတွက်နည်းများ"
         defaultOpen={false}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -194,7 +194,7 @@ export default function BasicsPage() {
       <Accordion
         jp="あいさつ"
         title="Everyday Greetings (挨拶)"
-        desc="20 everyday greetings with contextual usage notes"
+        desc="နေ့စဉ်သုံး နှုတ်ဆက်စကား ၂၀ ခု နှင့် အသုံးပြုပုံမှတ်စုများ"
         defaultOpen={false}
       >
         <div className="rt-table">
@@ -228,7 +228,7 @@ export default function BasicsPage() {
           onPageChange={p => setGreetPage(p)}
         />
         <p className="rt-note" style={{ marginTop: '14px' }}>
-          These are the core greetings. The other 38 greetings &amp; expressions live in <b>Kotoba → Category: Greetings and Expressions</b>.
+          ဒီနေရာမှာ အခြေခံအသုံးများကို ဖော်ပြထားပါတယ်။ ကျန်နှုတ်ဆက်စကား ၃၈ ခုကို <b>Kotoba → Category: Greetings and Expressions</b> ထဲမှာ ကြည့်ရှုနိုင်ပါတယ်။
         </p>
       </Accordion>
 
@@ -236,7 +236,7 @@ export default function BasicsPage() {
       <Accordion
         jp="じかん"
         title="Time &amp; Clock (時間・時・分)"
-        desc="〜じ hours · 〜ふん/ぷん minutes · AM / PM relative times"
+        desc="〜じ နာရီ · 〜ふん/ぷん မိနစ် · မနက်/ညနေ နှင့် အချိန်အသုံးများ"
         defaultOpen={false}
       >
         <h4 style={{ margin: '14px 0 8px', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--muted)' }}>
@@ -295,7 +295,7 @@ export default function BasicsPage() {
       <Accordion
         jp="ひづけ"
         title="Calendar &amp; Dates (日付・月・曜日)"
-        desc="Months 1–12 · Days of the month 1–31 · Days of the week · Past / Present / Future"
+        desc="၁–၁၂ လ · ရက် ၁–၃၁ · တစ်ပတ်တာနေ့များ · အတိတ် / ပစ္စုပ္ပန် / အနာဂတ် အချိန်အသုံးများ"
         defaultOpen={false}
       >
         <h4 style={{ margin: '14px 0 8px', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--muted)' }}>
@@ -398,7 +398,7 @@ export default function BasicsPage() {
           Practice Quiz — Basics
         </h3>
         <p style={{ color: 'var(--muted)', fontSize: '13.5px', marginBottom: '16px' }}>
-          Test your mastery of Numbers, Counters, and Greetings with 10 random multiple-choice questions.
+          ဂဏန်းများ၊ ရေတွက်နည်းများ နှင့် နှုတ်ဆက်စကားများကို မေးခွန်း ၁၀ ခုဖြင့် စစ်ဆေးလေ့ကျင့်ပါ။
         </p>
 
         {quizState === 'idle' && (

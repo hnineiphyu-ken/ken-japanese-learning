@@ -167,6 +167,9 @@ export default function Header() {
             <NavLink to="/n4/kotoba" className="nav-item">
               <span className="nav-jp">語</span> N4 Kotoba (918 Words)
             </NavLink>
+            <a href="/kotoba-battle/" className="nav-item">
+              <span className="nav-jp">戦</span> Kotoba Battle (Game)
+            </a>
           </div>
         ) : isN4 ? (
           <>

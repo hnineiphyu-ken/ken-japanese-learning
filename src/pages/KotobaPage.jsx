@@ -5,6 +5,7 @@ import { WORDS, MINNA, CATS } from '../data/wordsData';
 import { WORDS_N4, MINNA_N4, CATS_N4 } from '../data/wordsDataN4';
 import { speakJapanese } from '../utils/speech';
 import { useActiveLevel } from '../utils/useActiveLevel';
+import RubyText from '../utils/RubyText';
 
 export default function KotobaPage({ level: propLevel }) {
   const { isN4: hookIsN4 } = useActiveLevel();
@@ -128,8 +129,8 @@ export default function KotobaPage({ level: propLevel }) {
         </h1>
         <p className="hero-desc">
           {isN4
-            ? '918 essential JLPT N4 and Minna no Nihongo Shokyu 2 (Lessons 26–50) words with Kanji, Furigana reading, Romaji, English and Myanmar translations. Click speaker icon for instant audio pronunciation.'
-            : '1,523 essential JLPT N5 and Minna no Nihongo Shokyu 1 (Lessons 1–25) words with Kanji, Furigana reading, Romaji, English and Myanmar translations. Click speaker icon for instant audio pronunciation.'}
+            ? 'Minna no Nihongo N4 (Lessons 26–50) ဝေါဟာရ ၉၁၈ လုံးကို Kanji၊ ဖတ်နည်း (Furigana)၊ Romaji နှင့် အင်္ဂလိပ်/မြန်မာ အဓိပ္ပာယ်များဖြင့် ရှာဖွေလေ့လာနိုင်ပါတယ်။ အသံထွက်နားထောင်ရန် စပီကာပုံကို နှိပ်ပါ။'
+            : 'Minna no Nihongo N5 (Lessons 1–25) ဝေါဟာရ ၁,၅၂၃ လုံးကို Kanji၊ ဖတ်နည်း (Furigana)၊ Romaji နှင့် အင်္ဂလိပ်/မြန်မာ အဓိပ္ပာယ်များဖြင့် ရှာဖွေလေ့လာနိုင်ပါတယ်။ အသံထွက်နားထောင်ရန် စပီကာပုံကို နှိပ်ပါ။'}
         </p>
       </div>
 
@@ -188,8 +189,9 @@ export default function KotobaPage({ level: propLevel }) {
           <div key={idx} className="word-card">
             <div className="word-top">
               <div>
-                <div className="word-jp jp">{w.jp}</div>
-                {w.rd && w.rd !== w.jp && <div className="word-rd jp">{w.rd}</div>}
+                <div className="word-jp jp ruby-text">
+                  <RubyText text={w.jp} reading={w.rd || ''} />
+                </div>
                 <div className="word-rom">{w.rom}</div>
               </div>
               <button

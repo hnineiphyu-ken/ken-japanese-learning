@@ -1,0 +1,22 @@
+{
+  "background_color": "#101736",
+  "description": "A relaxing Japanese vocabulary battle game with Nebby and Nebula monsters.",
+  "display": "standalone",
+  "icons": [
+    { "purpose": "any", "sizes": "192x192", "src": "./icon-192.png", "type": "image/png" },
+    { "purpose": "any", "sizes": "512x512", "src": "./icon-512.png", "type": "image/png" },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "./icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "my",
+  "name": "Kotoba Battle",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Kotoba Battle",
+  "start_url": "./",
+  "theme_color": "#101736"
+}

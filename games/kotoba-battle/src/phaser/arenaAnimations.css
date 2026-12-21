@@ -1,0 +1,830 @@
+/* Kotoba Battle — Tier 1+2 Deterministic CSS Keyframes & SVG FX Stage */
+
+.kb-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  overflow: visible;
+  user-select: none;
+  --kb-speed: 1;
+}
+
+.kb-stage-canvas {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 1.5));
+  height: min(100cqh, calc(100cqw / 1.5));
+  overflow: visible;
+  transform-origin: center center;
+}
+
+.kb-stage-canvas.shake {
+  animation: kb-stage-shake calc(130ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-stage-shake {
+  0% { transform: translate(0px, 0px) scale(1.008); }
+  25% { transform: translate(3px, -2px) scale(1.008); }
+  55% { transform: translate(-2.5px, 1.5px) scale(1.003); }
+  80% { transform: translate(1.5px, -0.5px) scale(1.001); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-stage-canvas.shake {
+    animation: none !important;
+  }
+}
+
+.kb-stage-backdrop-svg,
+.kb-fx-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.kb-stage-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kb-stage-twinkle calc(2.4s * var(--kb-speed)) ease-in-out infinite;
+}
+
+@keyframes kb-stage-twinkle {
+  0%, 100% { opacity: 0.28; transform: scale(0.8); }
+  50% { opacity: 0.82; transform: scale(1.1); }
+}
+
+/* Companion Badge */
+.kb-companion-badge {
+  position: absolute;
+  left: 42.2%;
+  top: 29%;
+  width: 10.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  pointer-events: none;
+  animation: kb-companion-float calc(2.8s * var(--kb-speed)) ease-in-out infinite;
+}
+
+@keyframes kb-companion-float {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, calc(-50% - 7px)); }
+}
+
+.kb-companion-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(22, 32, 67, 0.94);
+  border: 2px solid #f6c453;
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.35);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.kb-companion-ring img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.kb-companion-shield-pill {
+  position: absolute;
+  right: -12%;
+  bottom: -10%;
+  min-width: 44%;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.kb-companion-shield-pill.empty {
+  background: #475569;
+}
+
+.kb-barrier-pulse {
+  position: absolute;
+  left: 20.7%;
+  top: 60%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #93c5fd;
+  background: rgba(125, 211, 252, 0.2);
+  transform: translate(-50%, -50%);
+  z-index: 35;
+  pointer-events: none;
+  animation: kb-barrier-pulse calc(440ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-barrier-pulse {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.24); }
+}
+
+/* Grounded Contact Shadows */
+.kb-shadow {
+  position: absolute;
+  bottom: 8.6%;
+  height: 5.4%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(6, 9, 28, 0.62) 0%, rgba(6, 9, 28, 0.22) 55%, rgba(6, 9, 28, 0) 76%);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.kb-shadow.nebby {
+  left: 20.74%;
+  width: 17%;
+}
+
+.kb-shadow.enemy {
+  left: 76.3%;
+  width: 23%;
+}
+
+.kb-shadow[data-state='idle'] {
+  animation: kb-shadow-idle calc(2.15s * var(--kb-speed)) ease-in-out infinite;
+}
+
+.kb-shadow.enemy[data-state='idle'] {
+  animation-delay: calc(-0.95s * var(--kb-speed));
+}
+
+@keyframes kb-shadow-idle {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.92; }
+  50% { transform: translateX(-50%) scaleX(0.92); opacity: 0.72; }
+}
+
+.kb-shadow.nebby[data-state='release'] {
+  animation: kb-shadow-nebby-lunge calc(390ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-shadow-nebby-lunge {
+  0% { transform: translateX(-50%) scaleX(1); opacity: 0.9; }
+  28% { transform: translateX(calc(-50% + 12px)) scaleX(0.88); opacity: 0.72; }
+  100% { transform: translateX(-50%) scaleX(1); opacity: 0.92; }
+}
+
+.kb-shadow[data-state='victory'],
+.kb-shadow[data-state='friend-bounce'],
+.kb-shadow[data-state='heal'] {
+  animation: kb-shadow-hop calc(480ms * var(--kb-speed)) ease-in-out;
+}
+
+@keyframes kb-shadow-hop {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.92; }
+  45% { transform: translateX(-50%) scaleX(0.78); opacity: 0.52; }
+}
+
+/* Actors Grounded on Crystal Platform (GROUND_Y = 322/360 => bottom 10.55%) */
+.kb-actor-slot {
+  position: absolute;
+  bottom: 10.55%;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.kb-actor-slot.nebby {
+  left: 20.74%;
+  width: 23%;
+  height: 61.94%;
+}
+
+.kb-actor-slot.nebby.star-guardian {
+  width: 22.22%;
+  height: 60%;
+}
+
+.kb-actor-slot.enemy {
+  left: 76.3%;
+  width: 32.59%;
+  height: 48.89%;
+}
+
+.kb-actor-slot.enemy.slime {
+  height: 40.56%;
+}
+
+.kb-actor-slot.enemy.boss {
+  width: 36.3%;
+  height: 54.44%;
+}
+
+.kb-actor-slot.enemy.slime.boss {
+  height: 45%;
+}
+
+.kb-actor-anim {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform;
+}
+
+.kb-actor-norm {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.kb-actor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  backface-visibility: hidden;
+}
+
+.kb-actor-img.pose-flash {
+  animation: kb-pose-flash calc(65ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-pose-flash {
+  0% { filter: brightness(2.05) saturate(0.55); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+/* Grounded Anchored Idle (multi-axis volume breath + sway, phase-offset per actor) */
+.kb-actor-anim[data-state='idle'] {
+  animation: kb-idle-breath calc(2.15s * var(--kb-speed)) ease-in-out infinite;
+}
+
+.kb-actor-slot.enemy .kb-actor-anim[data-state='idle'] {
+  animation-duration: calc(2.35s * var(--kb-speed));
+  animation-delay: calc(-0.95s * var(--kb-speed));
+}
+
+@keyframes kb-idle-breath {
+  0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg); }
+  50% { transform: translateY(-2px) scaleX(0.99) scaleY(1.016) rotate(-0.7deg); }
+}
+
+/* Nebby Action States (Zero dead freeze-hold + overshoot easing) */
+.kb-actor-anim[data-state='anticipation'] {
+  animation: kb-nebby-anticipation calc(115ms * var(--kb-speed)) cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+@keyframes kb-nebby-anticipation {
+  0% { transform: translateX(0) scale(1, 1) rotate(0deg); }
+  100% { transform: translateX(-8px) scale(1.05, 0.93) rotate(-5deg); }
+}
+
+.kb-actor-anim[data-state='release'] {
+  animation: kb-nebby-release calc(390ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-nebby-release {
+  0% { transform: translateX(-8px) scale(1.04, 0.94) rotate(-4deg); }
+  24% { transform: translateX(17px) scale(0.96, 1.05) rotate(6deg); }
+  58% { transform: translateX(-3px) scale(1.02, 0.98) rotate(-1.5deg); }
+  100% { transform: translateX(0px) scale(1, 1) rotate(0deg); }
+}
+
+.kb-actor-anim[data-state='hurt'] {
+  animation: kb-nebby-hurt calc(265ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-nebby-hurt {
+  0% { transform: translateX(-2px) scale(1.04, 0.95) rotate(-2deg); filter: brightness(2.3) saturate(0.45); }
+  20% { transform: translateX(-2px) scale(1.04, 0.95) rotate(-2deg); filter: brightness(2.05) saturate(0.55); }
+  48% { transform: translateX(-16px) scale(1.06, 0.93) rotate(-7.5deg); filter: brightness(1.25); }
+  78% { transform: translateX(4px) scale(0.98, 1.03) rotate(2deg); filter: brightness(1); }
+  100% { transform: translateX(0px) scale(1, 1) rotate(0deg); filter: brightness(1); }
+}
+
+.kb-actor-anim[data-state='cast'] {
+  animation: kb-nebby-cast calc(160ms * var(--kb-speed)) cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes kb-nebby-cast {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  65% { transform: translateY(-4px) scale(0.96, 1.05) rotate(-3deg); }
+  100% { transform: translateX(3px) scale(1, 1) rotate(0deg); }
+}
+
+.kb-actor-anim[data-state='heal'] {
+  animation: kb-nebby-heal calc(460ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-nebby-heal {
+  0% { transform: translateY(0) scale(1, 1); filter: drop-shadow(0 0 0 rgba(110, 231, 183, 0)); }
+  45% { transform: translateY(-8px) scale(0.97, 1.04); filter: drop-shadow(0 0 14px rgba(110, 231, 183, 0.9)); }
+  80% { transform: translateY(0) scale(1.03, 0.97); filter: drop-shadow(0 0 4px rgba(110, 231, 183, 0.3)); }
+  100% { transform: translateY(0) scale(1, 1); filter: drop-shadow(0 0 0 rgba(110, 231, 183, 0)); }
+}
+
+.kb-actor-anim[data-state='victory'] {
+  animation: kb-nebby-victory calc(540ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+@keyframes kb-nebby-victory {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-14px) scale(0.96, 1.05); }
+  55% { transform: translateY(0) scale(1.05, 0.94); }
+  78% { transform: translateY(-6px) scale(0.98, 1.02); }
+}
+
+.kb-actor-anim[data-state='defeat'] {
+  animation: kb-nebby-defeat calc(420ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-nebby-defeat {
+  0% { transform: translateY(0) scale(1, 1); }
+  100% { transform: translateY(4px) scale(1, 0.97); }
+}
+
+/* Enemy Action States */
+.kb-actor-slot.enemy .kb-actor-anim[data-state='inhale'] {
+  animation: kb-enemy-inhale calc(125ms * var(--kb-speed)) cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+@keyframes kb-enemy-inhale {
+  0% { transform: translateX(0) scale(1, 1) rotate(0deg); }
+  100% { transform: translateX(10px) scale(1.06, 0.92) rotate(5deg); }
+}
+
+.kb-actor-slot.enemy .kb-actor-anim[data-state='release'] {
+  animation: kb-enemy-release calc(380ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-enemy-release {
+  0% { transform: translateX(10px) scale(1.04, 0.94) rotate(4deg); }
+  25% { transform: translateX(-18px) scale(0.95, 1.06) rotate(-6deg); }
+  60% { transform: translateX(4px) scale(1.02, 0.98) rotate(1.5deg); }
+  100% { transform: translateX(0px) scale(1, 1) rotate(0deg); }
+}
+
+.kb-actor-slot.enemy .kb-actor-anim[data-state='hurt'] {
+  animation: kb-enemy-hurt calc(265ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-enemy-hurt {
+  0% { transform: translateX(2px) scale(1.04, 0.95) rotate(2deg); filter: brightness(2.35) saturate(0.42); }
+  20% { transform: translateX(2px) scale(1.04, 0.95) rotate(2deg); filter: brightness(2.1) saturate(0.5); }
+  48% { transform: translateX(20px) scale(1.07, 0.92) rotate(8deg); filter: brightness(1.3); }
+  78% { transform: translateX(-5px) scale(0.97, 1.03) rotate(-2.5deg); filter: brightness(1); }
+  100% { transform: translateX(0px) scale(1, 1) rotate(0deg); filter: brightness(1); }
+}
+
+.kb-actor-slot.enemy .kb-actor-anim[data-state='defeat-shake'] {
+  animation: kb-enemy-defeat-shake calc(360ms * var(--kb-speed)) ease-in-out forwards;
+}
+
+@keyframes kb-enemy-defeat-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  45% { transform: translateX(6px) rotate(2deg); }
+  70% { transform: translateX(-4px); }
+  88% { transform: translateX(4px); }
+}
+
+.kb-actor-slot.enemy .kb-actor-anim[data-state='friend-bounce'] {
+  animation: kb-friend-bounce calc(540ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-friend-bounce {
+  0% { transform: translateY(0) scale(1.08, 0.9); }
+  40% { transform: translateY(-16px) scale(0.95, 1.06); }
+  72% { transform: translateY(0) scale(1.06, 0.93); }
+  88% { transform: translateY(-5px) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.kb-actor-slot.enemy .kb-actor-anim[data-state='victory'] {
+  animation: kb-friend-bounce calc(600ms * var(--kb-speed)) ease-in-out 2;
+}
+
+/* Shield Dome Overlay */
+.kb-shield-svg-wrap {
+  position: absolute;
+  left: 76.3%;
+  bottom: 10.55%;
+  width: 39%;
+  height: 55%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.kb-shield-svg-wrap.ripple {
+  animation: kb-shield-ripple calc(260ms * var(--kb-speed)) ease-in-out;
+}
+
+@keyframes kb-shield-ripple {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.07); }
+}
+
+/* Muzzle Charge Orb */
+.kb-muzzle-orb {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 39;
+  pointer-events: none;
+  animation: kb-muzzle-orb calc(120ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-muzzle-orb {
+  0% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.25); }
+  85% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
+}
+
+/* Luminous Beam Ribbon Trail */
+.kb-beam-ribbon {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 48%;
+  height: 24%;
+  transform: translate(-50%, -50%);
+  z-index: 37;
+  pointer-events: none;
+  animation: kb-beam-ribbon calc(195ms * var(--kb-speed)) ease-out forwards;
+}
+
+.kb-beam-ribbon.enemy {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+@keyframes kb-beam-ribbon {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+  45% { opacity: 1; clip-path: inset(0 0% 0 0); }
+  100% { opacity: 0; clip-path: inset(0 0% 0 68%); }
+}
+
+/* SVG Star Projectile + Staggered Comet Ghost Trail */
+.kb-projectile {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  pointer-events: none;
+}
+
+.kb-projectile.ghost-1 { width: 32px; height: 32px; z-index: 39; opacity: 0.42; }
+.kb-projectile.ghost-2 { width: 25px; height: 25px; z-index: 38; opacity: 0.26; }
+.kb-projectile.ghost-3 { width: 19px; height: 19px; z-index: 38; opacity: 0.14; }
+
+.kb-projectile.nebby {
+  left: 27.8%;
+  top: 57%;
+  animation: kb-proj-nebby calc(160ms * var(--kb-speed)) cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+.kb-projectile.nebby.ghost-1 { animation-delay: calc(16ms * var(--kb-speed)); }
+.kb-projectile.nebby.ghost-2 { animation-delay: calc(32ms * var(--kb-speed)); }
+.kb-projectile.nebby.ghost-3 { animation-delay: calc(48ms * var(--kb-speed)); }
+
+@keyframes kb-proj-nebby {
+  0% {
+    left: 28%;
+    top: 57%;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  50% {
+    left: 51%;
+    top: 47%;
+    transform: translate(-50%, -50%) scale(1.18) rotate(270deg);
+  }
+  100% {
+    left: 72%;
+    top: 58%;
+    transform: translate(-50%, -50%) scale(0.95) rotate(540deg);
+  }
+}
+
+.kb-projectile.enemy {
+  left: 68.5%;
+  top: 58%;
+  animation: kb-proj-enemy calc(165ms * var(--kb-speed)) cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+.kb-projectile.enemy.ghost-1 { animation-delay: calc(16ms * var(--kb-speed)); }
+.kb-projectile.enemy.ghost-2 { animation-delay: calc(32ms * var(--kb-speed)); }
+.kb-projectile.enemy.ghost-3 { animation-delay: calc(48ms * var(--kb-speed)); }
+
+@keyframes kb-proj-enemy {
+  0% {
+    left: 68.5%;
+    top: 58%;
+    transform: translate(-50%, -50%) scale(0.65) rotate(0deg);
+  }
+  50% {
+    left: 46%;
+    top: 48%;
+    transform: translate(-50%, -50%) scale(1.18) rotate(-270deg);
+  }
+  100% {
+    left: 23.5%;
+    top: 58%;
+    transform: translate(-50%, -50%) scale(0.95) rotate(-540deg);
+  }
+}
+
+/* Motion Smear, Spark Particles & Feet Dust Puffs */
+.kb-fx-smear {
+  position: absolute;
+  width: 74px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  z-index: 36;
+  pointer-events: none;
+  animation: kb-fx-smear calc(110ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-fx-smear {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scaleX(0.5) scaleY(0.85); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--smear-dx, 16px)), -50%) scaleX(1.35) scaleY(0.6); }
+}
+
+.kb-spark-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 43;
+  pointer-events: none;
+  animation: kb-spark-dot calc(240ms * var(--kb-speed)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kb-spark-dot {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 20px)), calc(-50% + var(--dy, -20px))) scale(0.25); }
+}
+
+.kb-dust-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.72);
+  transform: translate(-50%, -50%);
+  z-index: 34;
+  pointer-events: none;
+  animation: kb-dust-puff calc(260ms * var(--kb-speed)) ease-out forwards;
+}
+
+@keyframes kb-dust-puff {
+  0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, -12px)), calc(-50% + var(--dy, -10px))) scale(1.35); }
+}
+
+/* FX Rings & Starburst Particles */
+.kb-fx-ring {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 38;
+  pointer-events: none;
+  animation: kb-fx-ring calc(320ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-fx-ring {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.52); }
+}
+
+.kb-fx-burst {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  z-index: 42;
+  pointer-events: none;
+  animation: kb-fx-burst calc(380ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-fx-burst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35) rotate(0deg); }
+  60% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.18) rotate(24deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.38) rotate(40deg); }
+}
+
+/* Peak-Opaque Devil -> Friend Flash Cover */
+.kb-friend-flash {
+  position: absolute;
+  left: 76.3%;
+  top: 56%;
+  width: 210px;
+  height: 210px;
+  transform: translate(-50%, -50%);
+  z-index: 45;
+  pointer-events: none;
+  animation: kb-friend-flash calc(460ms * var(--kb-speed)) ease-in-out forwards;
+}
+
+@keyframes kb-friend-flash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.14) rotate(18deg); }
+  48% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(25deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45) rotate(45deg); }
+}
+
+/* Floating Combat Text */
+.kb-float-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  pointer-events: none;
+  font-family: var(--font-ui, 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif);
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow:
+    -1.5px -1.5px 0 #0b1026,
+    1.5px -1.5px 0 #0b1026,
+    -1.5px 1.5px 0 #0b1026,
+    1.5px 1.5px 0 #0b1026,
+    0 3px 8px rgba(5, 8, 28, 0.75);
+  animation: kb-float-up calc(760ms * var(--kb-speed)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kb-float-up {
+  0% { opacity: 0; transform: translate(-50%, -25%) scale(0.76); }
+  20% { opacity: 1; transform: translate(-50%, -62%) scale(1.1); }
+  74% { opacity: 1; transform: translate(-50%, -94%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -124%) scale(0.95); }
+}
+
+/* ?animTest=1 Dev Animation Preview Bar */
+.kb-anim-test-bar {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: min(96vw, 580px);
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: rgba(11, 16, 38, 0.92);
+  border: 1px solid rgba(246, 196, 83, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.kb-anim-test-btn {
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fde68a;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.kb-anim-test-btn:hover {
+  background: rgba(246, 196, 83, 0.25);
+}
+
+.kb-anim-test-btn.active {
+  background: linear-gradient(135deg, #67e8f9, #38bdf8);
+  color: #082f49;
+  border-color: #e0f2fe;
+}
+
+.kb-anim-test-select {
+  background: #161f47;
+  color: #f8fafc;
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+}
+
+/* ===== Secondary Hood / Cloak Motion (origin/main 549bf53, scaled by --kb-speed) ===== */
+.kb-actor-slot.nebby .kb-actor-norm { position: relative; }
+.kb-actor-slot.nebby .kb-actor-img { position: absolute; inset: 0; }
+.kb-hood-lag {
+  clip-path: inset(0 0 52% 0);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
+  transform-origin: 50% 48%;
+  animation: kb-hood-sway calc(2.2s * var(--kb-speed)) ease-in-out calc(-0.55s * var(--kb-speed)) infinite;
+  pointer-events: none;
+}
+@keyframes kb-hood-sway {
+  0%,100% { transform: rotate(-1.1deg) translateX(-1px); }
+  50% { transform: rotate(1.1deg) translateX(1px); }
+}
+.kb-actor-anim[data-state='anticipation'] .kb-hood-lag,
+.kb-actor-anim[data-state='cast'] .kb-hood-lag {
+  animation: kb-hood-back calc(180ms * var(--kb-speed)) ease-out forwards;
+}
+@keyframes kb-hood-back {
+  0% { transform: rotate(0); }
+  55% { transform: rotate(-3.2deg) translateX(-3px); }
+  100% { transform: rotate(-1.6deg) translateX(-1px); }
+}
+.kb-actor-anim[data-state='release'] .kb-hood-lag {
+  animation: kb-hood-fwd calc(390ms * var(--kb-speed)) ease-out forwards;
+}
+@keyframes kb-hood-fwd {
+  0% { transform: rotate(-2deg); }
+  35% { transform: rotate(3.4deg) translateX(3px); }
+  70% { transform: rotate(-1.4deg); }
+  100% { transform: rotate(0); }
+}
+.kb-actor-anim[data-state='hurt'] .kb-hood-lag {
+  animation: kb-hood-hurt calc(265ms * var(--kb-speed)) ease-out forwards;
+}
+@keyframes kb-hood-hurt {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(-5deg) translateX(-4px); }
+  65% { transform: rotate(2.4deg); }
+  100% { transform: rotate(0); }
+}
+.kb-actor-anim[data-state='victory'] .kb-hood-lag {
+  animation: kb-hood-jump calc(540ms * var(--kb-speed)) ease-in-out 2;
+}
+@keyframes kb-hood-jump {
+  0%,100% { transform: rotate(0) translateY(0); }
+  30% { transform: rotate(-2.6deg) translateY(3px); }
+  55% { transform: rotate(2.2deg) translateY(-2px); }
+  80% { transform: rotate(-1.2deg) translateY(2px); }
+}
+.kb-actor-anim[data-state='defeat'] .kb-hood-lag {
+  animation: kb-hood-droop calc(420ms * var(--kb-speed)) ease-out forwards;
+}
+@keyframes kb-hood-droop { to { transform: rotate(2.8deg) translateY(4px); } }
+
+/* ===== Nebula Aura Shield + Gold Star Orbit Trails (origin/main f8eb055) ===== */
+.kb-shield-svg-wrap {
+  width: 42%;
+  height: 58%;
+  bottom: 7%;
+}
+.kb-shield-svg-wrap.boss {
+  width: 46%;
+  height: 64%;
+  bottom: 7.5%;
+}
+.kb-shield-svg-wrap.kb-shield-back {
+  z-index: 19;
+}
+.kb-shield-star {
+  animation: kb-shield-twinkle 1.8s ease-in-out infinite alternate;
+}
+@keyframes kb-shield-twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+.kb-nebula-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kb-aura-pulse 3.4s ease-in-out infinite;
+}
+@keyframes kb-aura-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.025, 1.018); opacity: 1; }
+}
+.kb-nebula-veil {
+  animation: kb-veil-breathe 3.4s ease-in-out infinite;
+}
+@keyframes kb-veil-breathe {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+.kb-orbit-trail {
+  animation: kb-trail-flow 2.6s linear infinite;
+}
+@keyframes kb-trail-flow { to { stroke-dashoffset: -36.6; } }
+.kb-constellation {
+  animation: kb-constellation-twinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes kb-constellation-twinkle { from { opacity: 0.45; } to { opacity: 0.95; } }
+.kb-shield-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kb-sparkle-pulse 2.1s ease-in-out infinite alternate;
+}
+@keyframes kb-sparkle-pulse { from { opacity: 0.45; scale: 0.82; } to { opacity: 1; scale: 1.12; } }

@@ -542,8 +542,8 @@ export const WORDS = [
   },
   {
     "jp": "外",
-    "rd": "そと",
-    "rom": "soto",
+    "rd": "そと / がい",
+    "rom": "soto / gai",
     "en": "outside",
     "my": "အပြင်",
     "cat": "Places and Locations"
@@ -17066,16 +17066,16 @@ export const MINNA = [
   },
   {
     "jp": "中",
-    "rd": "ちゅう",
-    "rom": "chuu",
+    "rd": "なか",
+    "rom": "naka",
     "en": "inside; middle",
     "my": "အထဲ(မှာ)",
     "l": 10
   },
   {
     "jp": "外",
-    "rd": "がい",
-    "rom": "gai",
+    "rd": "そと / がい",
+    "rom": "soto / gai",
     "en": "outside",
     "my": "အပြင်(မှာ)",
     "l": 10

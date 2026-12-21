@@ -1,0 +1,273 @@
+import {
+  DEV_UNLOCK_ALL,
+  FRIENDS,
+  LEGACY_OUTFIT_ALIASES,
+  OUTFITS,
+} from './gameConfig.js';
+
+export const SAVE_STORAGE_KEY = 'kotoba-battle-save-v1';
+
+export function getDefaultSave() {
+  return {
+    version: 2,
+    xp: 0,
+    battles: 0,
+    wins: 0,
+    totalCorrect: 0,
+    totalWrong: 0,
+    bestCombo: 0,
+    wordStats: {},
+    planetStars: {},
+    unlockedPlanet: DEV_UNLOCK_ALL ? 25 : 1,
+    selectedPlanet: 1,
+    equippedOutfit: 'star-guardian',
+    companionId: null,
+  };
+}
+
+export function getLevel(xp) {
+  return Math.floor(Math.sqrt(Math.max(0, xp) / 100)) + 1;
+}
+
+export function getXpThreshold(level) {
+  return 100 * Math.max(0, level - 1) ** 2;
+}
+
+export function getLevelProgress(xp) {
+  const level = getLevel(xp);
+  const currentFloor = getXpThreshold(level);
+  const nextCeil = getXpThreshold(level + 1);
+  const span = Math.max(1, nextCeil - currentFloor);
+  return {
+    level,
+    fraction: Math.min(1, Math.max(0, (xp - currentFloor) / span)),
+    xpIntoLevel: Math.max(0, xp - currentFloor),
+    xpForNextLevel: span,
+  };
+}
+
+export function calcBattleXp({ victory, correctCount, bestCombo }) {
+  return (victory ? 30 : 10) + correctCount * 2 + bestCombo * 2;
+}
+
+export function calcBattleStars({ victory, correctCount, wrongCount, bestCombo }) {
+  if (!victory) return 0;
+  const total = correctCount + wrongCount;
+  const ratio = total === 0 ? 0 : correctCount / total;
+  if (ratio >= 0.9 && bestCombo >= 5) return 3;
+  if (ratio >= 0.7) return 2;
+  return 1;
+}
+
+export function findOutfit(outfitId) {
+  return OUTFITS.find((o) => o.id === outfitId) ?? null;
+}
+
+export function resolveEquippedOutfit(rawId, planetStars) {
+  const mappedId = rawId ? LEGACY_OUTFIT_ALIASES[rawId] ?? rawId : null;
+  const found = findOutfit(mappedId);
+  return found && found.isUnlocked(planetStars) ? found : OUTFITS[0];
+}
+
+export function findFriend(friendId) {
+  return FRIENDS.find((f) => f.id === friendId) ?? null;
+}
+
+export function getUnlockedFriends(planetStars) {
+  return FRIENDS.filter((f) => f.isUnlocked(planetStars));
+}
+
+function asFiniteNumber(val, fallback) {
+  return typeof val === 'number' && Number.isFinite(val) && val >= 0
+    ? val
+    : fallback;
+}
+
+export function parseSave(rawJson) {
+  if (!rawJson) return getDefaultSave();
+  try {
+    const parsed = JSON.parse(rawJson);
+    if (
+      typeof parsed !== 'object' ||
+      !parsed ||
+      (parsed.version !== 1 && parsed.version !== 2)
+    ) {
+      return getDefaultSave();
+    }
+
+    const save = getDefaultSave();
+    save.xp = asFiniteNumber(parsed.xp, 0);
+    save.battles = asFiniteNumber(parsed.battles, 0);
+    save.wins = asFiniteNumber(parsed.wins, 0);
+    save.totalCorrect = asFiniteNumber(parsed.totalCorrect, 0);
+    save.totalWrong = asFiniteNumber(parsed.totalWrong, 0);
+    save.bestCombo = asFiniteNumber(parsed.bestCombo, 0);
+
+    if (typeof parsed.wordStats === 'object' && parsed.wordStats) {
+      for (const [wordId, stat] of Object.entries(parsed.wordStats)) {
+        if (typeof stat === 'object' && stat) {
+          save.wordStats[wordId] = {
+            seen: asFiniteNumber(stat.seen, 0),
+            correct: asFiniteNumber(stat.correct, 0),
+            wrong: asFiniteNumber(stat.wrong, 0),
+          };
+        }
+      }
+    }
+
+    if (parsed.version === 2) {
+      if (typeof parsed.planetStars === 'object' && parsed.planetStars) {
+        for (const [planetKey, starsVal] of Object.entries(parsed.planetStars)) {
+          save.planetStars[planetKey] = Math.min(3, asFiniteNumber(starsVal, 0));
+        }
+      }
+      save.unlockedPlanet = DEV_UNLOCK_ALL
+        ? 25
+        : Math.min(
+            25,
+            Math.max(1, Math.floor(asFiniteNumber(parsed.unlockedPlanet, 1)))
+          );
+      save.selectedPlanet = Math.min(
+        save.unlockedPlanet,
+        Math.max(1, Math.floor(asFiniteNumber(parsed.selectedPlanet, 1)))
+      );
+      save.equippedOutfit = resolveEquippedOutfit(
+        typeof parsed.equippedOutfit === 'string' ? parsed.equippedOutfit : null,
+        save.planetStars
+      ).id;
+
+      if ('companionId' in parsed) {
+        const companion = findFriend(
+          typeof parsed.companionId === 'string' ? parsed.companionId : null
+        );
+        save.companionId =
+          companion && companion.isUnlocked(save.planetStars) ? companion.id : null;
+      } else {
+        save.companionId = getUnlockedFriends(save.planetStars)[0]?.id ?? null;
+      }
+    }
+
+    return save;
+  } catch {
+    return getDefaultSave();
+  }
+}
+
+export function loadSave() {
+  try {
+    return parseSave(window.localStorage.getItem(SAVE_STORAGE_KEY));
+  } catch {
+    return getDefaultSave();
+  }
+}
+
+export function writeSave(save) {
+  try {
+    window.localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(save));
+  } catch {
+    // Ignore storage quota errors in private browsing modes
+  }
+  return save;
+}
+
+export function applyPlanetSelection(planet) {
+  const save = loadSave();
+  save.selectedPlanet = Math.min(
+    save.unlockedPlanet,
+    Math.max(1, Math.floor(planet))
+  );
+  return writeSave(save);
+}
+
+export function applyOutfitSelection(outfitId) {
+  const save = loadSave();
+  save.equippedOutfit = resolveEquippedOutfit(outfitId, save.planetStars).id;
+  return writeSave(save);
+}
+
+export function applyCompanionSelection(companionId) {
+  const save = loadSave();
+  const companion = findFriend(companionId);
+  save.companionId =
+    companion && companion.isUnlocked(save.planetStars) ? companion.id : null;
+  return writeSave(save);
+}
+
+export function recordBattleResult({
+  victory,
+  planet,
+  correctCount,
+  wrongCount,
+  bestCombo,
+  wordStats,
+}) {
+  const save = loadSave();
+  const prevLevel = getLevel(save.xp);
+  const xpGained = calcBattleXp({ victory, correctCount, bestCombo });
+  const stars = calcBattleStars({
+    victory,
+    correctCount,
+    wrongCount,
+    bestCombo,
+  });
+
+  save.xp += xpGained;
+  save.battles += 1;
+  if (victory) save.wins += 1;
+  save.totalCorrect += correctCount;
+  save.totalWrong += wrongCount;
+  save.bestCombo = Math.max(save.bestCombo, bestCombo);
+
+  for (const [wordId, stat] of wordStats.entries()) {
+    const existing = save.wordStats[wordId] ?? { seen: 0, correct: 0, wrong: 0 };
+    existing.seen += stat.seen;
+    existing.correct += stat.correct;
+    existing.wrong += stat.wrong;
+    save.wordStats[wordId] = existing;
+  }
+
+  const prevStarsSnapshot = { ...save.planetStars };
+  let newlyUnlockedPlanet = null;
+
+  if (planet !== undefined) {
+    const key = String(planet);
+    const nextStars = Math.min(
+      3,
+      (save.planetStars[key] ?? 0) + Math.min(3, Math.max(0, stars))
+    );
+    save.planetStars[key] = nextStars;
+    if (
+      planet === save.unlockedPlanet &&
+      planet < 25 &&
+      nextStars >= 3
+    ) {
+      save.unlockedPlanet = planet + 1;
+      newlyUnlockedPlanet = planet + 1;
+    }
+  }
+
+  const newlyUnlockedOutfits = OUTFITS.filter(
+    (o) => o.isUnlocked(save.planetStars) && !o.isUnlocked(prevStarsSnapshot)
+  );
+  const newlyUnlockedFriends = FRIENDS.filter(
+    (f) => f.isUnlocked(save.planetStars) && !f.isUnlocked(prevStarsSnapshot)
+  );
+
+  if (!save.companionId && newlyUnlockedFriends.length > 0) {
+    save.companionId = newlyUnlockedFriends[0].id;
+  }
+
+  writeSave(save);
+
+  const level = getLevel(save.xp);
+  return {
+    xpGained,
+    stars,
+    level,
+    leveledUp: level > prevLevel,
+    newlyUnlockedPlanet,
+    newlyUnlockedOutfits,
+    newlyUnlockedFriends,
+    save,
+  };
+}
