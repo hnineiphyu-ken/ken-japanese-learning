@@ -7,6 +7,7 @@ import { MINNA_N4 } from '../data/wordsDataN4';
 import { speakJapanese, shuffle } from '../utils/speech';
 import Pagination from '../components/Pagination';
 import LessonExercises from '../components/LessonExercises';
+import ShadowingAudio from '../components/ShadowingAudio';
 import RubyText from '../utils/RubyText';
 import { useActiveLevel } from '../utils/useActiveLevel';
 
@@ -621,6 +622,9 @@ export default function LessonsPage({ level: propLevel }) {
                   {activeStudyTab === 'sentences' && (
                     activeContent[meta.l]?.bunkei ? (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                        {/* 0. SHADOWING AUDIO (Lessons 26-50 only; renders nothing without a file) */}
+                        <ShadowingAudio lessonNum={meta.l} />
+
                         {/* 1. BUNKEI (文型) */}
                         <div
                           style={{
