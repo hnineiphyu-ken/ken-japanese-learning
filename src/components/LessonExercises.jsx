@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { speakJapanese } from '../utils/speech';
 import RubyText from '../utils/RubyText';
+import { loadLessonExercises } from '../utils/lessonDataLoader';
 
 function normalizeA(rawList) {
   if (!Array.isArray(rawList)) return [];
@@ -211,12 +212,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
 
     let cancelled = false;
     setLoading(true);
-    const isN4Lesson = Number(lessonNum) >= 26;
-    const loader = isN4Lesson
-      ? import('../data/lessonExercisesN4.js').then(m => m.LESSON_EXERCISES_N4[lessonNum])
-      : import('../data/lessonExercises.js').then(m => m.LESSON_EXERCISES[lessonNum]);
-
-    loader
+    loadLessonExercises(lessonNum)
       .then(res => {
         if (!cancelled) {
           setLoadedData(res || null);

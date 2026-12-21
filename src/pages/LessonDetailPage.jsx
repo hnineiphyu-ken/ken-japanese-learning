@@ -8,7 +8,9 @@ import { speakJapanese, stopSpeaking, shuffle } from '../utils/speech';
 import { useActiveLevel } from '../utils/useActiveLevel';
 import Pagination from '../components/Pagination';
 import LessonExercises from '../components/LessonExercises';
+import ShadowingAudio from '../components/ShadowingAudio';
 import RubyText from '../utils/RubyText';
+import { loadLessonContent, loadLessonExercises } from '../utils/lessonDataLoader';
 import { loadCompletedLessons, toggleCompletedLesson } from './LessonsPage';
 
 const STEPS = [
@@ -112,46 +114,58 @@ export default function LessonDetailPage({ level: propLevel }) {
     }
   }, [activeStep]);
 
-  // Lazy-load active level lesson content
+  // Lazy-load active lesson content
   useEffect(() => {
     let cancelled = false;
-    const loader = isN4
-      ? import('../data/lessonContentN4.js').then(m => m.LESSON_CONTENT_N4)
-      : import('../data/lessonContent.js').then(m => m.LESSON_CONTENT);
-
-    loader
+    loadLessonContent(isN4, currentLessonNum)
       .then(data => {
-        if (!cancelled) setActiveContent(data || {});
+        if (!cancelled) {
+          setActiveContent(prev => ({
+            ...prev,
+            [currentLessonNum]: data || {},
+          }));
+        }
       })
       .catch(() => {
-        if (!cancelled) setActiveContent({});
+        if (!cancelled) {
+          setActiveContent(prev => ({
+            ...prev,
+            [currentLessonNum]: {},
+          }));
+        }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [isN4]);
+  }, [isN4, currentLessonNum]);
 
-  // Lazy-load exercises when Step 5 (practice) is active
+  // Lazy-load exercises for active lesson when Step 5 (practice) is active
   useEffect(() => {
     if (activeStep !== 'practice') return;
     let cancelled = false;
-    const loader = isN4
-      ? import('../data/lessonExercisesN4.js').then(m => m.LESSON_EXERCISES_N4)
-      : import('../data/lessonExercises.js').then(m => m.LESSON_EXERCISES);
-
-    loader
+    loadLessonExercises(currentLessonNum)
       .then(data => {
-        if (!cancelled) setActiveExercises(data || {});
+        if (!cancelled) {
+          setActiveExercises(prev => ({
+            ...prev,
+            [currentLessonNum]: data || null,
+          }));
+        }
       })
       .catch(() => {
-        if (!cancelled) setActiveExercises({});
+        if (!cancelled) {
+          setActiveExercises(prev => ({
+            ...prev,
+            [currentLessonNum]: null,
+          }));
+        }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [isN4, activeStep]);
+  }, [isN4, activeStep, currentLessonNum]);
 
   const meta = useMemo(
     () => activeMeta.find(m => m.l === currentLessonNum) || activeMeta[0],
@@ -843,6 +857,8 @@ export default function LessonDetailPage({ level: propLevel }) {
           {/* ======================================================== */}
           {activeStep === 'examples' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <ShadowingAudio lessonNum={currentLessonNum} />
+
               {bunkei.length > 0 && (
                 <div className="grammar-card">
                   <div>
