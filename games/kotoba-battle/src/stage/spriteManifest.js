@@ -6,7 +6,7 @@
 // Comet Rider, Void Bat, Meteor Knight, Nebula Dragon) and all 5
 // monster tiers use strip frames. Ken-approved pre-work batch 1+2:
 // monster devil hurt (2f) and Nebby defeat (3f, all outfits) are
-// strips too; monster defeat/victory still use per-pose webps.
+// strips too; monster redesign Standard 17 strips (Hoshi/Sui/Mori/Iwa/Ryuu).
 
 const CHAR_BASE = '/kotoba-battle/assets/characters';
 const STRIP_BASE = `${CHAR_BASE}/strips`;
@@ -27,37 +27,37 @@ export function nebbyFrames(prefix = 'nebby') {
 }
 
 /**
- * Monster frame sequences. Devil form: strip idle/attack/hurt +
- * pose defeat/victory. Friend form: strip happy bounce as idle/happy.
+ * Monster frame sequences (redesign 2026-12-22: Hoshi/Sui/Mori/Iwa/Ryuu,
+ * Standard 17 frames). Devil: idle4/attack3/hurt2/victory3/defeat2
+ * strips. Friend: happy3 strip as idle/happy/victory/attack/hurt/defeat.
  */
 export function monsterFrames(sprite, devil) {
   if (devil) {
-    const p = `devil-${sprite}`;
     return {
-      idle: strip(`${sprite}-devil-idle`, 3),
+      idle: strip(`${sprite}-devil-idle`, 4),
       attack: strip(`${sprite}-devil-attack`, 3),
       hurt: strip(`${sprite}-devil-hurt`, 2),
-      defeat: [url(`${p}-defeat`)],
-      happy: strip(`${sprite}-friend-happy`, 2),
-      victory: [url(`${p}-victory`)],
+      defeat: strip(`${sprite}-devil-defeat`, 2),
+      happy: strip(`${sprite}-friend-happy`, 3),
+      victory: strip(`${sprite}-devil-victory`, 3),
     };
   }
-  const p = sprite;
+  const happy = strip(`${sprite}-friend-happy`, 3);
   return {
-    idle: strip(`${sprite}-friend-happy`, 2),
-    attack: [url(`${p}-charge`), url(`${p}-inhale`), url(`${p}-release`)],
-    hurt: [url(`${p}-hurt`)],
-    defeat: [url(`${p}-defeat`)],
-    happy: strip(`${sprite}-friend-happy`, 2),
-    victory: [url(`${p}-victory`)],
+    idle: happy,
+    attack: happy,
+    hurt: happy,
+    defeat: happy,
+    happy,
+    victory: happy,
   };
 }
 
 /** Companion friend idle frames. */
 export function companionFrames(sprite) {
   return {
-    idle: strip(`${sprite}-friend-happy`, 2),
-    happy: strip(`${sprite}-friend-happy`, 2),
+    idle: strip(`${sprite}-friend-happy`, 3),
+    happy: strip(`${sprite}-friend-happy`, 3),
   };
 }
 

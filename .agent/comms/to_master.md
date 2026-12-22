@@ -77,3 +77,21 @@ game-CrxNT5Vb.js removed; sw.js stays kotoba-battle-v47.
 Regenerations: void-bat devil hurt regen rejected (identity drift);
 original pose rotated 10deg clockwise at slicing for clear recoil.
 Nebula-dragon devil hurt-1 rotated 8deg clockwise likewise.
+
+## Monster redesign Standard 17 (2026-12-22, Ken-approved)
+Ken rejected current monsters (devil not menacing, tiers look alike).
+New locked design, cute-first then Dark devil derived, renamed:
+Hoshi (star-slime, blue/teal jelly), Sui (comet-imp), Mori (void-bat),
+Iwa (meteor-golem), Ryuu (nebula-dragon, Dark Ryuu v2 brow/fang).
+Standard 17 frames/monster = 85: devil idle4/attack3/hurt2/victory3/
+defeat2 + cute happy3 (cute victory reuses happy). Rule 28 strips,
+256x256 cells, faces left, devil hurt recoils right. Base poses
+replaced from locked concepts; 80 old-identity pose files deleted
+(blink/breath/charge/inhale/release/hurt/defeat/victory x2 forms x5).
+Manifest repointed fully to new strips; display names updated in
+gameConfig (MONSTER_TIERS Dark <name>, FRIENDS/chapters/quests/quotes
+new names; internal slugs/save keys and Nebby outfit names unchanged).
+QA sheet monster-standard17-qa-2026-12-22.png viewed: identity/direction
+consistent, no clipping, edge-fringe scan clean (only pink-ear edge px).
+Builds: build:game 0 errors (game-Bs2D1Sik.js), site build 0 errors;
+sw.js stays v47 (unmerged).
