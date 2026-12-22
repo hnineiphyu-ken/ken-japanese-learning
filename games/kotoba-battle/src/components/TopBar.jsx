@@ -84,9 +84,15 @@ export default function TopBar({
 
       <div className="kb-topbar-right">
         {screen === 'battle' ? (
-          <div className={`kb-combo-pill ${combo >= 3 ? 'hot' : ''}`}>
-            <span>Combo {combo}</span>
-            <span>✦</span>
+          <div className={`kb-combo-pill ${combo >= 3 ? 'fever' : ''}`}>
+            {combo >= 3 ? (
+              <span>🔥 FEVER x{combo}</span>
+            ) : (
+              <>
+                <span>Combo {combo}</span>
+                <span>✦</span>
+              </>
+            )}
           </div>
         ) : null}
 

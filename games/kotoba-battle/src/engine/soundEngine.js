@@ -154,6 +154,15 @@ class SoundEngine {
     this.sfx([76 + shift, 79 + shift, 84 + shift], 65, 'square', 0.42);
   }
 
+  crit() {
+    // Crisp high chime for a fast (speed-crit) answer
+    this.sfx([96, 100, 103], 45, 'square', 0.4);
+  }
+
+  feverIgnite() {
+    this.sfx([79, 84, 88, 91, 96], 55, 'square', 0.45);
+  }
+
   wrong() {
     this.sfx([64, 60], 110, 'triangle', 0.4);
   }
