@@ -112,3 +112,14 @@ Hoshi/Sui/Iwa/Ryuu idle refs. build:game 0 errors; sw stays v47.
 - 75 frames replaced in strips/ (5 outfits x idle4/attack3/hurt2/victory3/defeat3), same filenames/manifest. -front.webp per outfit replaced with new idle-1; 40 unreferenced old pose files deleted. No old outfit identity reachable.
 - QA: nebby-outfit-redesign-qa-2026-12-22.png (75 frames, #0E1329 gold baselines) viewed; consistent ~205px scale across outfits, Void Bat clearly darker than Star Guardian, zero clipping, edge fringe scan clean (5 legit teal/purple px).
 - Builds: build:game + site 0 errors. sw v47 unchanged. Awaiting Master/Yuki review, not merged.
+
+## Nebby direction fix (2026-12-22 late, Ken-approved)
+- Idle+attack face/gaze was 3/4 viewer-facing; regenerated idle4+attack3
+  for all 5 outfits (35 frames) in strong RIGHT profile: gaze locked
+  right toward enemy, hood opening right, cloak trailing left, attack
+  star projectile pointing right. Hurt/victory/defeat and -front.webp
+  avatars unchanged.
+- QA: nebby-direction-fix-qa-2026-12-22.png (35 frames + hurt-1 refs,
+  #0E1329 gold baselines) viewed; every frame clearly faces/gazes right,
+  zero clipping, fringe scan clean (<=2 legit px). build:game 0 errors;
+  sw v47 unchanged. Awaiting Master/Yuki review, not merged.
