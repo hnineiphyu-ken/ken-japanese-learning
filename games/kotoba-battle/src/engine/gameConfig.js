@@ -12,6 +12,12 @@ export const BALANCE = {
   comboHealAmount: 4,
   hintsPerBattle: 3,
   questionMix: { meaning: 0.5, reverse: 0.5 },
+  // v2 arcade loop (blueprint 1A): speed-crit + 3-streak fever
+  speedBarMs: 5000,
+  critWindowMs: 2500,
+  critMultiplier: 1.5,
+  feverStreak: 3,
+  feverMultiplier: 2,
 };
 
 export function getComboDamage(combo) {
@@ -51,7 +57,7 @@ export function getMonsterSpec(planet) {
 
 export const LEVEL_UNLOCKS = [
   { level: 2, labelMy: 'Hint ၄ ခု' },
-  { level: 3, labelMy: 'Shield Break skill' },
+  { level: 3, labelMy: 'Damage +1' },
   { level: 5, labelMy: 'Nebula Heal skill' },
   { level: 7, labelMy: 'Damage +2' },
   { level: 10, labelMy: 'Hint ၅ ခု' },
@@ -62,9 +68,8 @@ export function getNebbyStats(level) {
   const lv = DEV_UNLOCK_ALL ? Math.max(10, rawLv) : rawLv;
   return {
     hintsPerBattle: lv >= 10 ? 5 : lv >= 2 ? 4 : BALANCE.hintsPerBattle,
-    shieldBreakUnlocked: lv >= 3,
     healUnlocked: lv >= 5,
-    damageBonus: lv >= 7 ? 2 : 0,
+    damageBonus: (lv >= 3 ? 1 : 0) + (lv >= 7 ? 1 : 0),
     glowTier: Math.min(4, Math.floor((lv - 1) / 3)),
   };
 }

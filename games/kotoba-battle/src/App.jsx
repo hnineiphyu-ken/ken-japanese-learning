@@ -79,7 +79,7 @@ export default function App() {
 
   return (
     <div className={`kb-shell kb-screen-${screen}`}>
-      {/* Seamless Nebula Starfield + Drifting Space Satellite */}
+      {/* Clean nebula starfield (v2: no satellite clutter) */}
       <div className="kb-starfield" aria-hidden="true">
         <span className="kb-star s1">✦</span>
         <span className="kb-star s2">✦</span>
@@ -87,15 +87,6 @@ export default function App() {
         <span className="kb-star s4">✦</span>
         <span className="kb-star s5">·</span>
         <span className="kb-star s6">·</span>
-        <svg className="kb-satellite" width="44" height="32" viewBox="0 0 64 44" fill="none">
-          <rect x="24" y="14" width="16" height="14" rx="3" fill="#fde68a" stroke="#f6c453" strokeWidth="2" />
-          <rect x="4" y="16" width="16" height="10" rx="2" fill="#60a5fa" stroke="#bfdbfe" strokeWidth="1.5" />
-          <rect x="44" y="16" width="16" height="10" rx="2" fill="#60a5fa" stroke="#bfdbfe" strokeWidth="1.5" />
-          <line x1="20" y1="21" x2="24" y2="21" stroke="#f6c453" strokeWidth="2" />
-          <line x1="40" y1="21" x2="44" y2="21" stroke="#f6c453" strokeWidth="2" />
-          <line x1="32" y1="28" x2="32" y2="36" stroke="#fde68a" strokeWidth="2" />
-          <circle cx="32" cy="38" r="2.5" fill="#67e8f9" />
-        </svg>
       </div>
 
       <TopBar

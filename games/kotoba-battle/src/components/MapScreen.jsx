@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import {
   CHAPTER_THEMES,
   MONSTER_TIERS,
@@ -20,28 +20,30 @@ function renderStars(count) {
   return '★'.repeat(filled) + '☆'.repeat(3 - filled);
 }
 
-// Orbit coordinates aligned with SVG viewBox="0 0 360 320" so nodes always stay clear of top/bottom edges
-const ORBIT_NODES = [
-  { left: '25%', top: '81%', slotClass: 'orb-slot-1' },
-  { left: '72%', top: '64%', slotClass: 'orb-slot-2' },
-  { left: '27%', top: '45%', slotClass: 'orb-slot-3' },
-  { left: '71%', top: '26%', slotClass: 'orb-slot-4' },
-  { left: '50%', top: '16%', slotClass: 'orb-slot-5' },
+// Winding constellation offsets per planet slot inside a chapter.
+// The boss (5th) sits centered and larger, glowing gold.
+const NODE_POS = [
+  { x: 50, y: 9 },
+  { x: 27, y: 29 },
+  { x: 68, y: 49 },
+  { x: 30, y: 69 },
+  { x: 50, y: 89 },
 ];
 
+const PATH_D = NODE_POS.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+
+// v2 map (blueprint 3A): vertical scrollable constellation path,
+// Planet 1 -> 25 grouped by 5 chapters, boss nodes glowing gold.
 export default function MapScreen({
   save,
   onSelectPlanet,
   onPlayPlanet,
   onOpenCollection,
 }) {
-  const initialChapter = Math.floor((save.selectedPlanet - 1) / 5) + 1;
-  const [activeChapter, setActiveChapter] = useState(initialChapter);
-
   const selectedPlanet = save.selectedPlanet;
   const selectedStars = save.planetStars[String(selectedPlanet)] ?? 0;
   const isSelectedUnlocked = selectedPlanet <= save.unlockedPlanet;
-  const { story, theme } = getChapterInfo(selectedPlanet);
+  const { story } = getChapterInfo(selectedPlanet);
   const selectedMonster = getMonsterSpec(selectedPlanet);
   const outfit = findOutfit(save.equippedOutfit);
   const companion = findFriend(save.companionId);
@@ -49,15 +51,8 @@ export default function MapScreen({
   const { level } = getLevelProgress(save.xp);
   const nebbyStats = getNebbyStats(level);
   const nextUnlock = getNextUnlock(level);
-
-  const chapterPlanets = useMemo(() => {
-    const start = (activeChapter - 1) * 5 + 1;
-    return Array.from({ length: 5 }, (_, i) => start + i);
-  }, [activeChapter]);
-
-  const activeTheme = CHAPTER_THEMES[activeChapter - 1];
-  const activeTier = MONSTER_TIERS[activeChapter - 1];
-  const activeChapterInfo = getChapterInfo((activeChapter - 1) * 5 + 1);
+  const scrollRef = useRef(null);
+  const selectedNodeRef = useRef(null);
 
   const totalStarsEarned = useMemo(
     () =>
@@ -74,274 +69,198 @@ export default function MapScreen({
       : 0;
 
   const travelQuote = TRAVEL_QUOTES[selectedPlanet];
-  const selectedSlotIdx = (selectedPlanet - 1) % 5;
   const nebbySrc = `/kotoba-battle/assets/characters/${outfit?.texturePrefix || 'nebby'}-front.webp`;
+  const selectedChapter = Math.floor((selectedPlanet - 1) / 5) + 1;
+  const selectedTheme = CHAPTER_THEMES[selectedChapter - 1];
+  const selectedTier = MONSTER_TIERS[selectedChapter - 1];
+  const selectedChapterInfo = getChapterInfo((selectedChapter - 1) * 5 + 1);
 
-  function handlePickPlanet(planetNum) {
-    onSelectPlanet(planetNum);
-  }
-
-  function handlePickChapter(chapterNum) {
-    setActiveChapter(chapterNum);
-    const firstInChapter = (chapterNum - 1) * 5 + 1;
-    if (selectedPlanet < firstInChapter || selectedPlanet > firstInChapter + 4) {
-      onSelectPlanet(firstInChapter);
-    }
-  }
+  // Keep the selected planet in view when the map opens.
+  useEffect(() => {
+    selectedNodeRef.current?.scrollIntoView({ block: 'center', behavior: 'auto' });
+    // Only on mount — selection changes come from taps already in view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="kb-map-layout">
-      {/* Main Nebula Orbit Column */}
-      <section className="kb-map-main">
-        {/* Cream Quest Banner + Compact Star Counter */}
-        <div
-          className="kb-quest-banner"
-          style={{ borderColor: `${activeTheme.accent}aa` }}
-        >
-          <div className="kb-quest-avatar" aria-hidden="true">
-            <img src={nebbySrc} alt="" />
-          </div>
-          <div className="kb-quest-body">
-            <div className="kb-quest-top">
-              <span className="kb-quest-badge">
-                QUEST · Ch.{activeChapter} · {activeTheme.planets} · {activeTier.name}
-              </span>
-              <span className="kb-quest-stars">★ {totalStarsEarned} / 75</span>
-            </div>
-            <p className="kb-quest-text">
-              {activeChapterInfo.story.questMy}{' '}
-              <span className="kb-quest-word">
-                ({activeChapterInfo.story.jp.word}（{activeChapterInfo.story.jp.kana}）)
-              </span>
-            </p>
-          </div>
+      <div className="kb-quest-banner" style={{ borderColor: `${selectedTheme.accent}aa` }}>
+        <div className="kb-quest-avatar" aria-hidden="true">
+          <img src={nebbySrc} alt="" />
         </div>
-
-        {/* Slim 5-Chapter Orbit Pills */}
-        <div className="kb-chapter-tabs" role="tablist" aria-label="Chapters">
-          {CHAPTER_THEMES.map((ch) => {
-            const firstPlanet = (ch.chapter - 1) * 5 + 1;
-            const unlocked = firstPlanet <= save.unlockedPlanet;
-            const active = ch.chapter === activeChapter;
-            return (
-              <button
-                key={ch.chapter}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={`kb-chapter-tab ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}`}
-                onClick={() => handlePickChapter(ch.chapter)}
-              >
-                <span className="kb-ch-num">Ch.{ch.chapter}</span>
-                {active ? <span className="kb-ch-range">({ch.planets.replace('Planet ', '')})</span> : null}
-              </button>
-            );
-          })}
+        <div className="kb-quest-body">
+          <div className="kb-quest-top">
+            <span className="kb-quest-badge">
+              QUEST · Ch.{selectedChapter} · {selectedTheme.planets} · {selectedTier.name}
+            </span>
+            <span className="kb-quest-stars">★ {totalStarsEarned} / 75</span>
+          </div>
+          <p className="kb-quest-text">
+            {selectedChapterInfo.story.questMy}{' '}
+            <span className="kb-quest-word">
+              ({selectedChapterInfo.story.jp.word}（{selectedChapterInfo.story.jp.kana}）)
+            </span>
+          </p>
         </div>
+      </div>
 
-        {/* Starry Orbit Constellation Map (Clean P1-Style Glowing 3D Spheres) */}
-        <div className="kb-orbit-stage-wrap">
-          <div className="kb-orbit-stage">
-            <svg
-              viewBox="0 0 360 320"
-              className="kb-orbit-trail"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M 90 259 C 175 252, 255 232, 259 205 C 263 178, 102 170, 97 144 C 92 118, 250 108, 256 83 C 261 62, 186 58, 180 51"
-                fill="none"
-                stroke="#f6c453"
-                strokeWidth="2.6"
-                strokeDasharray="4 9"
-                strokeOpacity="0.6"
-                strokeLinecap="round"
-              />
-            </svg>
+      <div className="kb-stats-strip" aria-label="Battle stats">
+        <span className="kb-stat-chip">
+          🏆 {save.wins}/{save.battles} Wins
+        </span>
+        <span className="kb-stat-chip">🎯 {accuracy}%</span>
+        <span className="kb-stat-chip">🔥 Best {save.bestCombo}</span>
+        <span className="kb-stat-chip">
+          {companion ? `${companion.skill.icon} ${companion.name}` : `💗 Friends ${unlockedFriendsCount}/5`}
+        </span>
+        <span className="kb-stat-chip">
+          💡 {nebbyStats.hintsPerBattle} · DMG +{nebbyStats.damageBonus}
+          {nextUnlock ? ` · Lv.${nextUnlock.level}: ${nextUnlock.labelMy}` : ''}
+        </span>
+      </div>
 
-            {chapterPlanets.map((pNum, idx) => {
-              const unlocked = pNum <= save.unlockedPlanet;
-              const stars = Math.min(3, save.planetStars[String(pNum)] ?? 0);
-              const isSelected = pNum === selectedPlanet;
-              const spec = getMonsterSpec(pNum);
-              const pos = ORBIT_NODES[idx];
+      <div className="kb-map-scroll" ref={scrollRef}>
+        {CHAPTER_THEMES.map((theme) => {
+          const start = (theme.chapter - 1) * 5 + 1;
+          const planets = Array.from({ length: 5 }, (_, i) => start + i);
+          const tier = MONSTER_TIERS[theme.chapter - 1];
+          return (
+            <section key={theme.chapter} className="kb-chapter-section">
+              <div className="kb-chapter-head">
+                <span
+                  className="kb-chapter-dot"
+                  style={{ background: theme.base, boxShadow: `0 0 12px ${theme.accent}` }}
+                  aria-hidden="true"
+                />
+                <strong>{theme.title}</strong>
+                <span className="kb-chapter-range">{theme.planets}</span>
+              </div>
 
-              return (
-                <button
-                  key={pNum}
-                  type="button"
-                  style={{ left: pos.left, top: pos.top }}
-                  className={`kb-orb-node ${pos.slotClass} ${isSelected ? 'selected' : ''} ${
-                    !unlocked ? 'locked' : ''
-                  } ${spec.isBoss ? 'boss' : ''}`}
-                  aria-label={`Planet ${pNum}${spec.isBoss ? ' Boss' : ''} ${
-                    unlocked ? `${stars} of 3 stars` : 'Locked'
-                  }`}
-                  onClick={() => handlePickPlanet(pNum)}
+              <div className="kb-constellation">
+                <svg
+                  viewBox="0 0 100 100"
+                  className="kb-constellation-path"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
-                  <span className="kb-orb-ring">
-                    <span className="kb-orb-sphere">
-                      <span className="kb-orb-specular" aria-hidden="true" />
-                      {isSelected && unlocked ? (
-                        <>
-                          <img
-                            src={nebbySrc}
-                            alt={outfit?.name || 'Nebby'}
-                            className="kb-orb-nebby"
-                          />
-                          <span className="kb-orb-cloud" aria-hidden="true" />
-                        </>
-                      ) : spec.isBoss ? (
-                        <span className="kb-orb-boss-label">BOSS</span>
-                      ) : null}
-                    </span>
+                  <path
+                    d={PATH_D}
+                    fill="none"
+                    stroke={theme.accent}
+                    strokeWidth="0.7"
+                    strokeDasharray="1.6 2.4"
+                    strokeOpacity="0.55"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
 
-                    {spec.isBoss ? <span className="kb-boss-moonlet" aria-hidden="true" /> : null}
-                    <span className={`kb-orb-num ${spec.isBoss ? 'boss' : ''}`}>{pNum}</span>
-                    <span className={`kb-orb-stars ${stars === 3 ? 'full' : ''}`}>
-                      {unlocked ? (spec.isBoss && stars === 0 ? '👑 BOSS' : renderStars(stars)) : '🔒'}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                {planets.map((pNum, idx) => {
+                  const unlocked = pNum <= save.unlockedPlanet;
+                  const stars = Math.min(3, save.planetStars[String(pNum)] ?? 0);
+                  const isSelected = pNum === selectedPlanet;
+                  const spec = getMonsterSpec(pNum);
+                  const pos = NODE_POS[idx];
+                  return (
+                    <button
+                      key={pNum}
+                      type="button"
+                      ref={isSelected ? selectedNodeRef : null}
+                      style={{
+                        left: `${pos.x}%`,
+                        top: `${pos.y}%`,
+                        '--orb-base': theme.base,
+                        '--orb-light': theme.light,
+                        '--orb-accent': theme.accent,
+                      }}
+                      className={`kb-orb-node${isSelected ? ' selected' : ''}${
+                        !unlocked ? ' locked' : ''
+                      }${spec.isBoss ? ' boss' : ''}`}
+                      aria-label={`Planet ${pNum}${spec.isBoss ? ' Boss' : ''} ${
+                        unlocked ? `${stars} of 3 stars` : 'Locked'
+                      }`}
+                      onClick={() => onSelectPlanet(pNum)}
+                    >
+                      <span className="kb-orb-sphere">
+                        {isSelected && unlocked ? (
+                          <img src={nebbySrc} alt="" className="kb-orb-nebby" />
+                        ) : spec.isBoss ? (
+                          <span className="kb-orb-boss-label">BOSS</span>
+                        ) : null}
+                      </span>
+                      <span className="kb-orb-num">{pNum}</span>
+                      <span className={`kb-orb-stars${stars === 3 ? ' full' : ''}`}>
+                        {unlocked
+                          ? spec.isBoss && stars === 0
+                            ? '👑 BOSS'
+                            : renderStars(stars)
+                          : '🔒'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
-        {/* Selected Planet Info Strip + Big Gold PLAY Pill + Crown Collection */}
-        <div className="kb-map-bottom-dock">
-          <div className="kb-map-planet-strip">
-            <div className="kb-action-info">
-              {isSelectedUnlocked ? (
-                <>
-                  <div className="kb-action-title-row">
-                    <strong>
-                      Planet {selectedPlanet} · Lesson 1–{selectedPlanet} · {selectedMonster.name}
-                    </strong>
-                    {selectedMonster.isBoss ? (
-                      <span className="kb-action-badge">👑 Boss</span>
-                    ) : null}
-                  </div>
-                  <p className="kb-action-sub">
-                    {travelQuote ||
-                      (selectedStars < 3 && selectedPlanet < 25
-                        ? `★ ${selectedStars}/3 — ကြယ် 3 လုံးပြည့်ရင် Planet ${selectedPlanet + 1} ပွင့်မယ်`
-                        : story.questMy)}
-                  </p>
-                </>
-              ) : (
-                <>
-                  <div className="kb-action-title-row">
-                    <strong>🔒 Planet {selectedPlanet} Locked</strong>
-                  </div>
-                  <p className="kb-action-sub">
-                    Planet {selectedPlanet - 1} မှာ ကြယ် 3 လုံး စုမှ ပွင့်မယ်
-                  </p>
-                </>
-              )}
-            </div>
-
-            <span
-              className={`kb-mini-orb orb-slot-${selectedSlotIdx + 1}`}
-              aria-hidden="true"
-            />
-          </div>
-
-          <div className="kb-map-cta-row">
-            <button
-              type="button"
-              className="kb-play-pill"
-              disabled={!isSelectedUnlocked}
-              onClick={() => onPlayPlanet(selectedPlanet)}
-            >
-              PLAY ▶
-            </button>
-
-            <button
-              type="button"
-              className="kb-crown-col-btn kb-hide-tablet"
-              onClick={onOpenCollection}
-              aria-label="Open Collection"
-              title="Outfit & Friends Collection"
-            >
-              <span className="kb-crown-circle">👑</span>
-              <span className="kb-crown-label">Collection</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Tablet & Laptop Side Nebula Guardian Orbital Pod */}
-      <aside className="kb-map-sidebar">
-        <div className="kb-side-card kb-nebby-card" style={{ borderColor: `${theme.accent}44` }}>
-          <div className="kb-side-hero">
-            <img
-              src={nebbySrc}
-              alt={outfit?.name || 'Nebby'}
-              className="kb-side-nebby-img"
-            />
-            <div className="min-w-0">
-              <span className="kb-side-kicker">GUARDIAN OUTFIT</span>
-              <h3 className="kb-side-title">{outfit?.name || 'Star Guardian'}</h3>
-              <p className="kb-side-sub">
-                Hints: {nebbyStats.hintsPerBattle} · Bonus DMG: +{nebbyStats.damageBonus}
+              <p className="kb-chapter-foot">
+                {tier.name} · Boss Planet {start + 4}
               </p>
-              {nextUnlock ? (
-                <span className="kb-unlock-chip">
-                  Lv.{nextUnlock.level}: {nextUnlock.labelMy}
-                </span>
-              ) : (
-                <span className="kb-unlock-chip">All Skills Ready ★</span>
-              )}
-            </div>
-          </div>
+            </section>
+          );
+        })}
+      </div>
 
-          <div className="kb-side-divider" />
-
-          <div className="kb-side-row">
-            <div className="min-w-0">
-              <span className="kb-side-kicker">COMPANION FRIEND</span>
-              <strong className="kb-side-val">
-                {companion ? `${companion.skill.icon} ${companion.name}` : 'None selected'}
-              </strong>
-              <p className="kb-side-sub">
-                {companion
-                  ? companion.skill.labelMy
-                  : `Companion ${unlockedFriendsCount}/5 unlocked`}
+      <div className="kb-map-dock">
+        <div className="kb-action-info">
+          {isSelectedUnlocked ? (
+            <>
+              <div className="kb-action-title-row">
+                <strong>
+                  Planet {selectedPlanet} · Lesson 1–{selectedPlanet} · {selectedMonster.name}
+                </strong>
+                {selectedMonster.isBoss ? (
+                  <span className="kb-action-badge">👑 Boss</span>
+                ) : null}
+              </div>
+              <p className="kb-action-sub">
+                {travelQuote ||
+                  (selectedStars < 3 && selectedPlanet < 25
+                    ? `★ ${selectedStars}/3 — ကြယ် 3 လုံးပြည့်ရင် Planet ${selectedPlanet + 1} ပွင့်မယ်`
+                    : story.questMy)}
               </p>
-            </div>
-            <button
-              type="button"
-              className="kb-btn-secondary"
-              onClick={onOpenCollection}
-            >
-              Change
-            </button>
-          </div>
+            </>
+          ) : (
+            <>
+              <div className="kb-action-title-row">
+                <strong>🔒 Planet {selectedPlanet} Locked</strong>
+              </div>
+              <p className="kb-action-sub">
+                Planet {selectedPlanet - 1} မှာ ကြယ် 3 လုံး စုမှ ပွင့်မယ်
+              </p>
+            </>
+          )}
         </div>
 
-        <div className="kb-side-card">
-          <span className="kb-side-kicker">BATTLE STATS</span>
-          <div className="kb-stats-grid">
-            <div className="kb-stat-box">
-              <strong>{save.wins} / {save.battles}</strong>
-              <span>Wins</span>
-            </div>
-            <div className="kb-stat-box">
-              <strong>{accuracy}%</strong>
-              <span>Accuracy</span>
-            </div>
-            <div className="kb-stat-box">
-              <strong>{save.bestCombo}</strong>
-              <span>Best Combo</span>
-            </div>
-            <div className="kb-stat-box">
-              <strong>{Object.keys(save.wordStats).length}</strong>
-              <span>Words Seen</span>
-            </div>
-          </div>
+        <div className="kb-map-cta-row">
+          <button
+            type="button"
+            className="kb-play-pill"
+            disabled={!isSelectedUnlocked}
+            onClick={() => onPlayPlanet(selectedPlanet)}
+          >
+            PLAY ▶
+          </button>
+          <button
+            type="button"
+            className="kb-crown-col-btn"
+            onClick={onOpenCollection}
+            aria-label="Open Collection"
+            title="Outfit & Friends Collection"
+          >
+            <span className="kb-crown-circle">👑</span>
+            <span className="kb-crown-label">Collection</span>
+          </button>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }

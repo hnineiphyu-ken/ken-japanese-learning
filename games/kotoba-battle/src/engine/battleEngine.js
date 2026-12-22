@@ -157,7 +157,6 @@ export class BattleEngine {
     this.bestCombo = 0;
     this.shieldLayers = BALANCE.enemyShieldLayers;
     this.hintsLeft = BALANCE.hintsPerBattle;
-    this.shieldBreakUsed = false;
     this.healUsed = false;
     this.friendShieldLeft = 0;
     this.correctCount = 0;
@@ -173,7 +172,6 @@ export class BattleEngine {
       enemyDamage: BALANCE.enemyDamage,
       hintsPerBattle: BALANCE.hintsPerBattle,
       damageBonus: 0,
-      shieldBreakUnlocked: false,
       healUnlocked: false,
       friendShieldBlocks: 0,
       nebbyHpBonus: 0,
@@ -187,7 +185,6 @@ export class BattleEngine {
       enemyDamage: BALANCE.enemyDamage,
       hintsPerBattle: BALANCE.hintsPerBattle,
       damageBonus: 0,
-      shieldBreakUnlocked: false,
       healUnlocked: false,
       friendShieldBlocks: 0,
       nebbyHpBonus: 0,
@@ -200,7 +197,6 @@ export class BattleEngine {
     this.bestCombo = 0;
     this.shieldLayers = this.config.enemyShieldLayers;
     this.hintsLeft = this.config.hintsPerBattle;
-    this.shieldBreakUsed = false;
     this.healUsed = false;
     this.friendShieldLeft = this.config.friendShieldBlocks;
     this.correctCount = 0;
@@ -253,24 +249,6 @@ export class BattleEngine {
     };
   }
 
-  useShieldBreak() {
-    if (
-      !this.config.shieldBreakUnlocked ||
-      this.shieldBreakUsed ||
-      this.phase !== 'question' ||
-      this.shieldLayers <= 0
-    ) {
-      return { accepted: false, shieldCracked: false, shieldBroken: false };
-    }
-    this.shieldBreakUsed = true;
-    this.shieldLayers -= 1;
-    return {
-      accepted: true,
-      shieldCracked: true,
-      shieldBroken: this.shieldLayers === 0,
-    };
-  }
-
   useHeal() {
     if (!this.config.healUnlocked || this.healUsed || this.phase !== 'question') {
       return { accepted: false, healed: 0 };
@@ -282,7 +260,7 @@ export class BattleEngine {
     return { accepted: true, healed: this.nebbyHp - prev };
   }
 
-  answer(wordId, isCorrect) {
+  answer(wordId, isCorrect, elapsedMs = Infinity) {
     if (this.phase !== 'question') {
       return { accepted: false, phase: this.phase };
     }
@@ -300,11 +278,30 @@ export class BattleEngine {
       const retryIdx = this.reviewWordIds.indexOf(wordId);
       if (retryIdx >= 0) this.reviewWordIds.splice(retryIdx, 1);
 
+      // v2 arcade loop: fast answer = CRIT (1.5x), 3-streak = FEVER
+      // (2x damage, pierces shields and shatters one layer per hit).
+      // The speed bar never fails the question — it only gates the crit.
+      const crit = elapsedMs < BALANCE.critWindowMs;
+      const fever = this.combo >= BALANCE.feverStreak;
+      const feverIgnited = this.combo === BALANCE.feverStreak;
+      const multiplier =
+        (crit ? BALANCE.critMultiplier : 1) *
+        (fever ? BALANCE.feverMultiplier : 1);
+
       const baseDamage = getComboDamage(this.combo) + this.config.damageBonus;
-      const damage =
-        this.shieldLayers > 0
-          ? Math.max(1, Math.round(baseDamage * BALANCE.shieldDamageFactor))
-          : baseDamage;
+      let damage = Math.round(baseDamage * multiplier);
+      let shieldCracked = false;
+      if (this.shieldLayers > 0) {
+        if (fever) {
+          this.shieldLayers -= 1;
+          shieldCracked = true;
+        } else {
+          damage = Math.max(
+            1,
+            Math.round(damage * BALANCE.shieldDamageFactor)
+          );
+        }
+      }
       this.enemyHp = Math.max(0, this.enemyHp - damage);
 
       let healed = 0;
@@ -313,12 +310,6 @@ export class BattleEngine {
         const maxHp = BALANCE.nebbyMaxHp + this.config.nebbyHpBonus;
         this.nebbyHp = Math.min(maxHp, this.nebbyHp + BALANCE.comboHealAmount);
         healed = this.nebbyHp - prev;
-      }
-
-      let shieldCracked = false;
-      if (this.combo % 3 === 0 && this.shieldLayers > 0) {
-        this.shieldLayers -= 1;
-        shieldCracked = true;
       }
 
       if (this.enemyHp === 0) {
@@ -331,6 +322,10 @@ export class BattleEngine {
         correct: true,
         combo: this.combo,
         damage,
+        crit,
+        fever,
+        feverIgnited,
+        multiplier,
         healed,
         shieldCracked,
         shieldBroken: shieldCracked && this.shieldLayers === 0,
@@ -363,6 +358,10 @@ export class BattleEngine {
       correct: false,
       combo: 0,
       damage: friendShieldBlocked ? 0 : this.config.enemyDamage,
+      crit: false,
+      fever: false,
+      feverIgnited: false,
+      multiplier: 1,
       healed: 0,
       shieldCracked: false,
       shieldBroken: false,

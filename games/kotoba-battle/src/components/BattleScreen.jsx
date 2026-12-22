@@ -14,15 +14,37 @@ import {
 } from '../engine/battleEngine.js';
 import {
   findFriend,
+  findOutfit,
   getLevel,
   recordBattleResult,
 } from '../engine/saveStore.js';
 import { soundEngine } from '../engine/soundEngine.js';
-import ArenaStage from '../phaser/ArenaStage.jsx';
+import SpriteStage from '../stage/SpriteStage.jsx';
 import ResultModal from './ResultModal.jsx';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
+function speakJapanese(text) {
+  try {
+    if (!window.speechSynthesis || !text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ja-JP';
+    utter.rate = 0.85;
+    const voice = window.speechSynthesis
+      .getVoices()
+      .find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+    if (voice) utter.voice = voice;
+    window.speechSynthesis.speak(utter);
+  } catch {
+    // TTS is a bonus; never break the battle for it.
+  }
+}
+
+// v2 battle screen (blueprint 1A + 3A): mobile-first portrait column,
+// 5 zones — stage, status line, word card + speed bar, 2x2 answer
+// grid, minimal Hint/Heal utility row. Fast answers CRIT, a 3-streak
+// ignites FEVER (2x, pierces shields); no punishing timeout.
 export default function BattleScreen({
   planet,
   save,
@@ -33,14 +55,16 @@ export default function BattleScreen({
   onToggleMusic,
 }) {
   const engineRef = useRef(new BattleEngine());
-  const arenaRef = useRef(null);
+  const stageRef = useRef(null);
   const timersRef = useRef([]);
   const recentIdsRef = useRef([]);
   const sessionRef = useRef(0);
+  const questionStartRef = useRef(0);
 
   const level = getLevel(save.xp);
   const nebbyStats = useMemo(() => getNebbyStats(level), [level]);
   const companion = useMemo(() => findFriend(save.companionId), [save.companionId]);
+  const outfit = useMemo(() => findOutfit(save.equippedOutfit), [save.equippedOutfit]);
   const monsterSpec = useMemo(() => getMonsterSpec(planet), [planet]);
   const chapterInfo = useMemo(() => getChapterInfo(planet), [planet]);
   const wordPool = useMemo(() => getWordsForPlanet(planet), [planet]);
@@ -51,9 +75,11 @@ export default function BattleScreen({
     : chapterInfo.story.bubbleNormalMy;
 
   const [question, setQuestion] = useState(null);
+  const [questionSeq, setQuestionSeq] = useState(0);
   const [disabledChoices, setDisabledChoices] = useState(() => new Set());
   const [pickedIndex, setPickedIndex] = useState(null);
   const [answerLocked, setAnswerLocked] = useState(false);
+  const [lastCrit, setLastCrit] = useState(false);
   const [revealedReading, setRevealedReading] = useState('');
   const [statusMessage, setStatusMessage] = useState({
     tone: 'intro',
@@ -66,7 +92,6 @@ export default function BattleScreen({
     shieldLayers: monsterSpec.shieldLayers,
     hintsLeft: nebbyStats.hintsPerBattle + (companion?.skill.hintBonus ?? 0),
     friendShieldLeft: companion?.skill.shieldBlocks ?? 0,
-    shieldBreakUsed: false,
     healUsed: false,
     combo: 0,
     correctCount: 0,
@@ -85,6 +110,8 @@ export default function BattleScreen({
     companion,
     introTextMy,
   };
+
+  const fever = hud.combo >= BALANCE.feverStreak;
 
   const clearAllTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -107,7 +134,6 @@ export default function BattleScreen({
       shieldLayers: b.shieldLayers,
       hintsLeft: b.hintsLeft,
       friendShieldLeft: b.friendShieldLeft,
-      shieldBreakUsed: b.shieldBreakUsed,
       healUsed: b.healUsed,
       combo: b.combo,
       correctCount: b.correctCount,
@@ -130,13 +156,16 @@ export default function BattleScreen({
     if (recentIdsRef.current.length > 12) recentIdsRef.current.shift();
 
     setQuestion(q);
+    setQuestionSeq((n) => n + 1);
     setDisabledChoices(new Set());
     setPickedIndex(null);
     setAnswerLocked(false);
+    setLastCrit(false);
     setRevealedReading(q.type === 'meaning' && q.promptFurigana ? q.promptFurigana : '');
+    questionStartRef.current = performance.now();
   }, [wordPool]);
 
-  // Initialize / reset battle strictly once per mount or planet change (never on end-of-battle save update)
+  // Initialize / reset battle strictly once per mount or planet change
   useEffect(() => {
     const snap = setupSnapshotRef.current;
     sessionRef.current += 1;
@@ -150,7 +179,6 @@ export default function BattleScreen({
       enemyDamage: snap.monsterSpec.damage,
       hintsPerBattle: snap.nebbyStats.hintsPerBattle + (snap.companion?.skill.hintBonus ?? 0),
       damageBonus: snap.nebbyStats.damageBonus + (snap.companion?.skill.damageBonus ?? 0),
-      shieldBreakUnlocked: snap.nebbyStats.shieldBreakUnlocked,
       healUnlocked: snap.nebbyStats.healUnlocked,
       friendShieldBlocks: snap.companion?.skill.shieldBlocks ?? 0,
       nebbyHpBonus: snap.companion?.skill.hpBonus ?? 0,
@@ -171,98 +199,24 @@ export default function BattleScreen({
     };
   }, [planet, clearAllTimers, syncHudFromEngine, loadNextQuestion]);
 
-  // Monsters fight in Devil Form before becoming friends, then transform into Cute Form on victory
+  // Monsters fight in Devil form, then transform into Friend form on victory
   const enemyDevil = !enemyBefriended;
 
-  const handleAnswer = useCallback(
-    (choiceIdx) => {
-      if (answerLocked || !question || disabledChoices.has(choiceIdx)) return;
-
-      soundEngine.unlock();
-      const isCorrect = choiceIdx === question.correctIndex;
-      const outcome = engineRef.current.answer(question.wordId, isCorrect);
-      if (!outcome.accepted) return;
-
-      setAnswerLocked(true);
-      setPickedIndex(choiceIdx);
-      if (question.promptFurigana) {
-        setRevealedReading(question.promptFurigana);
-      }
-
-      soundEngine.setCombo(outcome.combo);
-      syncHudFromEngine();
-
-      const nextShield = engineRef.current.shieldLayers;
-
-      if (isCorrect) {
-        soundEngine.correct(outcome.combo);
-        arenaRef.current?.playNebbyAttack({
-          ...outcome,
-          shieldLayers: nextShield,
+  const finishBattle = useCallback(
+    (victory, activeSession) => {
+      queueTimer(() => {
+        if (sessionRef.current !== activeSession) return;
+        stageRef.current?.playEndPose(victory, () => {
+          if (sessionRef.current === activeSession) {
+            setEnemyBefriended(true);
+          }
         });
+        if (victory) soundEngine.victory();
+        else soundEngine.defeat();
+      }, 700);
 
-        if (outcome.phase === 'victory') {
-          setStatusMessage({
-            tone: 'ok',
-            text: `နိုင်ပြီ! Devil → Friend 💗 (${monsterSpec.name} ကို သူငယ်ချင်းဖွဲ့နိုင်ပြီ)`,
-          });
-        } else if (outcome.shieldBroken) {
-          setStatusMessage({
-            tone: 'ok',
-            text: `မှန်တယ် — Combo ${outcome.combo}, Damage ${outcome.damage} · Shield ကျိုးပြီ!`,
-          });
-        } else if (outcome.shieldCracked) {
-          setStatusMessage({
-            tone: 'ok',
-            text: `မှန်တယ် — Combo ${outcome.combo}, Damage ${outcome.damage} · Shield အက်ပြီ`,
-          });
-        } else {
-          setStatusMessage({
-            tone: 'ok',
-            text: `မှန်တယ် — Combo ${outcome.combo}, Damage ${outcome.damage}${
-              outcome.healed > 0 ? ` · +${outcome.healed} HP` : ''
-            }`,
-          });
-        }
-      } else {
-        soundEngine.wrong();
-        arenaRef.current?.playEnemyAttack({
-          damage: outcome.damage,
-          friendShieldBlocked: outcome.friendShieldBlocked,
-          friendShieldLeft: outcome.friendShieldLeft,
-        });
-
-        if (outcome.friendShieldBlocked) {
-          setStatusMessage({
-            tone: 'shield',
-            text: `🛡 ${companion?.name ?? 'Friend'} Shield ကာပေးလိုက်ပြီ! (ကျန် ${outcome.friendShieldLeft}) · ${formatWordPair(question.word)} = ${question.word.meaningMy}`,
-          });
-        } else if (outcome.phase === 'defeat') {
-          setStatusMessage({
-            tone: 'bad',
-            text: `Nebby HP ကုန်ပြီ — ${formatWordPair(question.word)} = ${question.word.meaningMy}`,
-          });
-        } else {
-          setStatusMessage({
-            tone: 'bad',
-            text: `မှားတယ် — ${formatWordPair(question.word)} = ${question.word.meaningMy}`,
-          });
-        }
-      }
-
-      const activeSession = sessionRef.current;
-      if (outcome.phase === 'victory' || outcome.phase === 'defeat') {
-        const victory = outcome.phase === 'victory';
-        queueTimer(() => {
-          if (sessionRef.current !== activeSession) return;
-          arenaRef.current?.playEndPose(victory, () => {
-            if (sessionRef.current === activeSession) {
-              setEnemyBefriended(true);
-            }
-          });
-        }, 1180);
-
-        queueTimer(() => {
+      queueTimer(
+        () => {
           if (sessionRef.current !== activeSession) return;
           const b = engineRef.current;
           const savedResult = recordBattleResult({
@@ -286,12 +240,110 @@ export default function BattleScreen({
             wrongCount: b.wrongCount,
             bestCombo: b.bestCombo,
           });
-        }, victory ? 3200 : 2400);
+        },
+        victory ? 2700 : 2100
+      );
+    },
+    [planet, queueTimer, onSaveUpdated]
+  );
+
+  const handleAnswer = useCallback(
+    (choiceIdx) => {
+      if (answerLocked || !question || disabledChoices.has(choiceIdx)) return;
+
+      soundEngine.unlock();
+      const elapsedMs = performance.now() - questionStartRef.current;
+      const isCorrect = choiceIdx === question.correctIndex;
+      const outcome = engineRef.current.answer(question.wordId, isCorrect, elapsedMs);
+      if (!outcome.accepted) return;
+
+      setAnswerLocked(true);
+      setPickedIndex(choiceIdx);
+      setLastCrit(!!outcome.crit);
+      if (question.promptFurigana) {
+        setRevealedReading(question.promptFurigana);
+      }
+
+      soundEngine.setCombo(outcome.combo);
+      syncHudFromEngine();
+      const activeSession = sessionRef.current;
+      const battleOver = outcome.phase === 'victory' || outcome.phase === 'defeat';
+
+      if (isCorrect) {
+        if (outcome.feverIgnited) soundEngine.feverIgnite();
+        else if (outcome.crit) soundEngine.crit();
+        else soundEngine.correct(outcome.combo);
+        soundEngine.beam();
+        if (outcome.shieldBroken) queueTimer(() => soundEngine.shieldBreak(), 560);
+        else if (outcome.shieldCracked) queueTimer(() => soundEngine.shieldCrack(), 560);
+
+        stageRef.current?.playNebbyAttack(outcome);
+
+        if (outcome.phase === 'victory') {
+          setStatusMessage({
+            tone: 'ok',
+            text: `နိုင်ပြီ! Devil → Friend 💗 (${monsterSpec.name} ကို သူငယ်ချင်းဖွဲ့နိုင်ပြီ)`,
+          });
+        } else if (outcome.feverIgnited) {
+          setStatusMessage({
+            tone: 'fever',
+            text: `🔥 FEVER MODE! Damage ${outcome.damage} — shield ကို ဖောက်မယ်!`,
+          });
+        } else if (outcome.crit) {
+          setStatusMessage({
+            tone: 'crit',
+            text: `⚡ CRIT! Damage ${outcome.damage} · Combo ${outcome.combo}`,
+          });
+        } else if (outcome.shieldBroken) {
+          setStatusMessage({
+            tone: 'ok',
+            text: `မှန်တယ် — Combo ${outcome.combo}, Damage ${outcome.damage} · Shield ကျိုးပြီ!`,
+          });
+        } else {
+          setStatusMessage({
+            tone: 'ok',
+            text: `မှန်တယ် — Combo ${outcome.combo}, Damage ${outcome.damage}${
+              outcome.healed > 0 ? ` · +${outcome.healed} HP` : ''
+            }`,
+          });
+        }
       } else {
+        soundEngine.wrong();
+        // 450ms correct-answer highlight first (so the word sticks),
+        // then the monster counter-attacks.
         queueTimer(() => {
           if (sessionRef.current !== activeSession) return;
-          loadNextQuestion();
-        }, 1500);
+          stageRef.current?.playEnemyAttack(outcome);
+        }, 450);
+
+        if (outcome.friendShieldBlocked) {
+          setStatusMessage({
+            tone: 'shield',
+            text: `🛡 ${companion?.name ?? 'Friend'} Shield ကာပေးလိုက်ပြီ! (ကျန် ${outcome.friendShieldLeft}) · ${formatWordPair(question.word)} = ${question.word.meaningMy}`,
+          });
+        } else if (outcome.phase === 'defeat') {
+          setStatusMessage({
+            tone: 'bad',
+            text: `Nebby HP ကုန်ပြီ — ${formatWordPair(question.word)} = ${question.word.meaningMy}`,
+          });
+        } else {
+          setStatusMessage({
+            tone: 'bad',
+            text: `မှားတယ် — ${formatWordPair(question.word)} = ${question.word.meaningMy}`,
+          });
+        }
+      }
+
+      if (battleOver) {
+        finishBattle(outcome.phase === 'victory', activeSession);
+      } else {
+        queueTimer(
+          () => {
+            if (sessionRef.current !== activeSession) return;
+            loadNextQuestion();
+          },
+          isCorrect ? 980 : 1450
+        );
       }
     },
     [
@@ -300,11 +352,10 @@ export default function BattleScreen({
       disabledChoices,
       monsterSpec,
       companion,
-      planet,
       syncHudFromEngine,
       queueTimer,
-      onSaveUpdated,
       loadNextQuestion,
+      finishBattle,
     ]
   );
 
@@ -336,37 +387,21 @@ export default function BattleScreen({
     });
   }, [answerLocked, question, disabledChoices, syncHudFromEngine]);
 
-  const handleShieldBreak = useCallback(() => {
-    if (answerLocked) return;
-    soundEngine.unlock();
-    const res = engineRef.current.useShieldBreak();
-    if (!res.accepted) return;
-    arenaRef.current?.playSkillBreak({
-      ...res,
-      shieldLayers: engineRef.current.shieldLayers,
-    });
-    syncHudFromEngine();
-    setStatusMessage({
-      tone: 'shield',
-      text: res.shieldBroken ? '🛡 Shield Break! အကာအကွယ် ကျိုးပြီ!' : '🛡 Shield Break သုံးပြီ!',
-    });
-  }, [answerLocked, syncHudFromEngine]);
-
   const handleHeal = useCallback(() => {
     if (answerLocked) return;
     soundEngine.unlock();
     const res = engineRef.current.useHeal();
     if (!res.accepted) return;
     soundEngine.hint();
-    arenaRef.current?.playSkillHeal(res);
+    stageRef.current?.playHeal();
     syncHudFromEngine();
     setStatusMessage({
       tone: 'ok',
-      text: `💚 Nebula Heal! Nebby +${res.healed} HP`,
+      text: `💖 Nebula Heal! Nebby +${res.healed} HP`,
     });
   }, [answerLocked, syncHudFromEngine]);
 
-  // Laptop keyboard shortcuts (1-4 / A-D, H hint, Q shield break, E heal, M music)
+  // Laptop keyboard shortcuts (1-4 / A-D, H hint, E heal, M music)
   useEffect(() => {
     function onKeyDown(e) {
       if (battleOutcome) return;
@@ -378,28 +413,28 @@ export default function BattleScreen({
       else if (key === '3' || key === 'c') handleAnswer(2);
       else if (key === '4' || key === 'd') handleAnswer(3);
       else if (key === 'h') handleHint();
-      else if (key === 'q') handleShieldBreak();
       else if (key === 'e') handleHeal();
       else if (key === 'm') onToggleMusic?.();
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [battleOutcome, handleAnswer, handleHint, handleShieldBreak, handleHeal, onToggleMusic]);
+  }, [battleOutcome, handleAnswer, handleHint, handleHeal, onToggleMusic]);
 
   const nebbyHpPct = Math.max(0, Math.min(100, (hud.nebbyHp / nebbyMaxHp) * 100));
   const enemyHpPct = Math.max(0, Math.min(100, (hud.enemyHp / monsterSpec.maxHp) * 100));
 
   return (
-    <div className="kb-battle-layout">
-      {/* LEFT / TOP: Seamless Starry Phaser Stage + Slim Floating HP Bars + Feedback */}
+    <div className={`kb-battle-layout${fever ? ' fever' : ''}`}>
+      {/* Zone 2: full-bleed cosmic stage + floating HP bars */}
       <section className="kb-arena-column">
         <div className="kb-arena-stage-wrap">
-          {/* Slim Floating HP / Shield Bars */}
           <div className="kb-hp-hud">
             <div className="kb-hp-bar nebby">
               <div className="kb-hp-label-row">
                 <strong>Nebby</strong>
-                <span>{hud.nebbyHp} / {nebbyMaxHp}</span>
+                <span>
+                  {hud.nebbyHp} / {nebbyMaxHp}
+                </span>
               </div>
               <div className="kb-hp-track">
                 <div className="kb-hp-fill nebby" style={{ width: `${nebbyHpPct}%` }} />
@@ -425,7 +460,10 @@ export default function BattleScreen({
               <div className="kb-hp-track">
                 <div className="kb-hp-fill enemy" style={{ width: `${enemyHpPct}%` }} />
               </div>
-              <div className="kb-shield-orbs" aria-label={`Enemy shield layers: ${hud.shieldLayers}`}>
+              <div
+                className="kb-shield-orbs"
+                aria-label={`Enemy shield layers: ${hud.shieldLayers}`}
+              >
                 {Array.from({ length: monsterSpec.shieldLayers }, (_, i) => (
                   <span
                     key={i}
@@ -433,64 +471,48 @@ export default function BattleScreen({
                   />
                 ))}
                 <span className="kb-shield-label">
-                  {hud.shieldLayers > 0 ? `Shield ${hud.shieldLayers}` : 'Unshielded (2× DMG)'}
+                  {hud.shieldLayers > 0
+                    ? `Shield ${hud.shieldLayers}${fever ? ' · 🔥 pierce!' : ''}`
+                    : 'Unshielded'}
                 </span>
               </div>
             </div>
           </div>
 
-          <ArenaStage
-            ref={arenaRef}
-            outfitId={save.equippedOutfit}
-            companionId={save.companionId}
+          <SpriteStage
+            ref={stageRef}
+            outfitPrefix={outfit?.texturePrefix || 'nebby'}
+            companionSprite={companion?.sprite ?? null}
             enemySprite={monsterSpec.sprite}
             isBoss={monsterSpec.isBoss}
             shieldLayers={hud.shieldLayers}
             friendShieldLeft={hud.friendShieldLeft}
             enemyDevil={enemyDevil}
+            fever={fever}
           />
         </div>
 
-        {/* Clean Single-Line Starlight Feedback (no box clutter) */}
         <div className={`kb-status-bar ${statusMessage.tone}`} role="status" aria-live="polite">
           {statusMessage.text}
         </div>
       </section>
 
-      {/* RIGHT / BOTTOM: Floating Question Card (top-border pills) + 2x2 Pastel Candy Buttons */}
+      {/* Zones 3-5: word card + speed bar, 2x2 answers, utility row */}
       <section className="kb-command-column">
         {question ? (
           <div className="kb-question-card">
-            <span className="kb-q-type-pill">{question.typeLabelMy}</span>
-            <div className="kb-q-tools">
+            <div className="kb-q-head">
+              <span className="kb-q-type-pill">{question.typeLabelMy}</span>
+              {fever ? <span className="kb-fever-pill">🔥 FEVER x{hud.combo}</span> : null}
               <button
                 type="button"
-                className="kb-tool-btn hint"
-                disabled={answerLocked || hud.hintsLeft <= 0 || disabledChoices.size > 0}
-                onClick={handleHint}
+                className="kb-audio-btn"
+                aria-label="Listen to the word"
+                title="အသံနားထောင်မယ်"
+                onClick={() => speakJapanese(question.word.kana || question.word.japanese)}
               >
-                💡 Hint {hud.hintsLeft}
+                🔊
               </button>
-              {nebbyStats.shieldBreakUnlocked ? (
-                <button
-                  type="button"
-                  className="kb-tool-btn skill"
-                  disabled={answerLocked || hud.shieldBreakUsed || hud.shieldLayers <= 0}
-                  onClick={handleShieldBreak}
-                >
-                  🛡 Break
-                </button>
-              ) : null}
-              {nebbyStats.healUnlocked ? (
-                <button
-                  type="button"
-                  className="kb-tool-btn heal"
-                  disabled={answerLocked || hud.healUsed || hud.nebbyHp >= nebbyMaxHp}
-                  onClick={handleHeal}
-                >
-                  💚 Heal
-                </button>
-              ) : null}
             </div>
 
             <div className="kb-q-body">
@@ -501,6 +523,19 @@ export default function BattleScreen({
                 {question.prompt}
               </div>
               <p className="kb-q-instruction">{question.instructionMy}</p>
+            </div>
+
+            <div
+              className={`kb-speedbar${answerLocked ? ' locked' : ''}${lastCrit ? ' crit' : ''}`}
+              aria-hidden="true"
+            >
+              <span className="kb-speedbar-crit-zone" />
+              <div
+                key={questionSeq}
+                className="kb-speedbar-fill"
+                style={{ animationDuration: `${BALANCE.speedBarMs}ms` }}
+              />
+              <span className="kb-speedbar-label">⚡ CRIT</span>
             </div>
           </div>
         ) : null}
@@ -548,12 +583,42 @@ export default function BattleScreen({
           </div>
         ) : null}
 
+        <div className="kb-utility-row">
+          <button
+            type="button"
+            className="kb-tool-btn hint"
+            disabled={answerLocked || hud.hintsLeft <= 0 || disabledChoices.size > 0}
+            onClick={handleHint}
+          >
+            💡 Hint ({hud.hintsLeft})
+          </button>
+          {nebbyStats.healUnlocked ? (
+            <button
+              type="button"
+              className="kb-tool-btn heal"
+              disabled={answerLocked || hud.healUsed || hud.nebbyHp >= nebbyMaxHp}
+              onClick={handleHeal}
+            >
+              💖 Heal
+            </button>
+          ) : null}
+        </div>
+
         <div className="kb-shortcuts-bar" aria-hidden="true">
-          <span><kbd>1–4</kbd> Answer</span>
-          <span><kbd>H</kbd> Hint</span>
-          {nebbyStats.shieldBreakUnlocked ? <span><kbd>Q</kbd> Break</span> : null}
-          {nebbyStats.healUnlocked ? <span><kbd>E</kbd> Heal</span> : null}
-          <span><kbd>M</kbd> Music</span>
+          <span>
+            <kbd>1–4</kbd> Answer
+          </span>
+          <span>
+            <kbd>H</kbd> Hint
+          </span>
+          {nebbyStats.healUnlocked ? (
+            <span>
+              <kbd>E</kbd> Heal
+            </span>
+          ) : null}
+          <span>
+            <kbd>M</kbd> Music
+          </span>
         </div>
       </section>
 
