@@ -1,10 +1,11 @@
 // Sprite frame manifest for the v2 strip player.
 //
-// Phase B (art): Rule 28 generated strips, chroma-keyed and sliced
-// into 256x256 bottom-center cells under assets/characters/strips/.
-// Nebby Star Guardian (default outfit) and all 5 monster tiers use
-// strip frames. Hurt/defeat poses and the 4 unlockable Nebby outfits
-// still use the per-pose webps (outfit strips are Phase 2).
+// Phase B + Phase 2 (art): Rule 28 generated strips, chroma-keyed and
+// sliced into 256x256 bottom-center cells under
+// assets/characters/strips/. All 5 Nebby outfits (Star Guardian +
+// Comet Rider, Void Bat, Meteor Knight, Nebula Dragon) and all 5
+// monster tiers use strip frames. Defeat poses still use the
+// per-pose webps.
 
 const CHAR_BASE = '/kotoba-battle/assets/characters';
 const STRIP_BASE = `${CHAR_BASE}/strips`;
@@ -15,29 +16,11 @@ const strip = (name, count) =>
 
 /** Nebby frame sequences for an outfit texture prefix (e.g. 'nebby'). */
 export function nebbyFrames(prefix = 'nebby') {
-  if (prefix === 'nebby') {
-    return {
-      idle: strip('nebby-idle', 4),
-      attack: strip('nebby-attack', 3),
-      hurt: strip('nebby-hurt', 2),
-      victory: strip('nebby-victory', 3),
-      defeat: [url('nebby-defeat')],
-    };
-  }
   return {
-    idle: [
-      url(`${prefix}-front`),
-      url(`${prefix}-breath`),
-      url(`${prefix}-blink`),
-      url(`${prefix}-breath`),
-    ],
-    attack: [
-      url(`${prefix}-anticipation`),
-      url(`${prefix}-cast`),
-      url(`${prefix}-release`),
-    ],
-    hurt: [url(`${prefix}-hurt`)],
-    victory: [url(`${prefix}-victory`)],
+    idle: strip(`${prefix}-idle`, 4),
+    attack: strip(`${prefix}-attack`, 3),
+    hurt: strip(`${prefix}-hurt`, 2),
+    victory: strip(`${prefix}-victory`, 3),
     defeat: [url(`${prefix}-defeat`)],
   };
 }

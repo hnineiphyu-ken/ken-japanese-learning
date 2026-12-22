@@ -1,6 +1,6 @@
 // Kotoba Battle service worker: cache-first for same-origin GET requests,
 // so the game keeps working offline after the first visit.
-const CACHE = "kotoba-battle-v46";
+const CACHE = "kotoba-battle-v47";
 const PRECACHE = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
