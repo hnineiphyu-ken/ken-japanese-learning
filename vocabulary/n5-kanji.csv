@@ -1,0 +1,163 @@
+no,kanji,reading,romaji,english,myanmar
+1,一,いち,ichi,ONE,တစ်
+2,二,"に、ふたつ","ni, futatsu",TWO,နှစ်
+3,三,"さん、みっつ","san, mittsu",THREE,သုံး
+4,四,"よん、よっつ","yon, yottsu",FOUR,လေး
+5,五,"ご、いつつ","go, itsutsu",FIVE,ငါး
+6,六,"ろく、むっつ","roku, muttsu",SIX,ခြောက်
+7,七,"なな、ななつ","nana, nanatsu",SEVEN,ခုနှစ်
+8,八,"はち、やっつ","hachi, yattsu",EIGHT,ရှစ်
+9,九,"きゅう、ここのつ","kyuu, kokonotsu",NINE,ကိုး
+10,十,"じゅう、とお","juu, too",TEN,ဆယ်
+11,百,ひゃく,hyaku,HUNDRED,တစ်ရာ
+12,千,せん,sen,THOUSAND,တစ်ထောင်
+13,万,まん,man,TEN THOUSAND,တစ်သောင်း
+14,力,ちから,chikara,POWER,အင်အား
+15,方,かた,kata,direction / way,ဘက် / နည်းလမ်း
+16,円,えん,en,YEN,ယန်း
+17,日,"にち、ひ","nichi, hi",DAY,နေ့
+18,月,"げつ、がつ","getsu, gatsu",MONTH,လ
+19,年,"ねん、とし","nen, toshi",YEAR,နှစ်
+20,門,もん,mon,GATE,မုခ်ဝ / တံခါး
+21,間,"あいだ、かん","aida, kan",BETWEEN,အကြား
+22,聞,"きく、ぶん","kiku, bun",HEAR,ကြားသည်
+23,耳,みみ,mimi,EAR,နား
+24,目,め,me,EYE,မျက်လုံး
+25,見,みる,miru,SEE,မြင်သည်
+26,貝,かい,kai,SHELLFISH,ခရု
+27,買,かう,kau,BUY,ဝယ်သည်
+28,国,"くに、こく","kuni, koku",COUNTRY,နိုင်ငံ
+29,人,"ひと、にん、じん","hito, nin, jin",PERSON,လူ
+30,入,"いる、はいる","iru, hairu",ENTER,ဝင်သည်
+31,大,"おお、だい","oo, dai",BIG,ကြီးသည်
+32,犬,いぬ,inu,DOG,ခွေး
+33,天,"てん、てんき","ten, tenki",HEAVEN / WEATHER,ကောင်းကင် / ရာသီဥတု
+34,元,"もと、げんき","moto, genki",ORIGIN,မူလ
+35,気,き,ki,SPIRIT,စိတ်
+36,木,"き、もく","ki, moku",TREE,သစ်ပင်
+37,林,はやし,hayashi,WOOD,သစ်တော
+38,森,もり,mori,FOREST,တောကြီး
+39,本,ほん,hon,BOOK,စာအုပ်
+40,体,からだ,karada,BODY,ခန္ဓာကိုယ်
+41,火,"か、ひ","ka, hi",FIRE,မီး
+42,水,"みず、すい","mizu, sui",WATER,ရေ
+43,金,"きん、かね","kin, kane",GOLD / MONEY,ရွှေ / ပိုက်ဆံ
+44,土,"ど、つち","do, tsuchi",SOIL,မြေ
+45,週,しゅう,shuu,WEEK,ရက်သတ္တပတ်
+46,上,うえ,ue,ABOVE,အပေါ်
+47,下,した,shita,UNDER,အောက်
+48,左,ひだり,hidari,LEFT,ဘယ်
+49,右,みぎ,migi,RIGHT,ညာ
+50,中,なか,naka,INSIDE,အတွင်း
+51,外,そと,soto,OUTSIDE,အပြင်
+52,前,まえ,mae,BEFORE,ရှေ့
+53,後,"うしろ、あと","ushiro, ato",BACK / AFTER,နောက်
+54,友,ともだち,tomodachi,FRIEND,သူငယ်ချင်း
+55,言,いう,iu,SAY,ပြောသည်
+56,話,"はなす、わ","hanasu, wa",SPEAK,စကားပြောသည်
+57,読,よむ,yomu,READ,ဖတ်သည်
+58,語,ご,go,LANGUAGE,ဘာသာစကား
+59,書,かく,kaku,WRITE,ရေးသည်
+60,午,ご,go,NOON,မွန်းတည့်
+61,牛,"うし、ぎゅう","ushi, gyuu",COW,နွား
+62,子,こ,ko,CHILD,ကလေး
+63,字,じ,ji,CHARACTER,စာလုံး
+64,学,"がく、がっこう","gaku, gakkou",SCHOOL,ပညာ / ကျောင်း
+65,校,こう,kou,SCHOOL,ကျောင်း
+66,雨,あめ,ame,RAIN,မိုး
+67,電,でん,den,ELECTRIC,လျှပ်စစ်
+68,車,"しゃ、くるま","sha, kuruma",CAR / VEHICLE,ကား
+69,行,いく,iku,GO,သွားသည်
+70,来,"くる、こい","kuru, koi",COME,လာသည်
+71,父,"ちち、(お)とうさん","chichi, (o)tousan",FATHER,အဖေ
+72,母,"はは、(お)かあさん","haha, (o)kaasan",MOTHER,အမေ
+73,好,すき,suki,LIKE,ကြိုက်သည်
+74,女,おんな,onna,WOMAN,အမျိုးသမီး
+75,男,おとこ,otoko,MAN,အမျိုးသား
+76,先,せん,sen,BEFORE,အရင်
+77,生,"せい、うまれる","sei, umareru",BORN,မွေးဖွားသည်
+78,毎,まい,mai,EVERY,တိုင်း
+79,海,うみ,umi,SEA,ပင်လယ်
+80,何,"なん、なに","nan, nani",WHAT,ဘာ
+81,会,"あう、かい","au, kai",MEET,တွေ့ဆုံသည်
+82,今,"いま、こん","ima, kon",NOW,အခု
+83,分,"ふん、ぶん","fun, bun",MINUTE,မိနစ်
+84,時,"じ、とき","ji, toki",HOUR,နာရီ
+85,半,はん,han,HALF,တဝက်
+86,食,たべる,taberu,EAT,စားသည်
+87,飲,のむ,nomu,DRINK,သောက်သည်
+88,長,ながい,nagai,LONG,ရှည်သည်
+89,短,みじかい,mijikai,SHORT,တိုသည်
+90,高,たかい,takai,TALL / EXPENSIVE,မြင့်သည် / ဈေးကြီးသည်
+91,安,やすい,yasui,CHEAP,ဈေးချိုသည်
+92,低,ひくい,hikui,LOW,နိမ့်သည်
+93,川,かわ,kawa,RIVER,မြစ်
+94,山,やま,yama,MOUNTAIN,တောင်
+95,出,でる,deru,GO OUT,ထွက်သည်
+96,回,"まわる、かい","mawaru, kai",AROUND,လှည့်သည် / အကြိမ်
+97,家,"うち、いえ","uchi, ie",HOUSE,အိမ်
+98,使,つかう,tsukau,USE,သုံးသည်
+99,多,おおい,ooi,MANY,များသည်
+100,少,すこし,sukoshi,A LITTLE,နည်းသည်
+101,小,ちいさい,chiisai,SMALL,သေးသည်
+102,思,おもう,omou,THINK,ထင်သည်
+103,重,おもい,omoi,HEAVY,လေးသည်
+104,働,はたらく,hataraku,WORK,အလုပ်လုပ်သည်
+105,帰,かえる,kaeru,RETURN,ပြန်သည်
+106,教,おしえる,oshieru,TEACH,သင်ပေးသည်
+107,紙,かみ,kami,PAPER,စက္ကူ
+108,手,て,te,HAND,လက်
+109,足,あし,ashi,LEG,ခြေထောက်
+110,米,こめ,kome,RICE,ဆန်
+111,石,いし,ishi,STONE,ကျောက်
+112,岩,いわ,iwa,ROCK,ကျောက်ဆောင်
+113,名,な,na,NAME,အမည်
+114,所,"ところ、しょ","tokoro, sho",PLACE,နေရာ
+115,社,しゃ,sha,COMPANY,ကုမ္ပဏီ
+116,立,たつ,tatsu,STAND,ရပ်သည်
+117,暗,くらい,kurai,DARK,မှောင်သည်
+118,明,あかるい,akarui,BRIGHT,လင်းသည်
+119,朝,あさ,asa,MORNING,မနက်
+120,昼,ひる,hiru,NOON / DAYTIME,နေ့လယ်
+121,晩,ばん,ban,NIGHT,ညနေ
+122,夜,よる,yoru,NIGHT,ည
+123,住,"すむ、じゅう","sumu, juu",LIVE,နေထိုင်သည်
+124,知,しる,shiru,KNOW,သိသည်
+125,白,しろい,shiroi,WHITE,ဖြူသည်
+126,黒,くろい,kuroi,BLACK,မည်းသည်
+127,赤,あかい,akai,RED,နီသည်
+128,青,あおい,aoi,BLUE,ပြာသည်
+129,色,いろ,iro,COLOUR,အရောင်
+130,東,ひがし,higashi,EAST,အရှေ့
+131,西,にし,nishi,WEST,အနောက်
+132,北,きた,kita,NORTH,မြောက်
+133,南,みなみ,minami,SOUTH,တောင်
+134,春,はる,haru,SPRING,နွေဦး
+135,夏,なつ,natsu,SUMMER,နွေ
+136,秋,あき,aki,AUTUMN,ဆောင်းဦး
+137,冬,ふゆ,fuyu,WINTER,ဆောင်း
+138,私,わたし,watashi,I,ကျွန်တော် / ကျွန်မ
+139,広,ひろい,hiroi,WIDE,ကျယ်သည်
+140,店,みせ,mise,STORE,ဆိုင်
+141,歩,あるく,aruku,WALK,လမ်းလျှောက်သည်
+142,走,はしる,hashiru,RUN,ပြေးသည်
+143,空,そら,sora,SKY,ကောင်းကင်
+144,道,みち,michi,ROAD,လမ်း
+145,町,まち,machi,CITY / TOWN,မြို့
+146,花,はな,hana,FLOWER,ပန်း
+147,茶,ちゃ,cha,TEA,လက်ဖက်ရည်
+148,物,もの,mono,THINGS,ပစ္စည်း
+149,駅,えき,eki,STATION,ဘူတာ
+150,馬,うま,uma,HORSE,မြင်း
+151,鳥,とり,tori,BIRD,ငှက်
+152,肉,にく,niku,MEAT,အသား
+153,魚,さかな,sakana,FISH,ငါး
+154,新,あたらしい,atarashii,NEW,အသစ်
+155,古,ふるい,furui,OLD,အဟောင်း
+156,同,おなじ,onaji,SAME,တူညီသည်
+157,屋,や,ya,STORE,ဆိုင်
+158,売,うる,uru,SELL,ရောင်းသည်
+159,度,"たび、ど","tabi, do",DEGREE,အကြိမ် / ဒီဂရီ
+160,早,はやい,hayai,FAST,စောသည် / မြန်သည်
+161,口,くち,kuchi,MOUTH,ပါးစပ်
+162,飯,はん,han,RICE / MEAL,ထမင်း
