@@ -52,3 +52,6 @@ hurt = recoil/flash-recover; victory = cheer windup/jump cheer/happy settle.
   gzip 82.24 kB). Superseded bundle game-kqumhgty.js removed.
 - `npm run build` (site) — 0 errors, built in 3.79s.
 - `public/kotoba-battle/sw.js` cache bumped kotoba-battle-v46 → v47.
+
+## Hurt direction fix (2026-12-22, Ken review catch)
+Ken spotted on the Phase 2 QA sheet that Meteor Knight and Nebula Dragon hurt-1 leaned RIGHT into the hit, unlike Star Guardian/Comet Rider/Void Bat which recoil LEFT away from the monster. Regenerated both hurt strips (Rule 28 pipeline, green chroma, corner-sample key + despill + defringe, column-gap slicing, 256x256 bottom-center, baseline y=244, ~185px content height): hurt-1 now clearly recoils back-left with arms flailing and eyes shut, hurt-2 recovers upright facing right. Replaced only the 4 hurt webps; manifest unchanged; sw.js stays kotoba-battle-v47. QA sheet: phase2-outfits-qa-hurtfix-2026-12-22.png (all 5 outfits hurt-1/2, zero fringe/clipping, baselines aligned). Build: npm run build:game 0 errors.
