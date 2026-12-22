@@ -113,6 +113,12 @@ export default function BattleScreen({
 
   const fever = hud.combo >= BALANCE.feverStreak;
 
+  // Dev-only animation verification bar (?animTest=1) for Phase B
+  // Rule 28 sprite sheet checks — never shown to players.
+  const animTest =
+    typeof window !== 'undefined' &&
+    window.location.search.includes('animTest=1');
+
   const clearAllTimers = useCallback(() => {
     for (const id of timersRef.current) {
       window.clearTimeout(id);
@@ -213,7 +219,7 @@ export default function BattleScreen({
         });
         if (victory) soundEngine.victory();
         else soundEngine.defeat();
-      }, 700);
+      }, victory ? 700 : 1050);
 
       queueTimer(
         () => {
@@ -241,7 +247,7 @@ export default function BattleScreen({
             bestCombo: b.bestCombo,
           });
         },
-        victory ? 2700 : 2100
+        victory ? 2700 : 2400
       );
     },
     [planet, queueTimer, onSaveUpdated]
@@ -603,6 +609,97 @@ export default function BattleScreen({
             </button>
           ) : null}
         </div>
+
+        {animTest ? (
+          <div className="kb-animtest-bar" aria-label="Animation test triggers">
+            <span className="kb-animtest-label">animTest</span>
+            <button
+              type="button"
+              className="kb-animtest-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.beam();
+                stageRef.current?.playNebbyAttack({
+                  damage: 12, crit: false, fever: false, phase: 'feedback',
+                  shieldCracked: false, shieldBroken: false, healed: 0,
+                });
+              }}
+            >
+              Nebby Atk
+            </button>
+            <button
+              type="button"
+              className="kb-animtest-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.crit();
+                soundEngine.beam();
+                stageRef.current?.playNebbyAttack({
+                  damage: 18, crit: true, fever: false, phase: 'feedback',
+                  shieldCracked: false, shieldBroken: false, healed: 0,
+                });
+              }}
+            >
+              CRIT
+            </button>
+            <button
+              type="button"
+              className="kb-animtest-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.feverIgnite();
+                soundEngine.beam();
+                stageRef.current?.playNebbyAttack({
+                  damage: 24, crit: false, fever: true, phase: 'feedback',
+                  shieldCracked: true, shieldBroken: false, healed: 0,
+                });
+              }}
+            >
+              Fever
+            </button>
+            <button
+              type="button"
+              className="kb-animtest-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.wrong();
+                stageRef.current?.playEnemyAttack({
+                  damage: 8, friendShieldBlocked: false, phase: 'feedback',
+                });
+              }}
+            >
+              Enemy Atk
+            </button>
+            <button
+              type="button"
+              className="kb-animtest-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                if (enemyBefriended) {
+                  setEnemyBefriended(false);
+                } else {
+                  soundEngine.victory();
+                  stageRef.current?.playEndPose(true, () =>
+                    setEnemyBefriended(true)
+                  );
+                }
+              }}
+            >
+              Devil→Friend
+            </button>
+            <button
+              type="button"
+              className="kb-animtest-btn"
+              onClick={() => {
+                soundEngine.unlock();
+                soundEngine.defeat();
+                stageRef.current?.playEndPose(false);
+              }}
+            >
+              Defeat
+            </button>
+          </div>
+        ) : null}
 
         <div className="kb-shortcuts-bar" aria-hidden="true">
           <span>
