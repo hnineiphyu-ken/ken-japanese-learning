@@ -55,3 +55,25 @@ hurt = recoil/flash-recover; victory = cheer windup/jump cheer/happy settle.
 
 ## Hurt direction fix (2026-12-22, Ken review catch)
 Ken spotted on the Phase 2 QA sheet that Meteor Knight and Nebula Dragon hurt-1 leaned RIGHT into the hit, unlike Star Guardian/Comet Rider/Void Bat which recoil LEFT away from the monster. Regenerated both hurt strips (Rule 28 pipeline, green chroma, corner-sample key + despill + defringe, column-gap slicing, 256x256 bottom-center, baseline y=244, ~185px content height): hurt-1 now clearly recoils back-left with arms flailing and eyes shut, hurt-2 recovers upright facing right. Replaced only the 4 hurt webps; manifest unchanged; sw.js stays kotoba-battle-v47. QA sheet: phase2-outfits-qa-hurtfix-2026-12-22.png (all 5 outfits hurt-1/2, zero fringe/clipping, baselines aligned). Build: npm run build:game 0 errors.
+
+## Pre-work batch 1+2 (2026-12-22, Ken-approved)
+Ken approved pre-making design frames while awaiting Yuki review, stacked
+on this branch as one art batch:
+1. Monster devil hurt strips: 5 tiers x 2f = 10 frames
+   (`<tier>-devil-hurt-1/2.webp`). Hurt-1 recoils back-RIGHT away from
+   Nebby's hit (monsters face left), hurt-2 recovers upright.
+   Comet-imp hurt baseline matched to its floating idle (bottom y=206).
+2. Nebby defeat strips: 5 outfits x 3f = 15 frames
+   (`<prefix>-defeat-1/2/3.webp`): stagger back-left -> sit down ->
+   dizzy seated settle, uniform idle-derived scale, seated shorter.
+Rule 28 pipeline throughout; zero green-fringe pixels in all 25 frames
+(programmatic), no clipping. QA sheet:
+phase2-monster-hurt-nebby-defeat-qa-2026-12-22.png.
+Wiring: spriteManifest devil hurt + Nebby defeat now strip sequences
+(165 referenced files verified present); SpriteStage defeat plays once
+and holds last frame at 2.5fps (was looping at 1fps). Build:
+npm run build:game 0 errors (game-J52eHSCa.js 263.37 kB); stale bundle
+game-CrxNT5Vb.js removed; sw.js stays kotoba-battle-v47.
+Regenerations: void-bat devil hurt regen rejected (identity drift);
+original pose rotated 10deg clockwise at slicing for clear recoil.
+Nebula-dragon devil hurt-1 rotated 8deg clockwise likewise.
