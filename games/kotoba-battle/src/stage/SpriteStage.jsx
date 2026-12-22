@@ -19,7 +19,7 @@ import {
 // starburst transform, shield ring) are engine-rendered CSS overlays,
 // never baked into sprites (blueprint 2A / Rule 28).
 
-const ACTION_FPS = { idle: 2.4, attack: 9, hurt: 1, happy: 3, victory: 1, defeat: 1 };
+const ACTION_FPS = { idle: 2.4, attack: 9, hurt: 6, happy: 3, victory: 4, defeat: 1 };
 
 function useFrameCycle(frames, fps, loop = true) {
   const [idx, setIdx] = useState(0);

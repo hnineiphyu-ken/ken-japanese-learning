@@ -1,17 +1,29 @@
 // Sprite frame manifest for the v2 strip player.
 //
-// Phase A (code reboot): frame sequences are built from the existing
-// per-pose transparent webps, played with uniform scale and a
-// bottom-center pivot — no per-pose offset metrics.
-// Phase B (art): generated Rule 28 strips will replace these sources
-// behind the same manifest shape.
+// Phase B (art): Rule 28 generated strips, chroma-keyed and sliced
+// into 256x256 bottom-center cells under assets/characters/strips/.
+// Nebby Star Guardian (default outfit) and all 5 monster tiers use
+// strip frames. Hurt/defeat poses and the 4 unlockable Nebby outfits
+// still use the per-pose webps (outfit strips are Phase 2).
 
 const CHAR_BASE = '/kotoba-battle/assets/characters';
+const STRIP_BASE = `${CHAR_BASE}/strips`;
 
 const url = (name) => `${CHAR_BASE}/${name}.webp`;
+const strip = (name, count) =>
+  Array.from({ length: count }, (_, i) => `${STRIP_BASE}/${name}-${i + 1}.webp`);
 
 /** Nebby frame sequences for an outfit texture prefix (e.g. 'nebby'). */
 export function nebbyFrames(prefix = 'nebby') {
+  if (prefix === 'nebby') {
+    return {
+      idle: strip('nebby-idle', 4),
+      attack: strip('nebby-attack', 3),
+      hurt: strip('nebby-hurt', 2),
+      victory: strip('nebby-victory', 3),
+      defeat: [url('nebby-defeat')],
+    };
+  }
   return {
     idle: [
       url(`${prefix}-front`),
@@ -31,27 +43,37 @@ export function nebbyFrames(prefix = 'nebby') {
 }
 
 /**
- * Monster frame sequences. Devil form uses the `devil-` prefixed set;
- * friend form uses the plain set. Base frame has no pose suffix.
+ * Monster frame sequences. Devil form: strip idle/attack + pose
+ * hurt/defeat. Friend form: strip happy bounce as idle/happy.
  */
 export function monsterFrames(sprite, devil) {
-  const p = devil ? `devil-${sprite}` : sprite;
+  if (devil) {
+    const p = `devil-${sprite}`;
+    return {
+      idle: strip(`${sprite}-devil-idle`, 3),
+      attack: strip(`${sprite}-devil-attack`, 3),
+      hurt: [url(`${p}-hurt`)],
+      defeat: [url(`${p}-defeat`)],
+      happy: strip(`${sprite}-friend-happy`, 2),
+      victory: [url(`${p}-victory`)],
+    };
+  }
+  const p = sprite;
   return {
-    idle: [url(p), url(`${p}-breath`), url(`${p}-blink`), url(`${p}-breath`)],
+    idle: strip(`${sprite}-friend-happy`, 2),
     attack: [url(`${p}-charge`), url(`${p}-inhale`), url(`${p}-release`)],
     hurt: [url(`${p}-hurt`)],
     defeat: [url(`${p}-defeat`)],
-    happy: [url(`${p}-victory`), url(`${p}-breath`)],
+    happy: strip(`${sprite}-friend-happy`, 2),
     victory: [url(`${p}-victory`)],
   };
 }
 
 /** Companion friend idle frames. */
 export function companionFrames(sprite) {
-  const p = sprite;
   return {
-    idle: [url(p), url(`${p}-breath`), url(`${p}-blink`), url(`${p}-breath`)],
-    happy: [url(`${p}-victory`), url(`${p}-breath`)],
+    idle: strip(`${sprite}-friend-happy`, 2),
+    happy: strip(`${sprite}-friend-happy`, 2),
   };
 }
 
