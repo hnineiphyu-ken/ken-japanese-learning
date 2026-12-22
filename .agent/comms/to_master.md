@@ -123,3 +123,16 @@ Hoshi/Sui/Iwa/Ryuu idle refs. build:game 0 errors; sw stays v47.
   #0E1329 gold baselines) viewed; every frame clearly faces/gazes right,
   zero clipping, fringe scan clean (<=2 legit px). build:game 0 errors;
   sw v47 unchanged. Awaiting Master/Yuki review, not merged.
+
+## Nebby hurt direction fix (2026-12-22 late, Ken-approved)
+- Hurt frames were viewer/front-facing while recoiling; regenerated
+  hurt2 for all 5 outfits (10 frames) in strict RIGHT profile matching
+  idle/attack: hurt-1 knockback recoils back-left (leaning back, feet
+  skidding, arms flung, eyes shut profile grimace, cloak flaring right
+  from impact), hurt-2 upright recovery, hand clutching chest,
+  determined gaze right. No viewer-facing faces.
+- QA: nebby-hurt-direction-fix-qa-2026-12-22.png (hurt1-2 + idle-1 ref
+  per outfit, #0E1329 gold baselines) viewed; profile right + recoil
+  left readable in all 10, 256 cells baseline y=244, ~205px scale,
+  zero green fringe, zero clipping. build:game 0 errors; sw v47
+  unchanged. Awaiting Master/Yuki review, not merged.
