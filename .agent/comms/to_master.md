@@ -106,3 +106,9 @@ Base poses devil-void-bat.webp/void-bat.webp replaced from new
 idle-1/happy-1. Rule 28 pipeline, fringe scan ~0 (4px total), no
 clipping. QA monster-mori-scalefix-qa-2026-12-22.png viewed with
 Hoshi/Sui/Iwa/Ryuu idle refs. build:game 0 errors; sw stays v47.
+
+## Nebby outfit redesign strips (2026-12-22 late, Ken-approved)
+- Nebby-based fashion progression (NOT monster cosplay): Star Guardian / Comet Rider / Void Bat v3 (near-black midnight, silver trim, moon clasp) / Meteor Knight / Nebula Dragon royal. Concepts nebby-outfit-v2-concept-* + nebby-outfit-v3-concept-void-bat.
+- 75 frames replaced in strips/ (5 outfits x idle4/attack3/hurt2/victory3/defeat3), same filenames/manifest. -front.webp per outfit replaced with new idle-1; 40 unreferenced old pose files deleted. No old outfit identity reachable.
+- QA: nebby-outfit-redesign-qa-2026-12-22.png (75 frames, #0E1329 gold baselines) viewed; consistent ~205px scale across outfits, Void Bat clearly darker than Star Guardian, zero clipping, edge fringe scan clean (5 legit teal/purple px).
+- Builds: build:game + site 0 errors. sw v47 unchanged. Awaiting Master/Yuki review, not merged.
