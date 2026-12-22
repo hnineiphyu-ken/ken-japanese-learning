@@ -95,3 +95,14 @@ QA sheet monster-standard17-qa-2026-12-22.png viewed: identity/direction
 consistent, no clipping, edge-fringe scan clean (only pink-ear edge px).
 Builds: build:game 0 errors (game-Bs2D1Sik.js), site build 0 errors;
 sw.js stays v47 (unmerged).
+
+## Mori scale fix (2026-12-22, Ken-approved)
+Mori body read much smaller than other tiers (wide wingspan capped
+scale in 256 cell; devil idle bbox h135 vs Hoshi 202/Sui 184/Iwa 175).
+Regenerated all 17 Mori frames (devil idle4/attack3/hurt2/victory3/
+defeat2 + cute happy3) with wings close/folded beside body, body+ears
+~198px tall in cell (idle bbox 185x198), comparable to other tiers.
+Base poses devil-void-bat.webp/void-bat.webp replaced from new
+idle-1/happy-1. Rule 28 pipeline, fringe scan ~0 (4px total), no
+clipping. QA monster-mori-scalefix-qa-2026-12-22.png viewed with
+Hoshi/Sui/Iwa/Ryuu idle refs. build:game 0 errors; sw stays v47.
