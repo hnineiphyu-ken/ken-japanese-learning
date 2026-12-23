@@ -96,7 +96,7 @@ export const OUTFITS = [
   },
   {
     id: 'comet-rider',
-    name: 'Comet Rider',
+    name: 'Comet Flare',
     icon: '☄️',
     conditionMy: 'Planet 10 Boss ကို နိုင်ရင် ပွင့်မယ်',
     unlockPlanet: 10,
@@ -105,8 +105,8 @@ export const OUTFITS = [
   },
   {
     id: 'void-bat',
-    name: 'Void Bat',
-    icon: '🦇',
+    name: 'Eclipse Cloak',
+    icon: '🌙',
     conditionMy: 'Planet 15 Boss ကို နိုင်ရင် ပွင့်မယ်',
     unlockPlanet: 15,
     texturePrefix: 'nebby-void-bat',
@@ -114,8 +114,8 @@ export const OUTFITS = [
   },
   {
     id: 'meteor-knight',
-    name: 'Meteor Knight',
-    icon: '⛑️',
+    name: 'Starlight Knight',
+    icon: '🛡️',
     conditionMy: 'Planet 20 Boss ကို နိုင်ရင် ပွင့်မယ်',
     unlockPlanet: 20,
     texturePrefix: 'nebby-meteor-knight',
@@ -123,8 +123,8 @@ export const OUTFITS = [
   },
   {
     id: 'nebula-dragon',
-    name: 'Nebula Dragon',
-    icon: '🐲',
+    name: 'Astral Crown',
+    icon: '👑',
     conditionMy: 'Planet 25 ကို နိုင်ရင် ပွင့်မယ်',
     unlockPlanet: 25,
     texturePrefix: 'nebby-nebula-dragon',
