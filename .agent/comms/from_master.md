@@ -9,7 +9,7 @@
 - **Owner:** `🎨 Muse — Roronoa Zoro`
 - **Branch:** Create a clean branch `muse/zoro-kotoba-n4-art` from `origin/main` (NEVER commit directly to `main`).
 - **Pre-Flight:** `git pull origin main` first. Kotoba Battle N4 Aurora Galaxy (`Planets 26–50`, Lessons 26–50, `918` vocab entries) is already live on `main` using safe N5 placeholder fallbacks gated behind `N4_ART_READY = false` in `games/kotoba-battle/src/stage/spriteManifest.js`.
-- **Target Output Dir:** `games/kotoba-battle/public/assets/characters/strips/` (and built output via `npm run build:game`).
+- **Target Output Dir:** `public/kotoba-battle/assets/characters/strips/` *(NOTE: `games/kotoba-battle/vite.config.js` sets `publicDir: false` — write `.webp` strips directly to `public/kotoba-battle/assets/characters/strips/`, then run `npm run build:game` for JS/CSS bundle sync).*
 
 #### Rule 28 Technical Spec (Mandatory for ALL 100 Frames)
 - **Format:** `.webp`, `256×256` transparent cells, character grounded bottom-center, uniform scale matching N5 strips (`star-slime`, `nebby`).
