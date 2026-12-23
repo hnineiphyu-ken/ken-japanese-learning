@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CHAPTER_THEMES,
+  FRIENDS,
   MONSTER_TIERS,
   TRAVEL_QUOTES,
   getChapterInfo,
@@ -13,7 +14,9 @@ import {
   findOutfit,
   getLevelProgress,
   getUnlockedFriends,
+  isPlanetUnlocked,
 } from '../engine/saveStore.js';
+import { nebbyFrames } from '../stage/spriteManifest.js';
 
 function renderStars(count) {
   const filled = Math.min(3, Math.max(0, count || 0));
@@ -40,9 +43,12 @@ export default function MapScreen({
   onPlayPlanet,
   onOpenCollection,
 }) {
+  const [galaxy, setGalaxy] = useState(() =>
+    save.selectedPlanet >= 26 ? 'n4' : 'n5'
+  );
   const selectedPlanet = save.selectedPlanet;
   const selectedStars = save.planetStars[String(selectedPlanet)] ?? 0;
-  const isSelectedUnlocked = selectedPlanet <= save.unlockedPlanet;
+  const isSelectedUnlocked = isPlanetUnlocked(selectedPlanet, save);
   const { story } = getChapterInfo(selectedPlanet);
   const selectedMonster = getMonsterSpec(selectedPlanet);
   const outfit = findOutfit(save.equippedOutfit);
@@ -54,14 +60,25 @@ export default function MapScreen({
   const scrollRef = useRef(null);
   const selectedNodeRef = useRef(null);
 
-  const totalStarsEarned = useMemo(
+  const isAurora = galaxy === 'n4';
+
+  const visibleThemes = useMemo(
     () =>
-      Object.values(save.planetStars).reduce(
-        (sum, v) => sum + Math.min(3, v || 0),
-        0
+      CHAPTER_THEMES.filter((t) =>
+        isAurora ? t.chapter >= 6 : t.chapter <= 5
       ),
-    [save.planetStars]
+    [isAurora]
   );
+
+  const galaxyStarsEarned = useMemo(() => {
+    const startP = isAurora ? 26 : 1;
+    const endP = isAurora ? 50 : 25;
+    let sum = 0;
+    for (let p = startP; p <= endP; p += 1) {
+      sum += Math.min(3, save.planetStars[String(p)] ?? 0);
+    }
+    return sum;
+  }, [save.planetStars, isAurora]);
 
   const accuracy =
     save.totalCorrect + save.totalWrong > 0
@@ -69,21 +86,56 @@ export default function MapScreen({
       : 0;
 
   const travelQuote = TRAVEL_QUOTES[selectedPlanet];
-  const nebbySrc = `/kotoba-battle/assets/characters/strips/${outfit?.texturePrefix || 'nebby'}-idle-1.webp`;
+  const nebbySrc = nebbyFrames(outfit?.texturePrefix || 'nebby').idle[0];
   const selectedChapter = Math.floor((selectedPlanet - 1) / 5) + 1;
   const selectedTheme = CHAPTER_THEMES[selectedChapter - 1];
   const selectedTier = MONSTER_TIERS[selectedChapter - 1];
   const selectedChapterInfo = getChapterInfo((selectedChapter - 1) * 5 + 1);
 
-  // Keep the selected planet in view when the map opens.
+  const handleSwitchGalaxy = (nextGalaxy) => {
+    if (nextGalaxy === galaxy) return;
+    setGalaxy(nextGalaxy);
+    if (nextGalaxy === 'n4' && selectedPlanet < 26) {
+      onSelectPlanet(save.unlockedPlanetN4 ?? 26);
+    } else if (nextGalaxy === 'n5' && selectedPlanet >= 26) {
+      onSelectPlanet(save.unlockedPlanet ?? 1);
+    }
+  };
+
+  // Keep the selected planet in view when the map opens or galaxy switches.
   useEffect(() => {
     selectedNodeRef.current?.scrollIntoView({ block: 'center', behavior: 'auto' });
-    // Only on mount — selection changes come from taps already in view.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [galaxy]);
+
+  const galaxyMaxPlanet = isAurora ? 50 : 25;
+  const lessonRangeLabel =
+    selectedPlanet >= 26
+      ? `Lesson 26–${selectedPlanet}`
+      : `Lesson 1–${selectedPlanet}`;
 
   return (
-    <div className="kb-map-layout">
+    <div className={`kb-map-layout${isAurora ? ' aurora-galaxy' : ''}`}>
+      <div className="kb-galaxy-switcher" role="tablist" aria-label="Select Galaxy">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={!isAurora}
+          className={`kb-galaxy-tab n5${!isAurora ? ' active' : ''}`}
+          onClick={() => handleSwitchGalaxy('n5')}
+        >
+          ⭐ N5 Nebula · L1–25
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={isAurora}
+          className={`kb-galaxy-tab n4${isAurora ? ' active' : ''}`}
+          onClick={() => handleSwitchGalaxy('n4')}
+        >
+          🌌 N4 Aurora · L26–50
+        </button>
+      </div>
+
       <div className="kb-quest-banner" style={{ borderColor: `${selectedTheme.accent}aa` }}>
         <div className="kb-quest-avatar" aria-hidden="true">
           <img src={nebbySrc} alt="" />
@@ -93,7 +145,7 @@ export default function MapScreen({
             <span className="kb-quest-badge">
               QUEST · Ch.{selectedChapter} · {selectedTheme.planets} · {selectedTier.name}
             </span>
-            <span className="kb-quest-stars">★ {totalStarsEarned} / 75</span>
+            <span className="kb-quest-stars">★ {galaxyStarsEarned} / 75</span>
           </div>
           <p className="kb-quest-text">
             {selectedChapterInfo.story.questMy}{' '}
@@ -111,7 +163,9 @@ export default function MapScreen({
         <span className="kb-stat-chip">🎯 {accuracy}%</span>
         <span className="kb-stat-chip">🔥 Best {save.bestCombo}</span>
         <span className="kb-stat-chip">
-          {companion ? `${companion.skill.icon} ${companion.name}` : `💗 Friends ${unlockedFriendsCount}/5`}
+          {companion
+            ? `${companion.skill.icon} ${companion.name}`
+            : `💗 Friends ${unlockedFriendsCount}/${FRIENDS.length}`}
         </span>
         <span className="kb-stat-chip">
           💡 {nebbyStats.hintsPerBattle} · DMG +{nebbyStats.damageBonus}
@@ -120,7 +174,7 @@ export default function MapScreen({
       </div>
 
       <div className="kb-map-scroll" ref={scrollRef}>
-        {CHAPTER_THEMES.map((theme) => {
+        {visibleThemes.map((theme) => {
           const start = (theme.chapter - 1) * 5 + 1;
           const planets = Array.from({ length: 5 }, (_, i) => start + i);
           const tier = MONSTER_TIERS[theme.chapter - 1];
@@ -156,7 +210,7 @@ export default function MapScreen({
                 </svg>
 
                 {planets.map((pNum, idx) => {
-                  const unlocked = pNum <= save.unlockedPlanet;
+                  const unlocked = isPlanetUnlocked(pNum, save);
                   const stars = Math.min(3, save.planetStars[String(pNum)] ?? 0);
                   const isSelected = pNum === selectedPlanet;
                   const spec = getMonsterSpec(pNum);
@@ -215,7 +269,7 @@ export default function MapScreen({
             <>
               <div className="kb-action-title-row">
                 <strong>
-                  Planet {selectedPlanet} · Lesson 1–{selectedPlanet} · {selectedMonster.name}
+                  Planet {selectedPlanet} · {lessonRangeLabel} · {selectedMonster.name}
                 </strong>
                 {selectedMonster.isBoss ? (
                   <span className="kb-action-badge">👑 Boss</span>
@@ -223,7 +277,7 @@ export default function MapScreen({
               </div>
               <p className="kb-action-sub">
                 {travelQuote ||
-                  (selectedStars < 3 && selectedPlanet < 25
+                  (selectedStars < 3 && selectedPlanet < galaxyMaxPlanet
                     ? `★ ${selectedStars}/3 — ကြယ် 3 လုံးပြည့်ရင် Planet ${selectedPlanet + 1} ပွင့်မယ်`
                     : story.questMy)}
               </p>

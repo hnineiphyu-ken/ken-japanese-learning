@@ -167,9 +167,12 @@ export default function BattleScreen({
     setPickedIndex(null);
     setAnswerLocked(false);
     setLastCrit(false);
-    setRevealedReading(q.type === 'meaning' && q.promptFurigana ? q.promptFurigana : '');
+    // N4 Kanji Challenge (planet >= 26): hide furigana on Kanji prompts until answered or Hint is used.
+    const showInitialReading =
+      planet < 26 && q.type === 'meaning' && q.promptFurigana;
+    setRevealedReading(showInitialReading ? q.promptFurigana : '');
     questionStartRef.current = performance.now();
-  }, [wordPool]);
+  }, [wordPool, planet]);
 
   // Initialize / reset battle strictly once per mount or planet change
   useEffect(() => {
@@ -386,12 +389,18 @@ export default function BattleScreen({
 
     soundEngine.hint();
     setDisabledChoices((prev) => new Set([...prev, res.removedChoiceIndex]));
+    if (planet >= 26 && question.type === 'meaning' && question.promptFurigana) {
+      setRevealedReading(question.promptFurigana);
+    }
     syncHudFromEngine();
     setStatusMessage({
       tone: 'neutral',
-      text: `Hint သုံးပြီ — အဖြေမှားတစ်ခု ဖယ်လိုက်ပြီ (ကျန် ${res.hintsLeft})`,
+      text:
+        planet >= 26 && question.type === 'meaning' && question.promptFurigana
+          ? `Hint သုံးပြီ — အဖြေမှားတစ်ခု ဖယ်ပြီး ဖူရိဂါနာ ဖွင့်လိုက်ပြီ (ကျန် ${res.hintsLeft})`
+          : `Hint သုံးပြီ — အဖြေမှားတစ်ခု ဖယ်လိုက်ပြီ (ကျန် ${res.hintsLeft})`,
     });
-  }, [answerLocked, question, disabledChoices, syncHudFromEngine]);
+  }, [answerLocked, question, disabledChoices, planet, syncHudFromEngine]);
 
   const handleHeal = useCallback(() => {
     if (answerLocked) return;
@@ -729,6 +738,7 @@ export default function BattleScreen({
           result={battleOutcome.result}
           missedLines={battleOutcome.missedLines}
           onHome={onExitMap}
+          onReplay={() => onPlayPlanet(planet)}
           onPlayAgain={() => {
             const nextP =
               battleOutcome.victory && battleOutcome.result.newlyUnlockedPlanet

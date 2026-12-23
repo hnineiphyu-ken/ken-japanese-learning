@@ -1,6 +1,7 @@
 import React from 'react';
 import { getNextUnlock } from '../engine/gameConfig.js';
 import { findOutfit, getLevelProgress } from '../engine/saveStore.js';
+import { nebbyFrames } from '../stage/spriteManifest.js';
 
 export default function TopBar({
   save,
@@ -17,7 +18,7 @@ export default function TopBar({
   const { level, fraction, xpIntoLevel, xpForNextLevel } = getLevelProgress(save.xp);
   const nextUnlock = getNextUnlock(level);
   const outfit = findOutfit(save.equippedOutfit);
-  const avatarSrc = `/kotoba-battle/assets/characters/strips/${outfit?.texturePrefix || 'nebby'}-idle-1.webp`;
+  const avatarSrc = nebbyFrames(outfit?.texturePrefix || 'nebby').idle[0];
 
   return (
     <header className="kb-topbar">

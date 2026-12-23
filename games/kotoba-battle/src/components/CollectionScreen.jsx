@@ -25,7 +25,7 @@ function IdlePreview({ frames, alt, dimmed }) {
 }
 
 // v2 collection (blueprint 3A): clean 2-column card grid toggling
-// Outfits (5) and Befriended Monsters (5) with animated idle preview.
+// Outfits (6) and Befriended Monsters (10) with animated idle preview.
 export default function CollectionScreen({
   save,
   onSelectOutfit,
@@ -33,6 +33,7 @@ export default function CollectionScreen({
   onBack,
 }) {
   const [tab, setTab] = useState('outfit');
+  const unlockedOutfits = OUTFITS.filter((o) => o.isUnlocked(save.planetStars));
   const unlockedFriends = getUnlockedFriends(save.planetStars);
 
   const outfitIdle = useMemo(
@@ -68,7 +69,7 @@ export default function CollectionScreen({
             className={`kb-seg-btn ${tab === 'outfit' ? 'active' : ''}`}
             onClick={() => setTab('outfit')}
           >
-            👑 Outfit
+            👑 Outfit ({unlockedOutfits.length}/{OUTFITS.length})
           </button>
           <button
             type="button"
@@ -77,7 +78,7 @@ export default function CollectionScreen({
             className={`kb-seg-btn ${tab === 'friends' ? 'active' : ''}`}
             onClick={() => setTab('friends')}
           >
-            💗 Friends ({unlockedFriends.length}/5)
+            💗 Friends ({unlockedFriends.length}/{FRIENDS.length})
           </button>
         </div>
       </div>

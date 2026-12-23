@@ -10,6 +10,7 @@ export default function ResultModal({
   result,
   missedLines,
   onPlayAgain,
+  onReplay,
   onHome,
 }) {
   if (!result) return null;
@@ -106,16 +107,38 @@ export default function ResultModal({
           </div>
         )}
 
-        <div className="kb-result-actions">
-          <button type="button" className="kb-btn-secondary" onClick={onHome}>
-            🪐 Home
-          </button>
-          <button type="button" className="kb-btn-primary" onClick={onPlayAgain}>
-            {victory && result.newlyUnlockedPlanet
-              ? `Planet ${result.newlyUnlockedPlanet} ▶`
-              : `နောက်တစ်ပွဲ (P${planet}) ▶`}
-          </button>
-        </div>
+        {victory && result.newlyUnlockedPlanet ? (
+          <div className="kb-result-actions-stack">
+            <button type="button" className="kb-btn-primary" onClick={onPlayAgain}>
+              Planet {result.newlyUnlockedPlanet} ▶
+            </button>
+            <div className="kb-result-actions-row">
+              <button type="button" className="kb-btn-secondary" onClick={onHome}>
+                🪐 Map
+              </button>
+              <button
+                type="button"
+                className="kb-btn-secondary"
+                onClick={onReplay ?? onPlayAgain}
+              >
+                🔄 Replay (P{planet})
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="kb-result-actions">
+            <button type="button" className="kb-btn-secondary" onClick={onHome}>
+              🪐 Map
+            </button>
+            <button
+              type="button"
+              className="kb-btn-primary"
+              onClick={onReplay ?? onPlayAgain}
+            >
+              🔄 Replay (P{planet}) ▶
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

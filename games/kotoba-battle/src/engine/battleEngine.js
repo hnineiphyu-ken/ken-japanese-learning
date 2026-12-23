@@ -1,4 +1,5 @@
 import { RAW_VOCAB } from '../data/vocab.js';
+import { RAW_VOCAB_N4 } from '../data/vocabN4.js';
 import { BALANCE, getComboDamage } from './gameConfig.js';
 
 const KANJI_RE = /[\u4e00-\u9fff]/;
@@ -11,21 +12,26 @@ function normalizeMeaningText(text) {
     .trim();
 }
 
-export const ALL_WORDS = RAW_VOCAB.map(([lesson, japanese, kana, meaningMy], idx) => ({
-  id: `l${lesson}-${idx}`,
-  japanese,
-  kana,
-  meaningMy: normalizeMeaningText(meaningMy),
-  category: `lesson-${lesson}`,
-  lesson,
-  hasKanji: KANJI_RE.test(japanese),
-}));
+export const ALL_WORDS = [...RAW_VOCAB, ...RAW_VOCAB_N4].map(
+  ([lesson, japanese, kana, meaningMy], idx) => ({
+    id: `l${lesson}-${idx}`,
+    japanese,
+    kana,
+    meaningMy: normalizeMeaningText(meaningMy),
+    category: `lesson-${lesson}`,
+    lesson,
+    hasKanji: KANJI_RE.test(japanese),
+  })
+);
 
 const WORD_MAP = new Map(ALL_WORDS.map((w) => [w.id, w]));
 
 export function getWordsForPlanet(planet) {
-  const maxLesson = Math.min(25, Math.max(1, Math.floor(planet || 1)));
-  return ALL_WORDS.filter((w) => w.lesson <= maxLesson);
+  const p = Math.min(50, Math.max(1, Math.floor(planet || 1)));
+  if (p >= 26) {
+    return ALL_WORDS.filter((w) => w.lesson >= 26 && w.lesson <= p);
+  }
+  return ALL_WORDS.filter((w) => w.lesson >= 1 && w.lesson <= p);
 }
 
 export function getWordById(wordId) {

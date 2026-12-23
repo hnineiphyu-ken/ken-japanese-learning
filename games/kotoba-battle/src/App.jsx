@@ -3,6 +3,7 @@ import {
   applyCompanionSelection,
   applyOutfitSelection,
   applyPlanetSelection,
+  isPlanetUnlocked,
   loadSave,
 } from './engine/saveStore.js';
 import { soundEngine } from './engine/soundEngine.js';
@@ -14,7 +15,7 @@ import BattleScreen from './components/BattleScreen.jsx';
 export default function App() {
   const [save, setSave] = useState(() => loadSave());
   const [screen, setScreen] = useState('map'); // 'map' | 'collection' | 'battle'
-  const [battleNonce, setBattleNonce] = useState(0);
+  const [battleRunId, setBattleRunId] = useState(0);
   const [combo, setCombo] = useState(0);
   const [musicOn, setMusicOn] = useState(() => soundEngine.settings.music);
   const [sfxOn, setSfxOn] = useState(() => soundEngine.settings.sfx);
@@ -36,22 +37,28 @@ export default function App() {
   const handleSelectPlanet = useCallback((planetNum) => {
     soundEngine.unlock();
     soundEngine.tap();
-    if (planetNum <= save.unlockedPlanet) {
+    if (isPlanetUnlocked(planetNum, save)) {
       setSave(applyPlanetSelection(planetNum));
     } else {
       // Allow inspecting locked card info without changing saved selectedPlanet
       setSave((prev) => ({ ...prev, selectedPlanet: planetNum }));
     }
-  }, [save.unlockedPlanet]);
+  }, [save]);
 
   const handlePlayPlanet = useCallback((planetNum) => {
     soundEngine.unlock();
     soundEngine.tap();
-    const target = Math.min(loadSave().unlockedPlanet, Math.max(1, planetNum));
+    const latest = loadSave();
+    const clamped = Math.min(50, Math.max(1, Math.floor(planetNum || 1)));
+    const target = isPlanetUnlocked(clamped, latest)
+      ? clamped
+      : clamped >= 26
+        ? latest.unlockedPlanetN4
+        : latest.unlockedPlanet;
     const updated = applyPlanetSelection(target);
     setSave(updated);
     setCombo(0);
-    setBattleNonce((n) => n + 1);
+    setBattleRunId((n) => n + 1);
     setScreen('battle');
   }, []);
 
@@ -77,8 +84,13 @@ export default function App() {
     setScreen('map');
   }, []);
 
+  const isAurora = save.selectedPlanet >= 26;
+  const battleTitle = isAurora
+    ? `Planet ${save.selectedPlanet} · N4 L26–${save.selectedPlanet}`
+    : `Planet ${save.selectedPlanet} · Lesson 1–${save.selectedPlanet}`;
+
   return (
-    <div className={`kb-shell kb-screen-${screen}`}>
+    <div className={`kb-shell kb-screen-${screen}${isAurora ? ' aurora-galaxy' : ''}`}>
       {/* Clean nebula starfield (v2: no satellite clutter) */}
       <div className="kb-starfield" aria-hidden="true">
         <span className="kb-star s1">✦</span>
@@ -95,7 +107,7 @@ export default function App() {
         musicOn={musicOn}
         sfxOn={sfxOn}
         combo={combo}
-        battleTitle={`Planet ${save.selectedPlanet} · Lesson 1–${save.selectedPlanet}`}
+        battleTitle={battleTitle}
         onToggleMusic={handleToggleMusic}
         onToggleSfx={handleToggleSfx}
         onBack={handleExitToMap}
@@ -131,7 +143,7 @@ export default function App() {
 
         {screen === 'battle' ? (
           <BattleScreen
-            key={`${save.selectedPlanet}-${battleNonce}`}
+            key={`${save.selectedPlanet}-${battleRunId}`}
             planet={save.selectedPlanet}
             save={save}
             onSaveUpdated={setSave}

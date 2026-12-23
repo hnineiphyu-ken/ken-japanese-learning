@@ -19,10 +19,20 @@ export function getDefaultSave() {
     wordStats: {},
     planetStars: {},
     unlockedPlanet: DEV_UNLOCK_ALL ? 25 : 1,
+    unlockedPlanetN4: DEV_UNLOCK_ALL ? 50 : 26,
     selectedPlanet: 1,
     equippedOutfit: 'star-guardian',
     companionId: null,
   };
+}
+
+export function isPlanetUnlocked(planet, save) {
+  if (DEV_UNLOCK_ALL) return true;
+  const p = Math.floor(planet || 1);
+  if (p >= 26 && p <= 50) {
+    return p <= (save?.unlockedPlanetN4 ?? 26);
+  }
+  return p >= 1 && p <= (save?.unlockedPlanet ?? 1);
 }
 
 export function getLevel(xp) {
@@ -127,10 +137,21 @@ export function parseSave(rawJson) {
             25,
             Math.max(1, Math.floor(asFiniteNumber(parsed.unlockedPlanet, 1)))
           );
-      save.selectedPlanet = Math.min(
-        save.unlockedPlanet,
-        Math.max(1, Math.floor(asFiniteNumber(parsed.selectedPlanet, 1)))
-      );
+      save.unlockedPlanetN4 = DEV_UNLOCK_ALL
+        ? 50
+        : Math.min(
+            50,
+            Math.max(26, Math.floor(asFiniteNumber(parsed.unlockedPlanetN4, 26)))
+          );
+      const rawSelected = Math.floor(asFiniteNumber(parsed.selectedPlanet, 1));
+      if (rawSelected >= 26 && rawSelected <= save.unlockedPlanetN4) {
+        save.selectedPlanet = rawSelected;
+      } else {
+        save.selectedPlanet = Math.min(
+          save.unlockedPlanet,
+          Math.max(1, rawSelected)
+        );
+      }
       save.equippedOutfit = resolveEquippedOutfit(
         typeof parsed.equippedOutfit === 'string' ? parsed.equippedOutfit : null,
         save.planetStars
@@ -172,10 +193,10 @@ export function writeSave(save) {
 
 export function applyPlanetSelection(planet) {
   const save = loadSave();
-  save.selectedPlanet = Math.min(
-    save.unlockedPlanet,
-    Math.max(1, Math.floor(planet))
-  );
+  const p = Math.min(50, Math.max(1, Math.floor(planet || 1)));
+  if (isPlanetUnlocked(p, save)) {
+    save.selectedPlanet = p;
+  }
   return writeSave(save);
 }
 
@@ -236,7 +257,16 @@ export function recordBattleResult({
       (save.planetStars[key] ?? 0) + Math.min(3, Math.max(0, stars))
     );
     save.planetStars[key] = nextStars;
-    if (
+    if (planet >= 26) {
+      if (
+        planet === save.unlockedPlanetN4 &&
+        planet < 50 &&
+        nextStars >= 3
+      ) {
+        save.unlockedPlanetN4 = planet + 1;
+        newlyUnlockedPlanet = planet + 1;
+      }
+    } else if (
       planet === save.unlockedPlanet &&
       planet < 25 &&
       nextStars >= 3

@@ -29,28 +29,42 @@ export function getComboDamage(combo) {
 }
 
 export const MONSTER_TIERS = [
+  // N5 Nebula Galaxy (Chapters 1–5, Planets 1–25)
   { name: 'Dark Hoshi', sprite: 'star-slime', beamX: 359, beamY: 431 },
   { name: 'Dark Sui', sprite: 'comet-imp', beamX: 359, beamY: 418 },
   { name: 'Dark Mori', sprite: 'void-bat', beamX: 369, beamY: 424 },
   { name: 'Dark Iwa', sprite: 'meteor-golem', beamX: 380, beamY: 412 },
   { name: 'Dark Ryuu', sprite: 'nebula-dragon', beamX: 393, beamY: 424 },
+  // N4 Aurora Galaxy (Chapters 6–10, Planets 26–50)
+  { name: 'Dark Kaze', sprite: 'kaze', beamX: 362, beamY: 422 },
+  { name: 'Dark Ame', sprite: 'ame', beamX: 364, beamY: 422 },
+  { name: 'Dark Kage', sprite: 'kage', beamX: 370, beamY: 420 },
+  { name: 'Dark Tetsu', sprite: 'tetsu', beamX: 380, beamY: 414 },
+  { name: 'Dark Tsuki', sprite: 'tsuki', beamX: 390, beamY: 420 },
 ];
 
 export function getMonsterSpec(planet) {
-  const p = Math.min(25, Math.max(1, Math.floor(planet || 1)));
+  const p = Math.min(50, Math.max(1, Math.floor(planet || 1)));
   const tier = MONSTER_TIERS[Math.floor((p - 1) / 5)];
   const isBoss = p % 5 === 0;
+  const isN4 = p >= 26;
   const idx = p - 1;
+  const galaxyIdx = isN4 ? p - 26 : idx;
   return {
     planet: p,
     chapter: Math.floor(idx / 5) + 1,
+    galaxy: isN4 ? 'n4' : 'n5',
     name: tier.name,
     sprite: tier.sprite,
     beamX: tier.beamX,
     beamY: tier.beamY,
-    maxHp: Math.round(BALANCE.normalEnemyMaxHp + idx * 4 + (isBoss ? 25 : 0)),
-    shieldLayers: isBoss || p >= 11 ? 3 : BALANCE.enemyShieldLayers,
-    damage: BALANCE.enemyDamage + Math.floor(idx / 4) + (isBoss ? 2 : 0),
+    maxHp: isN4
+      ? Math.round(65 + galaxyIdx * 4 + (isBoss ? 30 : 0))
+      : Math.round(BALANCE.normalEnemyMaxHp + idx * 4 + (isBoss ? 25 : 0)),
+    shieldLayers: isBoss || galaxyIdx >= 10 ? 3 : BALANCE.enemyShieldLayers,
+    damage: isN4
+      ? BALANCE.enemyDamage + 1 + Math.floor(galaxyIdx / 4) + (isBoss ? 2 : 0)
+      : BALANCE.enemyDamage + Math.floor(idx / 4) + (isBoss ? 2 : 0),
     isBoss,
   };
 }
@@ -129,6 +143,15 @@ export const OUTFITS = [
     unlockPlanet: 25,
     texturePrefix: 'nebby-nebula-dragon',
     isUnlocked: hasStar(25),
+  },
+  {
+    id: 'aurora-sage',
+    name: 'Aurora Sage',
+    icon: '🌌',
+    conditionMy: 'N4 Planet 50 Boss Tsuki ကို နိုင်ရင် ပွင့်မယ်',
+    unlockPlanet: 50,
+    texturePrefix: 'nebby-aurora-sage',
+    isUnlocked: hasStar(50),
   },
 ];
 
@@ -222,6 +245,86 @@ export const FRIENDS = [
     },
     isUnlocked: hasStar(25),
   },
+  {
+    id: 'kaze',
+    name: 'Kaze',
+    sprite: 'kaze',
+    bossPlanet: 30,
+    accent: '#2dd4bf',
+    skill: {
+      shieldBlocks: 1,
+      damageBonus: 2,
+      hintBonus: 0,
+      hpBonus: 0,
+      icon: '🍃',
+      labelMy: 'Shield ၁ + Damage +2',
+    },
+    isUnlocked: hasStar(30),
+  },
+  {
+    id: 'ame',
+    name: 'Ame',
+    sprite: 'ame',
+    bossPlanet: 35,
+    accent: '#38bdf8',
+    skill: {
+      shieldBlocks: 1,
+      damageBonus: 0,
+      hintBonus: 0,
+      hpBonus: 15,
+      icon: '💧',
+      labelMy: 'Shield ၁ + HP +15',
+    },
+    isUnlocked: hasStar(35),
+  },
+  {
+    id: 'kage',
+    name: 'Kage',
+    sprite: 'kage',
+    bossPlanet: 40,
+    accent: '#818cf8',
+    skill: {
+      shieldBlocks: 1,
+      damageBonus: 1,
+      hintBonus: 1,
+      hpBonus: 0,
+      icon: '🦊',
+      labelMy: 'Shield ၁ + Damage +1 + Hint +1',
+    },
+    isUnlocked: hasStar(40),
+  },
+  {
+    id: 'tetsu',
+    name: 'Tetsu',
+    sprite: 'tetsu',
+    bossPlanet: 45,
+    accent: '#fbbf24',
+    skill: {
+      shieldBlocks: 2,
+      damageBonus: 0,
+      hintBonus: 0,
+      hpBonus: 15,
+      icon: '⚙️',
+      labelMy: 'Shield ၂ + HP +15',
+    },
+    isUnlocked: hasStar(45),
+  },
+  {
+    id: 'tsuki',
+    name: 'Tsuki',
+    sprite: 'tsuki',
+    bossPlanet: 50,
+    accent: '#34d399',
+    skill: {
+      shieldBlocks: 2,
+      damageBonus: 3,
+      hintBonus: 1,
+      hpBonus: 10,
+      icon: '🌙',
+      labelMy: 'Shield ၂ + Damage +3 + Hint +1 + HP +10',
+    },
+    isUnlocked: hasStar(50),
+  },
 ];
 
 export const CHAPTER_THEMES = [
@@ -271,6 +374,7 @@ export const CHAPTER_THEMES = [
   },
   {
     chapter: 5,
+    galaxy: 'n5',
     title: 'Chapter 5 · Ryuu Crown',
     planets: 'Planet 21–25',
     highlight: '#fae8ff',
@@ -279,6 +383,66 @@ export const CHAPTER_THEMES = [
     dark: '#581c87',
     accent: '#f6c453',
     glow: 0xc084fc,
+  },
+  {
+    chapter: 6,
+    galaxy: 'n4',
+    title: 'Chapter 6 · Kaze Gale',
+    planets: 'Planet 26–30',
+    highlight: '#ccfbf1',
+    light: '#5eead4',
+    base: '#14b8a6',
+    dark: '#115e59',
+    accent: '#2dd4bf',
+    glow: 0x14b8a6,
+  },
+  {
+    chapter: 7,
+    galaxy: 'n4',
+    title: 'Chapter 7 · Ame Mist',
+    planets: 'Planet 31–35',
+    highlight: '#e0f2fe',
+    light: '#7dd3fc',
+    base: '#0284c7',
+    dark: '#0c4a6e',
+    accent: '#38bdf8',
+    glow: 0x38bdf8,
+  },
+  {
+    chapter: 8,
+    galaxy: 'n4',
+    title: 'Chapter 8 · Kage Eclipse',
+    planets: 'Planet 36–40',
+    highlight: '#e0e7ff',
+    light: '#a5b4fc',
+    base: '#4f46e5',
+    dark: '#312e81',
+    accent: '#818cf8',
+    glow: 0x6366f1,
+  },
+  {
+    chapter: 9,
+    galaxy: 'n4',
+    title: 'Chapter 9 · Tetsu Citadel',
+    planets: 'Planet 41–45',
+    highlight: '#fef3c7',
+    light: '#fcd34d',
+    base: '#d97706',
+    dark: '#78350f',
+    accent: '#fbbf24',
+    glow: 0xf59e0b,
+  },
+  {
+    chapter: 10,
+    galaxy: 'n4',
+    title: 'Chapter 10 · Tsuki Sanctuary',
+    planets: 'Planet 46–50',
+    highlight: '#d1fae5',
+    light: '#6ee7b7',
+    base: '#10b981',
+    dark: '#064e3b',
+    accent: '#f6c453',
+    glow: 0x10b981,
   },
 ];
 
@@ -313,6 +477,36 @@ export const CHAPTER_STORIES = [
     bubbleBossMy: 'နောက်ဆုံးစကားလုံး… ပြန်လိုချင်လား?',
     jp: { word: '星', kana: 'ほし' },
   },
+  {
+    questMy: 'Aurora လေပြင်းထဲ လွင့်နေတဲ့ N4 စကားလုံးတွေ Kaze ဆီက ပြန်စုပါ',
+    bubbleNormalMy: 'လေထဲမှာ စကားလုံးတွေ လွင့်ကုန်ပြီ!',
+    bubbleBossMy: 'ငါ့လေပြင်းကို ကျော်နိုင်မလား!',
+    jp: { word: '風', kana: 'かぜ' },
+  },
+  {
+    questMy: 'မိုးမြူထဲ ပျောက်နေတဲ့ စကားလုံးတွေ Ame နဲ့အတူ ပြန်ရှာပါ',
+    bubbleNormalMy: 'မိုးရေထဲမှာ စာလုံးတွေ ဝါးနေတယ်…',
+    bubbleBossMy: 'ဒီမိုးမြူထဲက မထွက်နိုင်ဘူး!',
+    jp: { word: '雨', kana: 'あめ' },
+  },
+  {
+    questMy: 'အရိပ်ထဲက Kanji တွေကို ဖတ်ပြီး Kage ရဲ့ နှလုံးသားကို ဖွင့်ပါ',
+    bubbleNormalMy: 'အရိပ်ထဲမှာ ဘယ်သူလဲ…',
+    bubbleBossMy: 'ငါ့အရိပ်ကို ဖတ်နိုင်မယ် ထင်လား?',
+    jp: { word: '影', kana: 'かげ' },
+  },
+  {
+    questMy: 'သံခံတပ်ထဲက Tetsu ရဲ့ နာရီစက်ကို N4 စကားလုံးနဲ့ ပြန်လည်ပတ်စေပါ',
+    bubbleNormalMy: 'စက်သွားတွေ ရပ်နေတယ်…',
+    bubbleBossMy: 'ငါ့သံချပ်ကာကို မဖောက်နိုင်ဘူး!',
+    jp: { word: '鉄', kana: 'てつ' },
+  },
+  {
+    questMy: 'Aurora နယ်မြေရဲ့ လမင်း Tsuki ဆီက N4 ဉာဏ်ပညာကို ရယူပါ',
+    bubbleNormalMy: 'လရောင်အောက်မှာ စမ်းသပ်ကြမယ်',
+    bubbleBossMy: 'N4 ခရီးရဲ့ နောက်ဆုံးစမ်းသပ်မှု… အဆင်သင့်ပဲလား?',
+    jp: { word: '月', kana: 'つき' },
+  },
 ];
 
 export const TRAVEL_QUOTES = {
@@ -324,13 +518,21 @@ export const TRAVEL_QUOTES = {
   11: 'Nebby: အမှောင်ထဲမှာ တောင်ပံအသံ ကြားတယ်… Mori ပဲ။',
   16: 'Nebby: မြေကြီး တုန်နေတယ်… Iwa နိုးလာပြီ။',
   21: 'Nebby: နောက်ဆုံး chapter! Ryuu ဆီ သွားကြမယ်။',
+  26: 'Nebby: 🌌 N4 Aurora Galaxy ကို ရောက်ပြီ! Kanji တွေကို ဖူရိဂါနာမပါဘဲ စမ်းဖတ်ကြမယ်။',
+  30: 'Nebby: လေပြင်း Kaze Boss ရောက်ပြီ! သတိထားပြီး ဖြေကြမယ်။',
+  31: 'Nebby: မိုးမြူတွေ ကျလာပြီ… Ame ရဲ့ နယ်မြေကို ရောက်ပြီ။',
+  36: 'Nebby: အရိပ်မြေခွေး Kage ရဲ့ အသံ ကြားရတယ်… Kanji ကို သေချာကြည့်နော်။',
+  41: 'Nebby: သံခံတပ် Tetsu Citadel! စကားလုံးအားနဲ့ ဖွင့်ကြမယ်။',
+  46: 'Nebby: Aurora ရဲ့ နောက်ဆုံးနယ်မြေ! လမင်း Tsuki ဆီ သွားကြမယ်။',
+  50: 'Nebby: 🌙 N4 Final Boss Tsuki! နိုင်ရင် Aurora Sage ဝတ်စုံ ပွင့်မယ်!',
 };
 
 export function getChapterInfo(planet) {
-  const p = Math.min(25, Math.max(1, Math.floor(planet || 1)));
+  const p = Math.min(50, Math.max(1, Math.floor(planet || 1)));
   const chapterIdx = Math.floor((p - 1) / 5);
   return {
     chapter: chapterIdx + 1,
+    galaxy: p >= 26 ? 'n4' : 'n5',
     theme: CHAPTER_THEMES[chapterIdx],
     story: CHAPTER_STORIES[chapterIdx],
     isBoss: p % 5 === 0,
