@@ -136,3 +136,20 @@ Hoshi/Sui/Iwa/Ryuu idle refs. build:game 0 errors; sw stays v47.
   left readable in all 10, 256 cells baseline y=244, ~205px scale,
   zero green fringe, zero clipping. build:game 0 errors; sw v47
   unchanged. Awaiting Master/Yuki review, not merged.
+
+## Final polish pass (2026-12-23, Gojo — ownership from Zoro per Ken)
+Per from_master.md directive (Yuki audit PASS 9.6/10, 160/160 frames):
+1. TopBar.jsx:20 avatarSrc + MapScreen.jsx:72 nebbySrc now point to
+   `/kotoba-battle/assets/characters/strips/${prefix}-idle-1.webp`
+   (was old `-front.webp`); verified all 5 outfit idle-1 files exist,
+   zero `-front.webp` references remain in game src.
+2. sw.js cache bumped kotoba-battle-v47 → v48.
+3. Builds: `npm run build:game` 0 errors (game-BWHoUF7k.js 263.07 kB,
+   gzip 82.23 kB; stale game-Bs2D1Sik.js removed); root `npm run build`
+   0 errors (built in 4.58s). Hashed bundles synced in
+   public/kotoba-battle/.
+- Polish commit: `98d5c18` fix(kotoba-battle): final polish — strip
+  idle avatars in TopBar/Map, SW cache v48 (on top of b00b8df).
+- Not self-merged to main. Ready for Kei/Hachiware merge review.
+  Note: `.agent/comms/to_master.md` is tracked on this branch only;
+  `.agent/` is untracked on main — handle at merge.
