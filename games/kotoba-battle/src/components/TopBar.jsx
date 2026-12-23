@@ -17,7 +17,7 @@ export default function TopBar({
   const { level, fraction, xpIntoLevel, xpForNextLevel } = getLevelProgress(save.xp);
   const nextUnlock = getNextUnlock(level);
   const outfit = findOutfit(save.equippedOutfit);
-  const avatarSrc = `/kotoba-battle/assets/characters/${outfit?.texturePrefix || 'nebby'}-front.webp`;
+  const avatarSrc = `/kotoba-battle/assets/characters/strips/${outfit?.texturePrefix || 'nebby'}-idle-1.webp`;
 
   return (
     <header className="kb-topbar">

@@ -19,7 +19,7 @@ import {
 // starburst transform, shield ring) are engine-rendered CSS overlays,
 // never baked into sprites (blueprint 2A / Rule 28).
 
-const ACTION_FPS = { idle: 2.4, attack: 9, hurt: 6, happy: 3, victory: 4, defeat: 1 };
+const ACTION_FPS = { idle: 2.4, attack: 9, hurt: 6, happy: 3, victory: 4, defeat: 2.5 };
 
 function useFrameCycle(frames, fps, loop = true) {
   const [idx, setIdx] = useState(0);
@@ -47,7 +47,13 @@ function useFrameCycle(frames, fps, loop = true) {
 
 function Actor({ frames, action, className, flash = false, lunge = false, shake = false }) {
   const seq = frames[action] ?? frames.idle;
-  const src = useFrameCycle(seq, ACTION_FPS[action] ?? 2.4, action !== 'attack');
+  // Attack and defeat play once and hold the last frame (defeat
+  // stagger -> sit -> dizzy settle must not loop back to stagger).
+  const src = useFrameCycle(
+    seq,
+    ACTION_FPS[action] ?? 2.4,
+    action !== 'attack' && action !== 'defeat'
+  );
   return (
     <div
       className={`kb-actor ${className}${flash ? ' flash' : ''}${lunge ? ' lunge' : ''}${
