@@ -69,7 +69,7 @@ export default function MapScreen({
       : 0;
 
   const travelQuote = TRAVEL_QUOTES[selectedPlanet];
-  const nebbySrc = `/kotoba-battle/assets/characters/${outfit?.texturePrefix || 'nebby'}-front.webp`;
+  const nebbySrc = `/kotoba-battle/assets/characters/strips/${outfit?.texturePrefix || 'nebby'}-idle-1.webp`;
   const selectedChapter = Math.floor((selectedPlanet - 1) / 5) + 1;
   const selectedTheme = CHAPTER_THEMES[selectedChapter - 1];
   const selectedTier = MONSTER_TIERS[selectedChapter - 1];
