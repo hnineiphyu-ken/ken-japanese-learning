@@ -2128,7 +2128,7 @@ button:disabled {
 .kb-dojo-empty-icon { font-size: 52px; margin-bottom: 10px; }
 .kb-dojo-exit { margin-top: auto; width: 100%; flex: 0 0 auto; }
 .kb-dojo-nebby-row { display: flex; align-items: center; gap: 6px; min-height: 88px; }
-.kb-dojo-nebby { width: 96px; height: 96px; margin: -6px -8px; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+.kb-dojo-nebby { width: 124px; height: 108px; margin: -12px -14px; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
 .kb-dojo-speech {
   position: relative; flex: 1; padding: 10px 14px; border-radius: 16px;
   background: var(--kb-panel-strong); border: 1px solid rgba(255,255,255,.14);

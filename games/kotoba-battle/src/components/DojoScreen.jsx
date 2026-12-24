@@ -6,11 +6,21 @@ import {
   getWordById,
   getWordsForPlanet,
 } from '../engine/battleEngine.js';
-import { findOutfit, getWeakWordIds, recordMistakeAnswer } from '../engine/saveStore.js';
-import { nebbyFrames } from '../stage/spriteManifest.js';
+import { getWeakWordIds, recordMistakeAnswer } from '../engine/saveStore.js';
 import { soundEngine } from '../engine/soundEngine.js';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+// Nebby Dojo Gi animation (hood-off lock, Ken-approved 2026-12-24):
+// training idle / victory cheer / encouraging fist-pump.
+const DOJO_STRIP = '/kotoba-battle/assets/characters/strips';
+const dojoFrames = (name, count) =>
+  Array.from({ length: count }, (_, i) => `${DOJO_STRIP}/nebby-dojo-${name}-${i + 1}.webp`);
+const DOJO_FRAMES = {
+  idle: dojoFrames('idle', 4),
+  happy: dojoFrames('cheer', 3),
+  hurt: dojoFrames('encourage', 2),
+};
 
 function buildDojoQuestion(wordId, wordStats) {
   const word = getWordById(wordId);
@@ -52,13 +62,7 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
   const total = initialQueueRef.current.length;
   const currentEntry = question ? save.mistakes?.[question.wordId] : null;
   const masteryHits = currentEntry?.masteryHits ?? 0;
-  const outfit = findOutfit(save.equippedOutfit);
-  const nebby = useMemo(
-    () => nebbyFrames(outfit?.texturePrefix || 'nebby'),
-    [outfit?.texturePrefix]
-  );
-  const moodFrames =
-    mood === 'happy' ? nebby.victory : mood === 'hurt' ? nebby.hurt : nebby.idle;
+  const moodFrames = DOJO_FRAMES[mood] || DOJO_FRAMES.idle;
   useEffect(() => {
     setFrameIdx(0);
     const id = window.setInterval(
