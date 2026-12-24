@@ -10,6 +10,7 @@ import {
 } from '../engine/saveStore.js';
 import { soundEngine } from '../engine/soundEngine.js';
 import SpriteStage from '../stage/SpriteStage.jsx';
+import AudioReplayButton from './AudioReplayButton.jsx';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 const HITS_PER_MONSTER = 5; // 5 correct hits defeat a monster -> next tier
@@ -156,8 +157,10 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
         onComboChange?.(nextStreak);
         soundEngine.setCombo(nextStreak);
         if (nextStreak === BALANCE.feverStreak) soundEngine.feverIgnite();
+        else if (isFever) soundEngine.feverChime(nextStreak);
         else if (crit) soundEngine.crit();
-        else soundEngine.beam();
+        else soundEngine.correct(nextStreak);
+        soundEngine.beam();
 
         stageRef.current?.playNebbyAttack({
           damage: gained,
@@ -362,6 +365,7 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
               <span className="kb-q-type-pill">{question.typeLabelMy}</span>
               <span className="kb-q-type-pill">Lesson {question.word.lesson}</span>
               {fever ? <span className="kb-fever-pill">🔥 FEVER x{streak}</span> : null}
+              <AudioReplayButton question={question} locked={locked} />
             </div>
             <div className="kb-q-body">
               {question.type === 'meaning' && question.promptFurigana ? (

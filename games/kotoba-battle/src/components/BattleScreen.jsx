@@ -22,25 +22,9 @@ import {
 import { soundEngine } from '../engine/soundEngine.js';
 import SpriteStage from '../stage/SpriteStage.jsx';
 import ResultModal from './ResultModal.jsx';
+import AudioReplayButton from './AudioReplayButton.jsx';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
-
-function speakJapanese(text) {
-  try {
-    if (!window.speechSynthesis || !text) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'ja-JP';
-    utter.rate = 0.85;
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
-    if (voice) utter.voice = voice;
-    window.speechSynthesis.speak(utter);
-  } catch {
-    // TTS is a bonus; never break the battle for it.
-  }
-}
 
 // v2 battle screen (blueprint 1A + 3A): mobile-first portrait column,
 // 5 zones — stage, status line, word card + speed bar, 2x2 answer
@@ -285,6 +269,7 @@ export default function BattleScreen({
 
       if (isCorrect) {
         if (outcome.feverIgnited) soundEngine.feverIgnite();
+        else if (outcome.combo >= 3) soundEngine.feverChime(outcome.combo);
         else if (outcome.crit) soundEngine.crit();
         else soundEngine.correct(outcome.combo);
         soundEngine.beam();
@@ -525,15 +510,7 @@ export default function BattleScreen({
             <div className="kb-q-head">
               <span className="kb-q-type-pill">{question.typeLabelMy}</span>
               {fever ? <span className="kb-fever-pill">🔥 FEVER x{hud.combo}</span> : null}
-              <button
-                type="button"
-                className="kb-audio-btn"
-                aria-label="Listen to the word"
-                title="အသံနားထောင်မယ်"
-                onClick={() => speakJapanese(question.word.kana || question.word.japanese)}
-              >
-                🔊
-              </button>
+              <AudioReplayButton question={question} locked={answerLocked} />
             </div>
 
             <div className="kb-q-body">

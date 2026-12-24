@@ -8,6 +8,7 @@ import {
 } from '../engine/battleEngine.js';
 import { getWeakWordIds, recordMistakeAnswer } from '../engine/saveStore.js';
 import { soundEngine } from '../engine/soundEngine.js';
+import AudioReplayButton from './AudioReplayButton.jsx';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -175,6 +176,7 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
               <span className="kb-dojo-mastery" aria-label={`Mastery ${masteryHits} of 2`}>
                 {masteryHits >= 1 ? '●' : '○'}○ Lesson {question.word.lesson}
               </span>
+              <AudioReplayButton question={question} locked={locked} />
             </div>
             <div className="kb-q-body">
               {question.promptFurigana && question.type === 'meaning' ? (

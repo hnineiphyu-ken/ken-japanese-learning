@@ -1043,8 +1043,14 @@ button:disabled {
   animation: kb-fever-pulse 0.7s ease-in-out infinite alternate;
 }
 
+.kb-audio-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .kb-audio-btn {
   margin-left: auto;
+  cursor: pointer;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -1582,6 +1588,34 @@ button:disabled {
   0% { opacity: 0; transform: scale(0.65); }
   40% { opacity: 1; }
   100% { opacity: 0; transform: scale(1.35); }
+}
+
+/* K3: CRIT/FEVER impact burst — one crisp ring at the enemy slot,
+   0.38s forwards, removed by JS so bursts never stack or ghost. */
+.kb-impact-burst {
+  position: absolute;
+  right: 8%;
+  top: 34%;
+  width: 120px;
+  height: 120px;
+  margin: -60px -10px 0 0;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: kb-impact-burst 0.38s ease-out forwards;
+}
+.kb-impact-burst.crit {
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(245,183,59,0.75) 38%, transparent 68%);
+  box-shadow: 0 0 0 3px rgba(245, 183, 59, 0.55);
+}
+.kb-impact-burst.fever {
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(244,114,182,0.7) 40%, transparent 68%);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.5);
+}
+@keyframes kb-impact-burst {
+  0% { opacity: 0; transform: scale(0.35); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.45); }
 }
 
 /* ---------- Result modal ---------- */
