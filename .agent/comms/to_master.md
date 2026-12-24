@@ -13,3 +13,9 @@
 - Branch `muse/zoro-kotoba-n4-art` from `origin/main` (`63e5ef5`). Batch 1: Kaze (Wind Fox, Ken-approved v2 concept) + Ame (Rain Spirit) Standard 17 each = 34 `.webp` frames in `public/kotoba-battle/assets/characters/strips/` (`kaze-*`, `ame-*`), 256x256 bottom-center, facing LEFT, hurt recoil back-right.
 - QA: dark `#0E1329` contact sheet `n4-batch1-strips-qa-2026-12-24.png` (Ken files), viewed — identity/facing/scale ok, no clipping. Flag: Kaze tails carry aurora-purple tint from generation (reads intentional, not fringe); idle bob subtle.
 - Builds: `npm run build:game` + root `npm run build` 0 errors. `N4_ART_READY` still `false` (flip in Batch 3). Paused after Batch 1 for Ken pre-check before Batch 2 (Kage + Tetsu).
+
+## N4 Aurora Art — Batch 2 (Zoro, 2026-12-24)
+- Batch 2: Kage (Shadow Cat — not fox, Kaze is fox) + Tetsu (Clockwork Knight) Standard 17 each = 34 `.webp` frames (`kage-*`, `tetsu-*`) in `public/kotoba-battle/assets/characters/strips/`, 256x256 bottom-center, facing LEFT, hurt recoil back-right. Ken-approved concepts 2026-12-24.
+- Strip fixes applied: Tetsu clock shield ~45% of height (body not tiny), gear crest attached (except victory frames, flag below), Kage idle standardized crouch.
+- QA: dark `#0E1329` sheet `n4-batch2-strips-qa-2026-12-24.png` (Ken files), viewed — identity/facing/scale ok, no clipping/fringe. Flags: Kage attack frames slightly smaller-bodied (width-driven, like Kaze); Tetsu victory 1-3 gear crest missing (plume+key only); Tetsu shield arm side switches idle(right) vs attack/victory/happy(left), gaze always left.
+- Builds: `npm run build:game` + root `npm run build` 0 errors. `N4_ART_READY` still `false` (flip in Batch 3). Paused after Batch 2 for Ken pre-check before Batch 3 (Tsuki + Nebby Aurora Sage).
