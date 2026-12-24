@@ -2167,6 +2167,9 @@ button:disabled {
   font-size: 14px; font-weight: 800;
 }
 .kb-endless-hearts { letter-spacing: 1px; }
+.kb-endless-shield { font-size: 13px; font-weight: 800; }
+.kb-endless-shield.ready { color: #7dd3fc; }
+.kb-endless-shield.used { color: var(--kb-muted); opacity: 0.65; text-decoration: line-through; }
 .kb-endless-score { color: var(--kb-gold-bright); }
 .kb-endless-streak { color: #fda4af; }
 .kb-endless-best { margin-left: auto; color: var(--kb-muted); font-size: 13px; }

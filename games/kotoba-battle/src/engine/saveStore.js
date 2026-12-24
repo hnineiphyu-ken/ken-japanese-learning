@@ -373,7 +373,15 @@ export function recordMistakeAnswer(wordId, isCorrect) {
 }
 
 // ---- K2 Endless Nebula -------------------------------------------------
-export function recordEndlessResult({ score, streak }) {
+// Modest XP so Endless feeds progression without out-farming planets:
+// 2 XP per correct + 5 XP per monster defeated, capped at 80/run.
+export function calcEndlessXp({ correctCount, wins }) {
+  const correct = Math.max(0, Math.floor(correctCount || 0));
+  const defeated = Math.max(0, Math.floor(wins || 0));
+  return Math.min(80, correct * 2 + defeated * 5);
+}
+
+export function recordEndlessResult({ score, streak, correctCount, wins }) {
   const save = loadSave();
   const finalScore = Math.max(0, Math.floor(score || 0));
   const finalStreak = Math.max(0, Math.floor(streak || 0));
@@ -381,6 +389,17 @@ export function recordEndlessResult({ score, streak }) {
   const isNewBestStreak = finalStreak > (save.bestEndlessStreak || 0);
   save.bestEndlessScore = Math.max(save.bestEndlessScore || 0, finalScore);
   save.bestEndlessStreak = Math.max(save.bestEndlessStreak || 0, finalStreak);
+  const prevLevel = getLevel(save.xp);
+  const xpGained = calcEndlessXp({ correctCount, wins });
+  save.xp = (save.xp || 0) + xpGained;
+  const level = getLevel(save.xp);
   writeSave(save);
-  return { save, isNewBestScore, isNewBestStreak };
+  return {
+    save,
+    isNewBestScore,
+    isNewBestStreak,
+    xpGained,
+    level,
+    leveledUp: level > prevLevel,
+  };
 }

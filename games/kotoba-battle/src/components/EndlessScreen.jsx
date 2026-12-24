@@ -4,6 +4,7 @@ import { BALANCE, MONSTER_TIERS } from '../engine/gameConfig.js';
 import {
   findFriend,
   findOutfit,
+  calcEndlessXp,
   recordEndlessResult,
   recordMistakeAnswer,
 } from '../engine/saveStore.js';
@@ -39,7 +40,11 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
   const [bestStreakRun, setBestStreakRun] = useState(testGameOver ? 7 : 0);
   const [wins, setWins] = useState(testGameOver ? 2 : 0); // monsters defeated
   const [monsterHp, setMonsterHp] = useState(HITS_PER_MONSTER);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [correctCount, setCorrectCount] = useState(testGameOver ? 12 : 0);
+  const [xpGained, setXpGained] = useState(null);
+  const [leveledUp, setLeveledUp] = useState(false);
+  // Companion friend-shield: blocks the first heart loss each run.
+  const [shieldLeft, setShieldLeft] = useState(companion ? 1 : 0);
   const [gameOver, setGameOver] = useState(testGameOver);
   const [newBest, setNewBest] = useState(false);
   const [question, setQuestion] = useState(null);
@@ -100,13 +105,17 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
   }, []);
 
   const finishRun = useCallback(
-    (finalScore, finalBestStreak) => {
+    (finalScore, finalBestStreak, finalCorrect, finalWins) => {
       if (savedRef.current) return;
       savedRef.current = true;
       const result = recordEndlessResult({
         score: finalScore,
         streak: finalBestStreak,
+        correctCount: finalCorrect,
+        wins: finalWins,
       });
+      setXpGained(result.xpGained);
+      setLeveledUp(result.leveledUp);
       setNewBest(result.isNewBestScore || result.isNewBestStreak);
       onSaveUpdated?.(result.save);
       soundEngine.defeat();
@@ -183,8 +192,11 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
         return;
       }
 
-      // Wrong: lose a heart, streak resets, monster counterattacks.
-      const nextHearts = hearts - 1;
+      // Wrong: companion shield blocks the first heart loss per run;
+      // otherwise lose a heart. Streak resets either way.
+      const shieldBlocked = shieldLeft > 0;
+      if (shieldBlocked) setShieldLeft(0);
+      const nextHearts = shieldBlocked ? hearts : hearts - 1;
       setHearts(nextHearts);
       setStreak(0);
       onComboChange?.(0);
@@ -193,16 +205,18 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
       stageRef.current?.playEnemyAttack({
         damage: 1,
         phase: nextHearts <= 0 ? 'defeat' : 'feedback',
-        friendShieldBlocked: false,
+        friendShieldBlocked: shieldBlocked,
       });
       setStatus({
-        tone: 'bad',
-        text: `💔 မှားတယ် — ${formatWordPair(question.word)} = ${question.word.meaningMy} (Dojo queue ထဲ ဝင်သွားပြီ)`,
+        tone: shieldBlocked ? 'ok' : 'bad',
+        text: shieldBlocked
+          ? `🛡 ${companion?.name ?? 'Friend'} Shield ကာပေးလိုက်ပြီ! အသက်မလျော့ဘူး · ${formatWordPair(question.word)} = ${question.word.meaningMy}`
+          : `💔 မှားတယ် — ${formatWordPair(question.word)} = ${question.word.meaningMy} (Dojo queue ထဲ ဝင်သွားပြီ)`,
       });
       if (nextHearts <= 0) {
         queueTimer(() => {
           setGameOver(true);
-          finishRun(score, bestStreakRun);
+          finishRun(score, bestStreakRun, correctCount, wins);
         }, 1150);
       } else {
         queueTimer(loadQuestion, 1150);
@@ -210,7 +224,7 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
     },
     [
       locked, gameOver, question, streak, score, bestStreakRun, monsterHp,
-      wins, hearts, tier, tierIndex, loadQuestion, queueTimer, finishRun,
+      wins, hearts, shieldLeft, companion, correctCount, tier, tierIndex, loadQuestion, queueTimer, finishRun,
       onSaveUpdated, onComboChange,
     ]
   );
@@ -227,12 +241,15 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
     setWins(0);
     setMonsterHp(HITS_PER_MONSTER);
     setCorrectCount(0);
+    setXpGained(null);
+    setLeveledUp(false);
+    setShieldLeft(companion ? 1 : 0);
     setGameOver(false);
     setNewBest(false);
     setStatus({ tone: 'neutral', text: '🌌 Endless Nebula — အသက် ၃ လုံး၊ မှားရင် ၁ လုံး လျော့မယ်!' });
     onComboChange?.(0);
     loadQuestion();
-  }, [loadQuestion, onComboChange]);
+  }, [loadQuestion, onComboChange, companion]);
 
   const bestScore = Math.max(save.bestEndlessScore ?? 0, gameOver ? score : 0);
   const bestStreak = Math.max(save.bestEndlessStreak ?? 0, bestStreakRun);
@@ -244,6 +261,14 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
           {'❤️'.repeat(Math.max(0, hearts))}
           {'🖤'.repeat(Math.max(0, 3 - hearts))}
         </span>
+        {companion ? (
+          <span
+            className={`kb-endless-shield${shieldLeft > 0 ? ' ready' : ' used'}`}
+            aria-label={shieldLeft > 0 ? 'Friend shield ready' : 'Friend shield used'}
+          >
+            🛡 {shieldLeft > 0 ? 'Shield' : 'Shield ✕'}
+          </span>
+        ) : null}
         <span className="kb-endless-score">⭐ {score}</span>
         <span className="kb-endless-streak">
           {fever ? '🔥' : '✨'} Streak {streak}
@@ -293,7 +318,7 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
             enemySprite={tier.sprite}
             isBoss={tierIndex === MONSTER_TIERS.length - 1}
             shieldLayers={0}
-            friendShieldLeft={0}
+            friendShieldLeft={shieldLeft}
             enemyDevil
             fever={fever}
           />
@@ -313,6 +338,13 @@ export default function EndlessScreen({ save, onSaveUpdated, onExitMap, onComboC
             <span>🏆 Best <strong>{bestScore}</strong></span>
             <span>🔥 Best Streak <strong>{bestStreak}</strong></span>
             <span>👿 နိုင်ပြီး <strong>{wins}</strong></span>
+            <span>
+              ✨ XP{' '}
+              <strong>
+                +{xpGained ?? calcEndlessXp({ correctCount, wins })}
+              </strong>
+              {leveledUp ? ' · 🎉 Level Up!' : ''}
+            </span>
           </div>
           <div className="kb-endless-actions">
             <button type="button" className="kb-play-pill" onClick={handleRetry}>
