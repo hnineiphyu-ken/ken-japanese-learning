@@ -18,7 +18,8 @@ export default function TopBar({
   const { level, fraction, xpIntoLevel, xpForNextLevel } = getLevelProgress(save.xp);
   const nextUnlock = getNextUnlock(level);
   const outfit = findOutfit(save.equippedOutfit);
-  const avatarSrc = nebbyFrames(outfit?.texturePrefix || 'nebby').idle[0];
+  const frames = nebbyFrames(outfit?.texturePrefix || 'nebby');
+  const avatarSrc = frames.victory[1] ?? frames.idle[0];
 
   return (
     <header className="kb-topbar">

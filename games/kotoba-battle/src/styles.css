@@ -191,7 +191,9 @@ button:disabled {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: 60% 35%;
+  transform: scale(2.05);
+  transform-origin: 67% 30%;
 }
 
 .kb-xp-meta {
