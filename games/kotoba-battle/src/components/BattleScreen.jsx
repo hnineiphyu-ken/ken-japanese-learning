@@ -17,6 +17,7 @@ import {
   findOutfit,
   getLevel,
   recordBattleResult,
+  recordMistakeAnswer,
 } from '../engine/saveStore.js';
 import { soundEngine } from '../engine/soundEngine.js';
 import SpriteStage from '../stage/SpriteStage.jsx';
@@ -266,6 +267,10 @@ export default function BattleScreen({
       const outcome = engineRef.current.answer(question.wordId, isCorrect, elapsedMs);
       if (!outcome.accepted) return;
 
+      // K1: every answer feeds the Weak-Word Dojo queue.
+      const dojoResult = recordMistakeAnswer(question.wordId, isCorrect);
+      onSaveUpdated(dojoResult.save);
+
       setAnswerLocked(true);
       setPickedIndex(choiceIdx);
       setLastCrit(!!outcome.crit);
@@ -365,6 +370,7 @@ export default function BattleScreen({
       queueTimer,
       loadNextQuestion,
       finishBattle,
+      onSaveUpdated,
     ]
   );
 

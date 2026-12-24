@@ -14,6 +14,7 @@ import {
   findOutfit,
   getLevelProgress,
   getUnlockedFriends,
+  getWeakWordIds,
   isPlanetUnlocked,
 } from '../engine/saveStore.js';
 import { nebbyFrames } from '../stage/spriteManifest.js';
@@ -42,6 +43,7 @@ export default function MapScreen({
   onSelectPlanet,
   onPlayPlanet,
   onOpenCollection,
+  onOpenDojo,
 }) {
   const [galaxy, setGalaxy] = useState(() =>
     save.selectedPlanet >= 26 ? 'n4' : 'n5'
@@ -54,6 +56,7 @@ export default function MapScreen({
   const outfit = findOutfit(save.equippedOutfit);
   const companion = findFriend(save.companionId);
   const unlockedFriendsCount = getUnlockedFriends(save.planetStars).length;
+  const weakWordCount = getWeakWordIds(save).length;
   const { level } = getLevelProgress(save.xp);
   const nebbyStats = getNebbyStats(level);
   const nextUnlock = getNextUnlock(level);
@@ -172,6 +175,18 @@ export default function MapScreen({
           {nextUnlock ? ` · Lv.${nextUnlock.level}: ${nextUnlock.labelMy}` : ''}
         </span>
       </div>
+
+      <button
+        type="button"
+        className="kb-dojo-entry"
+        disabled={weakWordCount === 0}
+        onClick={onOpenDojo}
+        aria-label={`Review weak words, ${weakWordCount} waiting`}
+      >
+        <span>🔁 Review Weak Words</span>
+        <span className="kb-dojo-entry-badge">Review ({weakWordCount})</span>
+        <span className="kb-dojo-entry-stars">⭐ {save.bonusStars ?? 0}</span>
+      </button>
 
       <div className="kb-map-scroll" ref={scrollRef}>
         {visibleThemes.map((theme) => {

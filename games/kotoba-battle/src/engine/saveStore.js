@@ -17,6 +17,8 @@ export function getDefaultSave() {
     totalWrong: 0,
     bestCombo: 0,
     wordStats: {},
+    mistakes: {},
+    bonusStars: 0,
     planetStars: {},
     unlockedPlanet: DEV_UNLOCK_ALL ? 25 : 1,
     unlockedPlanetN4: DEV_UNLOCK_ALL ? 50 : 26,
@@ -121,6 +123,29 @@ export function parseSave(rawJson) {
             correct: asFiniteNumber(stat.correct, 0),
             wrong: asFiniteNumber(stat.wrong, 0),
           };
+        }
+      }
+    }
+
+    save.bonusStars = asFiniteNumber(parsed.bonusStars, 0);
+    if (typeof parsed.mistakes === 'object' && parsed.mistakes) {
+      for (const [wordId, entry] of Object.entries(parsed.mistakes)) {
+        if (typeof entry === 'object' && entry) {
+          const missCount = Math.floor(asFiniteNumber(entry.missCount, 0));
+          if (missCount > 0) {
+            save.mistakes[wordId] = {
+              missCount,
+              masteryHits: Math.min(1, Math.floor(asFiniteNumber(entry.masteryHits, 0))),
+            };
+          }
+        }
+      }
+    } else {
+      // Backward compat: seed the dojo from lifetime word stats so
+      // existing players see their already-weak words immediately.
+      for (const [wordId, stat] of Object.entries(save.wordStats)) {
+        if (stat.wrong > stat.correct) {
+          save.mistakes[wordId] = { missCount: stat.wrong, masteryHits: 0 };
         }
       }
     }
@@ -300,4 +325,45 @@ export function recordBattleResult({
     newlyUnlockedFriends,
     save,
   };
+}
+
+// ---- K1 Weak-Word Dojo -------------------------------------------------
+// mistakes: { [wordId]: { missCount, masteryHits } } — a missed word
+// enters the dojo; answering it correctly twice in a row clears it
+// and awards a bonus star. A fresh miss resets mastery progress.
+export function applyMistakeAnswer(mistakes, wordId, isCorrect) {
+  const next = { ...(mistakes || {}) };
+  const entry = next[wordId];
+  if (!isCorrect) {
+    next[wordId] = {
+      missCount: (entry?.missCount ?? 0) + 1,
+      masteryHits: 0,
+    };
+    return { mistakes: next, cleared: false, bonusStarsAwarded: 0, entry: next[wordId] };
+  }
+  if (!entry) {
+    return { mistakes: next, cleared: false, bonusStarsAwarded: 0, entry: null };
+  }
+  const masteryHits = entry.masteryHits + 1;
+  if (masteryHits >= 2) {
+    delete next[wordId];
+    return { mistakes: next, cleared: true, bonusStarsAwarded: 1, entry: null };
+  }
+  next[wordId] = { ...entry, masteryHits };
+  return { mistakes: next, cleared: false, bonusStarsAwarded: 0, entry: next[wordId] };
+}
+
+export function getWeakWordIds(save) {
+  return Object.entries(save?.mistakes || {})
+    .sort((a, b) => b[1].missCount - a[1].missCount)
+    .map(([wordId]) => wordId);
+}
+
+export function recordMistakeAnswer(wordId, isCorrect) {
+  const save = loadSave();
+  const result = applyMistakeAnswer(save.mistakes, wordId, isCorrect);
+  save.mistakes = result.mistakes;
+  save.bonusStars = (save.bonusStars || 0) + result.bonusStarsAwarded;
+  writeSave(save);
+  return { ...result, save };
 }
