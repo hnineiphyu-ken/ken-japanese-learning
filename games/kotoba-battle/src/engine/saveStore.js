@@ -19,6 +19,8 @@ export function getDefaultSave() {
     wordStats: {},
     mistakes: {},
     bonusStars: 0,
+    bestEndlessScore: 0,
+    bestEndlessStreak: 0,
     planetStars: {},
     unlockedPlanet: DEV_UNLOCK_ALL ? 25 : 1,
     unlockedPlanetN4: DEV_UNLOCK_ALL ? 50 : 26,
@@ -128,6 +130,8 @@ export function parseSave(rawJson) {
     }
 
     save.bonusStars = asFiniteNumber(parsed.bonusStars, 0);
+    save.bestEndlessScore = Math.floor(asFiniteNumber(parsed.bestEndlessScore, 0));
+    save.bestEndlessStreak = Math.floor(asFiniteNumber(parsed.bestEndlessStreak, 0));
     if (typeof parsed.mistakes === 'object' && parsed.mistakes) {
       for (const [wordId, entry] of Object.entries(parsed.mistakes)) {
         if (typeof entry === 'object' && entry) {
@@ -366,4 +370,17 @@ export function recordMistakeAnswer(wordId, isCorrect) {
   save.bonusStars = (save.bonusStars || 0) + result.bonusStarsAwarded;
   writeSave(save);
   return { ...result, save };
+}
+
+// ---- K2 Endless Nebula -------------------------------------------------
+export function recordEndlessResult({ score, streak }) {
+  const save = loadSave();
+  const finalScore = Math.max(0, Math.floor(score || 0));
+  const finalStreak = Math.max(0, Math.floor(streak || 0));
+  const isNewBestScore = finalScore > (save.bestEndlessScore || 0);
+  const isNewBestStreak = finalStreak > (save.bestEndlessStreak || 0);
+  save.bestEndlessScore = Math.max(save.bestEndlessScore || 0, finalScore);
+  save.bestEndlessStreak = Math.max(save.bestEndlessStreak || 0, finalStreak);
+  writeSave(save);
+  return { save, isNewBestScore, isNewBestStreak };
 }

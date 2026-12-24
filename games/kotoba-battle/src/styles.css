@@ -2143,3 +2143,46 @@ button:disabled {
 }
 .kb-dojo-speech.happy { border-color: rgba(246,196,83,.65); color: #fde68a; }
 .kb-dojo-speech.hurt { border-color: rgba(244,114,182,.55); color: #fda4af; }
+
+/* ---------- K2 Endless Nebula ---------- */
+.kb-mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kb-mode-row .kb-dojo-entry { width: auto; margin: 0; flex-wrap: wrap; padding: 9px 11px; font-size: 13px; }
+.kb-mode-row .kb-dojo-entry-badge { margin-left: 0; }
+.kb-endless-entry {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 9px 11px; border-radius: 14px; text-align: left;
+  border: 1px solid rgba(94,234,212,.55); color: var(--kb-text);
+  background: linear-gradient(90deg, rgba(20,184,166,.22), rgba(76,29,149,.35));
+  font-size: 13px; font-weight: 700;
+}
+.kb-endless-entry-badge {
+  padding: 2px 9px; border-radius: 999px; font-size: 12px;
+  background: rgba(20,184,166,.3); border: 1px solid rgba(94,234,212,.5);
+}
+.kb-endless-entry-best { color: var(--kb-gold-bright); font-size: 13px; }
+.kb-endless-hud {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 7px 10px; border-radius: 14px;
+  background: rgba(7,11,29,.55); border: 1px solid var(--kb-line);
+  font-size: 14px; font-weight: 800;
+}
+.kb-endless-hearts { letter-spacing: 1px; }
+.kb-endless-score { color: var(--kb-gold-bright); }
+.kb-endless-streak { color: #fda4af; }
+.kb-endless-best { margin-left: auto; color: var(--kb-muted); font-size: 13px; }
+.kb-endless-foot { margin: 0; text-align: center; color: var(--kb-muted); font-size: 12px; }
+.kb-endless-gameover {
+  text-align: center; padding: 18px 16px 20px; border-radius: 20px;
+  background: var(--kb-panel-strong); border: 1px solid rgba(94,234,212,.4);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.kb-endless-gameover-icon { font-size: 44px; line-height: 1; }
+.kb-endless-gameover h2 { margin: 0; font-size: 26px; }
+.kb-endless-newbest { margin: 0; color: var(--kb-gold-bright); font-weight: 800; }
+.kb-endless-results {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px;
+  font-size: 15px; color: var(--kb-muted); margin: 4px 0 8px;
+}
+.kb-endless-results strong { color: var(--kb-text); }
+.kb-endless-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.kb-endless-actions .kb-tool-btn { white-space: nowrap; padding: 14px 20px; border-radius: 999px; }
