@@ -12,7 +12,7 @@ const CHAR_BASE = '/kotoba-battle/assets/characters';
 const STRIP_BASE = `${CHAR_BASE}/strips`;
 
 // Flip to true once Phase B N4 Aurora strips (kaze/ame/kage/tetsu/tsuki + nebby-aurora-sage) land.
-export const N4_ART_READY = false;
+export const N4_ART_READY = true;
 
 const N4_MONSTER_FALLBACK = {
   kaze: 'star-slime',
