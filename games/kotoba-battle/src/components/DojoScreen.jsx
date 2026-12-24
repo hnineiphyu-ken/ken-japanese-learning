@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_WORDS,
   buildQuestion,
@@ -6,7 +6,8 @@ import {
   getWordById,
   getWordsForPlanet,
 } from '../engine/battleEngine.js';
-import { getWeakWordIds, recordMistakeAnswer } from '../engine/saveStore.js';
+import { findOutfit, getWeakWordIds, recordMistakeAnswer } from '../engine/saveStore.js';
+import { nebbyFrames } from '../stage/spriteManifest.js';
 import { soundEngine } from '../engine/soundEngine.js';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -39,6 +40,8 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
       : null
   );
   const [pickedIndex, setPickedIndex] = useState(null);
+  const [mood, setMood] = useState('idle'); // idle | happy | hurt
+  const [frameIdx, setFrameIdx] = useState(0);
   const [locked, setLocked] = useState(false);
   const [status, setStatus] = useState(
     initialQueueRef.current.length
@@ -49,15 +52,32 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
   const total = initialQueueRef.current.length;
   const currentEntry = question ? save.mistakes?.[question.wordId] : null;
   const masteryHits = currentEntry?.masteryHits ?? 0;
+  const outfit = findOutfit(save.equippedOutfit);
+  const nebby = useMemo(
+    () => nebbyFrames(outfit?.texturePrefix || 'nebby'),
+    [outfit?.texturePrefix]
+  );
+  const moodFrames =
+    mood === 'happy' ? nebby.victory : mood === 'hurt' ? nebby.hurt : nebby.idle;
+  useEffect(() => {
+    setFrameIdx(0);
+    const id = window.setInterval(
+      () => setFrameIdx((i) => (i + 1) % moodFrames.length),
+      240
+    );
+    return () => window.clearInterval(id);
+  }, [moodFrames]);
 
   const nextQuestion = useCallback(
     (nextQueue) => {
       if (!nextQueue.length) {
         setQuestion(null);
+        setMood('happy');
         setStatus('🎉 Dojo ရှင်းသွားပြီ! အားနည်းစကားလုံး အကုန် ကျွမ်းသွားပြီ');
         return;
       }
       setQuestion(buildDojoQuestion(nextQueue[0], save.wordStats));
+      setMood('idle');
       setPickedIndex(null);
       setLocked(false);
     },
@@ -75,6 +95,7 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
 
     let nextQueue;
     if (isCorrect) {
+      setMood('happy');
       soundEngine.correct(1);
       if (result.cleared) {
         soundEngine.victory();
@@ -91,6 +112,7 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
         if (nextQueue.length === 1) nextQueue = queue;
       }
     } else {
+      setMood('hurt');
       soundEngine.wrong();
       setStatus(
         `မှားတယ် — ${formatWordPair(question.word)} = ${question.word.meaningMy}`
@@ -114,7 +136,7 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
     <div className="kb-dojo-layout">
       <div className="kb-dojo-head">
         <h2>🔁 Weak-Word Dojo</h2>
-        <span className="kb-dojo-badge">
+        <span className="kb-dojo-badge" title="Bonus ⭐ = စကားလုံးရှင်းတိုင်း ရတဲ့ စုဆောင်းမှတ်တမ်း ကြယ်ပါ">
           Review ({queue.length}) · ⭐ {save.bonusStars ?? 0}
         </span>
       </div>
@@ -122,11 +144,23 @@ export default function DojoScreen({ save, onSaveUpdated, onExitMap }) {
         <div className="kb-dojo-progress-fill" style={{ width: `${progressPct}%` }} />
       </div>
       <p className="kb-dojo-meta">
-        ရှင်းပြီး {clearedCount}/{total} · ဒီ session bonus ⭐ {bonusEarned}
+        ရှင်းပြီး {clearedCount}/{total} · session ⭐ {bonusEarned} · Bonus ⭐ စုဆောင်းမှတ်တမ်း
       </p>
 
-      <div className="kb-status-bar neutral" role="status" aria-live="polite">
-        {status}
+      <div className="kb-dojo-nebby-row">
+        <img
+          className="kb-dojo-nebby"
+          src={moodFrames[frameIdx % moodFrames.length]}
+          alt="Nebby"
+          draggable={false}
+        />
+        <div
+          className={`kb-dojo-speech ${mood}`}
+          role="status"
+          aria-live="polite"
+        >
+          {status}
+        </div>
       </div>
 
       {question ? (

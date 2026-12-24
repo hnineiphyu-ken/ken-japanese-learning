@@ -2127,3 +2127,19 @@ button:disabled {
 .kb-dojo-empty { text-align: center; padding: 36px 18px; color: var(--kb-muted); line-height: 1.7; }
 .kb-dojo-empty-icon { font-size: 52px; margin-bottom: 10px; }
 .kb-dojo-exit { margin-top: auto; width: 100%; flex: 0 0 auto; }
+.kb-dojo-nebby-row { display: flex; align-items: center; gap: 6px; min-height: 88px; }
+.kb-dojo-nebby { width: 96px; height: 96px; margin: -6px -8px; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+.kb-dojo-speech {
+  position: relative; flex: 1; padding: 10px 14px; border-radius: 16px;
+  background: var(--kb-panel-strong); border: 1px solid rgba(255,255,255,.14);
+  color: var(--kb-text); font-size: 14px; line-height: 1.55;
+}
+.kb-dojo-speech::before {
+  content: ''; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--kb-panel-strong);
+  border-left: 1px solid rgba(255,255,255,.14);
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.kb-dojo-speech.happy { border-color: rgba(246,196,83,.65); color: #fde68a; }
+.kb-dojo-speech.hurt { border-color: rgba(244,114,182,.55); color: #fda4af; }

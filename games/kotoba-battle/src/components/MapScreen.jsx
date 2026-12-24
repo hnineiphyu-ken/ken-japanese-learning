@@ -185,7 +185,7 @@ export default function MapScreen({
       >
         <span>🔁 Review Weak Words</span>
         <span className="kb-dojo-entry-badge">Review ({weakWordCount})</span>
-        <span className="kb-dojo-entry-stars">⭐ {save.bonusStars ?? 0}</span>
+        <span className="kb-dojo-entry-stars" title="Bonus ⭐ = Dojo မှာ စကားလုံးရှင်းတိုင်း ရတဲ့ စုဆောင်းမှတ်တမ်း ကြယ်ပါ">⭐ {save.bonusStars ?? 0} စုပြီး</span>
       </button>
 
       <div className="kb-map-scroll" ref={scrollRef}>
