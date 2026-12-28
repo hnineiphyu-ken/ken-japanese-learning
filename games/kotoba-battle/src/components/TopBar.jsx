@@ -1,7 +1,6 @@
 import React from 'react';
 import { getNextUnlock } from '../engine/gameConfig.js';
-import { findOutfit, getLevelProgress } from '../engine/saveStore.js';
-import { nebbyFrames } from '../stage/spriteManifest.js';
+import { getLevelProgress } from '../engine/saveStore.js';
 
 export default function TopBar({
   save,
@@ -17,9 +16,7 @@ export default function TopBar({
 }) {
   const { level, fraction, xpIntoLevel, xpForNextLevel } = getLevelProgress(save.xp);
   const nextUnlock = getNextUnlock(level);
-  const outfit = findOutfit(save.equippedOutfit);
-  const frames = nebbyFrames(outfit?.texturePrefix || 'nebby');
-  const avatarSrc = frames.victory[1] ?? frames.idle[0];
+  const avatarSrc = `${import.meta.env.BASE_URL}assets/nebby-logo.webp`;
 
   return (
     <header className="kb-topbar">
