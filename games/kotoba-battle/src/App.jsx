@@ -11,10 +11,16 @@ import TopBar from './components/TopBar.jsx';
 import MapScreen from './components/MapScreen.jsx';
 import CollectionScreen from './components/CollectionScreen.jsx';
 import BattleScreen from './components/BattleScreen.jsx';
+import DojoScreen from './components/DojoScreen.jsx';
+import EndlessScreen from './components/EndlessScreen.jsx';
 
 export default function App() {
   const [save, setSave] = useState(() => loadSave());
-  const [screen, setScreen] = useState('map'); // 'map' | 'collection' | 'battle'
+  const [screen, setScreen] = useState(() =>
+    typeof window !== 'undefined' && window.location.search.includes('endlessTest=')
+      ? 'endless'
+      : 'map'
+  ); // 'map' | 'collection' | 'battle' | 'dojo' | 'endless'
   const [battleRunId, setBattleRunId] = useState(0);
   const [combo, setCombo] = useState(0);
   const [musicOn, setMusicOn] = useState(() => soundEngine.settings.music);
@@ -129,6 +135,36 @@ export default function App() {
               soundEngine.tap();
               setScreen('collection');
             }}
+            onOpenDojo={() => {
+              soundEngine.unlock();
+              soundEngine.tap();
+              setSave(loadSave());
+              setScreen('dojo');
+            }}
+            onOpenEndless={() => {
+              soundEngine.unlock();
+              soundEngine.tap();
+              setSave(loadSave());
+              setCombo(0);
+              setScreen('endless');
+            }}
+          />
+        ) : null}
+
+        {screen === 'dojo' ? (
+          <DojoScreen
+            save={save}
+            onSaveUpdated={setSave}
+            onExitMap={handleExitToMap}
+          />
+        ) : null}
+
+        {screen === 'endless' ? (
+          <EndlessScreen
+            save={save}
+            onSaveUpdated={setSave}
+            onExitMap={handleExitToMap}
+            onComboChange={setCombo}
           />
         ) : null}
 

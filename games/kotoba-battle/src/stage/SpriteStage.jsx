@@ -100,6 +100,7 @@ const SpriteStage = forwardRef(function SpriteStage(
   const [projectile, setProjectile] = useState(null);
   const [pops, setPops] = useState([]);
   const [starburst, setStarburst] = useState(false);
+  const [impactBurst, setImpactBurst] = useState(null);
 
   const timersRef = useRef([]);
   const popIdRef = useRef(0);
@@ -171,6 +172,15 @@ const SpriteStage = forwardRef(function SpriteStage(
           setEnemyAction('hurt');
         }
         setEnemyFlash(true);
+        if (outcome.crit || outcome.fever) {
+          // K3 juice: single crisp impact burst at projectile landing,
+          // cleared before the next beat so frames never ghost/overlap.
+          setImpactBurst({
+            id: Date.now(),
+            kind: outcome.crit ? 'crit' : 'fever',
+          });
+          queue(() => setImpactBurst(null), 380);
+        }
         if (outcome.crit) {
           setStageShake(true);
           queue(() => setStageShake(false), 200);
@@ -328,6 +338,13 @@ const SpriteStage = forwardRef(function SpriteStage(
       ))}
 
       {starburst ? <div className="kb-starburst" aria-hidden="true" /> : null}
+      {impactBurst ? (
+        <div
+          key={impactBurst.id}
+          className={`kb-impact-burst ${impactBurst.kind}`}
+          aria-hidden="true"
+        />
+      ) : null}
     </div>
   );
 });

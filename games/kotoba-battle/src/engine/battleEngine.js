@@ -120,11 +120,19 @@ export function buildQuestion({
   savedWordStats,
   recentWordIds = [],
   rng = Math.random,
+  forcedWordId = null,
 }) {
   const pool = words && words.length >= 4 ? words : getWordsForPlanet(1);
   const mode = rng() < BALANCE.questionMix.meaning ? 'meaning' : 'reverse';
-  const target = pickNextWord(pool, battle, savedWordStats, recentWordIds, rng);
-  const distractors = pickDistractors(pool, target, mode, rng);
+  const forced = forcedWordId ? getWordById(forcedWordId) : null;
+  const target =
+    forced ?? pickNextWord(pool, battle, savedWordStats, recentWordIds, rng);
+  const distractors = pickDistractors(
+    forced && !pool.some((w) => w.id === forced.id) ? ALL_WORDS : pool,
+    target,
+    mode,
+    rng
+  );
 
   const ordered = shuffleList([target, ...distractors], rng);
   const choices = ordered.map((w) =>

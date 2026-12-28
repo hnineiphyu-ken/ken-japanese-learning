@@ -159,6 +159,14 @@ class SoundEngine {
     this.sfx([96, 100, 103], 45, 'square', 0.4);
   }
 
+  // Fever combo chime (K3): pitch climbs with the streak, x3 -> x10
+  // (clamped), so longer fever runs literally sound higher/hotter.
+  feverChime(combo) {
+    const step = Math.max(0, Math.min(combo, 10) - 3); // 0..7
+    const base = 84 + step * 2;
+    this.sfx([base, base + 4, base + 7, base + 12], 42, 'square', 0.4);
+  }
+
   feverIgnite() {
     this.sfx([79, 84, 88, 91, 96], 55, 'square', 0.45);
   }

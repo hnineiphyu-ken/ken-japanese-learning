@@ -14,6 +14,7 @@ import {
   findOutfit,
   getLevelProgress,
   getUnlockedFriends,
+  getWeakWordIds,
   isPlanetUnlocked,
 } from '../engine/saveStore.js';
 import { nebbyFrames } from '../stage/spriteManifest.js';
@@ -42,6 +43,8 @@ export default function MapScreen({
   onSelectPlanet,
   onPlayPlanet,
   onOpenCollection,
+  onOpenDojo,
+  onOpenEndless,
 }) {
   const [galaxy, setGalaxy] = useState(() =>
     save.selectedPlanet >= 26 ? 'n4' : 'n5'
@@ -54,6 +57,7 @@ export default function MapScreen({
   const outfit = findOutfit(save.equippedOutfit);
   const companion = findFriend(save.companionId);
   const unlockedFriendsCount = getUnlockedFriends(save.planetStars).length;
+  const weakWordCount = getWeakWordIds(save).length;
   const { level } = getLevelProgress(save.xp);
   const nebbyStats = getNebbyStats(level);
   const nextUnlock = getNextUnlock(level);
@@ -171,6 +175,30 @@ export default function MapScreen({
           💡 {nebbyStats.hintsPerBattle} · DMG +{nebbyStats.damageBonus}
           {nextUnlock ? ` · Lv.${nextUnlock.level}: ${nextUnlock.labelMy}` : ''}
         </span>
+      </div>
+
+      <div className="kb-mode-row">
+        <button
+          type="button"
+          className="kb-dojo-entry"
+          disabled={weakWordCount === 0}
+          onClick={onOpenDojo}
+          aria-label={`Review weak words, ${weakWordCount} waiting`}
+        >
+          <span>🔁 Review Weak Words</span>
+          <span className="kb-dojo-entry-badge">Review ({weakWordCount})</span>
+          <span className="kb-dojo-entry-stars" title="Bonus ⭐ = Dojo မှာ စကားလုံးရှင်းတိုင်း ရတဲ့ စုဆောင်းမှတ်တမ်း ကြယ်ပါ">⭐ {save.bonusStars ?? 0} စုပြီး</span>
+        </button>
+        <button
+          type="button"
+          className="kb-endless-entry"
+          onClick={onOpenEndless}
+          aria-label="Play Endless Nebula survival mode"
+        >
+          <span>🌌 Endless Nebula</span>
+          <span className="kb-endless-entry-badge">❤️❤️❤️ Survival</span>
+          <span className="kb-endless-entry-best">🏆 Best {save.bestEndlessScore ?? 0}</span>
+        </button>
       </div>
 
       <div className="kb-map-scroll" ref={scrollRef}>
