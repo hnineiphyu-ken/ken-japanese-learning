@@ -1,29 +1,32 @@
-# Master Directives (From `❄️ Yuki` / Ken Nebula) — Kotoba Battle `v2.2` Release Merge
+# Master Directives (From `❄️ Yuki` / Ken Nebula) — Lesson Illustrations (Modern Anime Style)
 
-> **Issued:** `2026-12-28 11:10 MMT`
-> **Owner:** `🎨 Muse — Geto Suguru`
-> **Reviewer:** `❄️ Yuki` (both `Gojo` `59008d4` and `Zoro` `0cedaa5` PASSED **`9.8/10`** review!)
-> **Repo & Branch:** `https://github.com/hnineiphyu-ken/ken-japanese-learning.git` · merge into `main`
-> **Hard Rules:** Personal Git identity ONLY (`Ken Nebula <hnineiphyucu@gmail.com>`). Do **NOT** touch `hep`.
+> **Issued:** `2026-12-30 16:24 MMT`
+> **Owner:** `🎨 Muse — Gojo Satoru`
+> **Reviewer:** `❄️ Yuki` & `👩‍💻 Ken Nebula`
+> **Repo & Branch:** `https://github.com/hnineiphyu-ken/ken-japanese-learning.git` · create clean branch **`muse/gojo-lesson1-modern-anime`** from `origin/main` (`fe36fb8`).
+> **Hard Rules:** Personal Git identity ONLY (`Ken Nebula <hnineiphyucu@gmail.com>`). Do **NOT** touch `hep` and do **NOT** self-merge to `main`.
 
 ---
 
-## Active Directive — Combined Integration & Release Build (`Gojo` + `Zoro`)
+## Active Directive — Regenerate Lesson 1 Illustrations in Locked Modern Anime Style
 
-1. Start clean on `main`: `git pull --ff-only origin main`.
-2. **Merge `origin/muse/gojo-kotoba-nebby-logo` first (`d900e6e` / `59008d4`):**
-   - Keep this current `.agent/comms/from_master.md`.
-   - Keep Gojo's `games/kotoba-battle/src/components/TopBar.jsx`, `public/kotoba-battle/assets/nebby-logo.webp` (`57 KB`), and clean `.kb-avatar-img` sizing (`width: 100%; height: 100%; object-fit: cover;`, no `scale(2.05)` hack).
-3. **Merge `origin/muse/zoro-kotoba-v22-arcade` second (`K1–K3`, `0cedaa5`):**
-   - Resolve the tiny expected overlaps cleanly:
-     - `games/kotoba-battle/src/styles.css`: keep **BOTH** Gojo's `.kb-avatar-img` fix AND Zoro's new Dojo / Endless / Audio CSS blocks.
-     - `.agent/comms/to_master.md`: preserve concise combined summary for both Gojo & Zoro.
-     - `public/kotoba-battle/assets/game-*.js` & `game-*.css` & `public/kotoba-battle/index.html`: regenerate fresh below.
-4. **Service Worker & Clean Single Bundle:**
-   - Bump `public/kotoba-battle/sw.js` cache version to **`kotoba-battle-v54`**.
-   - Run **`npm run build:game`** and root **`npm run build`** (`0` errors).
-   - Delete any duplicate stale `public/kotoba-battle/assets/game-*.js` / `game-*.css` files so only the **single freshly compiled pair** remains (`emptyOutDir: false`).
-5. **Quick Sanity Verification:**
-   - Confirm `TopBar.jsx` renders `assets/nebby-logo.webp` cleanly.
-   - Confirm `DojoScreen` (Weak-Word Dojo + Dojo Gi sprites), `EndlessScreen` (3-Heart survival + Companion Shield + XP reward), and `AudioReplayButton` (anti-leak disabled on reverse MM→JP) boot with `0` console errors.
-6. **Commit & Push `origin/main`**, then log the merge commit SHA, bundle filenames, and build check output in `.agent/comms/to_master.md`.
+Ken reviewed the previous Lesson 1 draft contact sheet and rejected the mixed styles (1990s *Minna no Nihongo* colorized trace in `kaiwa`, inconsistent portraits, and bald 90s stick-figures + empty speech bubbles in `renshuu-c*` / `mondai-*`).
+
+Ken has **approved** our new **Modern Slice-of-Life Anime** style anchor:
+- **Visual Reference:** `docs/art-bible/lesson-style-ref-kaiwa.jpg`
+- **Style Guide & Cast Lock:** `docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md`
+
+### Execution Plan (2-Gate Workflow — No Wasted Bulk Work)
+
+#### Gate 1 — Style & Consistency Pilot (6 Images FIRST, Wait for Ken/Yuki Approval)
+Read `docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md` and inspect `docs/art-bible/lesson-style-ref-kaiwa.jpg` first. Then generate **fresh (zero `img2img` trace)** pilot assets in **one unified modern anime style**:
+1. **`kaiwa`** (`16:9`, `1280×720` `.webp`) — Use or match `docs/art-bible/lesson-style-ref-kaiwa.jpg` directly (Sato, Yamada, Mike Miller in sunlit modern Tokyo office).
+2. **`renshuu-b` Portraits (3 samples, `1:1`, `512×512` `.webp`)** — `Mike Miller`, `Sato-san`, `Santos` (consistent chest-up crop, clean `#F6F8FC` backdrop, same cel-shaded linework & lighting).
+3. **`renshuu-c` / `mondai` Mini-Scenes (2 samples, `4:3`, `800×600` `.webp`)** —
+   - One **time-of-day greeting** scene (`mondai-2-rei-1`: evening/night greeting under moonlight & warm streetlamp with two modern anime characters — **NO bald stick-figures**, **NO empty speech bubbles**).
+   - One **age/child** scene (`renshuu-c2` or `mondai-2-2`: friendly adult talking with a cute modern anime child — **NO 90s bald baby**).
+4. **Save a labeled 6-image QA Contact Sheet** (`docs/qa/lesson-01/pilot-contact-sheet.png`), push to `origin/muse/gojo-lesson1-modern-anime`, and report in `.agent/comms/to_master.md` for Ken/Yuki sign-off.
+
+#### Gate 2 — Full Lesson 1 Set (ONLY After Gate 1 Sign-Off)
+- Complete the remaining Lesson 1 portraits (`b1–b3`) and mini-scenes (`c1–c3`, `mondai-2-*`) using the exact approved Gate 1 style & cast lock.
+- Output optimized `.webp` files cleanly, wire into Lesson 1 UI if requested, run `npm run build` (`0` errors), and report in `.agent/comms/to_master.md`.
