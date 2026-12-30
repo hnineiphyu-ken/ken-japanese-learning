@@ -1,32 +1,44 @@
-# Master Directives (From `❄️ Yuki` / Ken Nebula) — Lesson Illustrations (Modern Anime Style)
+# Master Directives (From `❄️ Yuki` / Ken Nebula)
 
-> **Issued:** `2026-12-30 16:24 MMT`
-> **Owner:** `🎨 Muse — Gojo Satoru`
-> **Reviewer:** `❄️ Yuki` & `👩‍💻 Ken Nebula`
-> **Repo & Branch:** `https://github.com/hnineiphyu-ken/ken-japanese-learning.git` · create clean branch **`muse/gojo-lesson1-modern-anime`** from `origin/main` (`fe36fb8`).
-> **Hard Rules:** Personal Git identity ONLY (`Ken Nebula <hnineiphyucu@gmail.com>`). Do **NOT** touch `hep` and do **NOT** self-merge to `main`.
+> **Updated:** `2026-12-30 16:34 MMT`
+> **Repo:** `https://github.com/hnineiphyu-ken/ken-japanese-learning.git`
+> **Hard Rules:** Personal Git identity ONLY (`Ken Nebula <hnineiphyucu@gmail.com>`). Work strictly on your assigned feature branch from `origin/main`. Do **NOT** touch `hep` and do **NOT** self-merge to `main`.
 
 ---
 
-## Active Directive — Regenerate Lesson 1 Illustrations in Locked Modern Anime Style
+## Directive 1 — `🎨 [Muse - Gojo Satoru]` — Lesson 1 Gate 1 **PASS (`9.9/10`)** → Proceed to Gate 2
+- **Branch:** Continue on `muse/gojo-lesson1-modern-anime`
+- **Review Verdict:** Gate 1 6-image pilot contact sheet **PASSED (`9.9/10`)** — `kaiwa` (`16:9`), `Miller/Sato/Santos` portraits (`1:1`), and `mondai-2-rei-1` / `mondai-2-2` (`4:3`) are 100% cohesive, crisp, and cast-consistent.
+- **Next (Gate 2):** Complete the remaining Lesson 1 portraits & mini-scenes (`renshuu-b*`, `renshuu-c*`, `mondai-2-*`) in the exact same style, save optimized `.webp` files cleanly, include a full Lesson 1 QA contact sheet, run `npm run build` (`0` errors), push `origin/muse/gojo-lesson1-modern-anime`, and report SHA in `.agent/comms/to_master.md`.
 
-Ken reviewed the previous Lesson 1 draft contact sheet and rejected the mixed styles (1990s *Minna no Nihongo* colorized trace in `kaiwa`, inconsistent portraits, and bald 90s stick-figures + empty speech bubbles in `renshuu-c*` / `mondai-*`).
+---
 
-Ken has **approved** our new **Modern Slice-of-Life Anime** style anchor:
-- **Visual Reference:** `docs/art-bible/lesson-style-ref-kaiwa.jpg`
-- **Style Guide & Cast Lock:** `docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md`
+## Directive 2 — `🎨 [Muse - Roronoa Zoro]` — Track A: Ruby Text & Furigana Full Two-Way Audit + Fix *(Start Immediately — Parallel with Gojo)*
+- **Branch:** Create clean branch **`muse/zoro-ruby-text-audit-fix`** from `origin/main`.
+- **Problem Reported by Ken:**
+  1. **Plain Kana Wrongly Wrapped as Ruby:** Some plain Hiragana / Katakana / normal text is wrongly rendered with `<ruby><rt>` styling instead of normal text. **Rule: `<ruby>` furigana MUST appear ONLY above Kanji characters (never above plain Hiragana/Katakana).**
+  2. **Missing Furigana on Kanji (CRITICAL):** Conversely, Kanji words/phrases that **SHOULD** display furigana MUST NOT be left missing furigana anywhere in the app!
+- **Required Scope & Checklist:**
+  1. **Write & Run Automated Two-Way Ruby Audit Script** across ALL 50 lessons & UI data (`src/data/lessonContent.js`, `lessonContentN4.js`, `lessonExercises.js`, `lessonExercisesN4.js`, `wordsData.js`, `wordsDataN4.js`, `grammarQuizData.js`, `conjunctionData.js`, `kanjiRubyMap.js`) and all JSX pages (`src/utils/RubyText.jsx`, `src/components/LessonExercises.jsx`, `src/pages/LessonDetailPage.jsx`, `KotobaPage.jsx`, `QuizPage.jsx`, `LessonsPage.jsx`, `BasicsPage.jsx`):
+     - **Check 1 (Zero False Positives — No Kana in `<ruby>`):** Detect every `<ruby>` node whose base contains Hiragana/Katakana/symbols (e.g., `renderFallbackKanji()` falling back to wrapping a whole mixed phrase when `alignSegments()` returns `null`, bad entries like `'良い': 'い'` in `kanjiRubyMap.js`, misaligned okurigana `indexOf` anchors, or UI slots wrapping plain `rd` in `<RubyText>` / `.ruby-text`).
+     - **Check 2 (Zero False Negatives — No Missing Furigana on Kanji):** Detect every Japanese text slot containing Kanji (`[\u4e00-\u9faf々ヶヵ]`) where:
+       - A Kanji character ends up **without** `<rt>` furigana after `RubyText` runs (missing entry in `kanjiRubyMap.js` or missing/broken `rd`), OR
+       - A JSX component renders raw Japanese text containing Kanji directly (`{item.jp}`) instead of `<RubyText text={...} />`, OR
+       - Inline parenthesized furigana like `何歳（おいくつ）` (`35` hits in `lessonExercises.js`) conflicts with `<RubyText>` rendering.
+  2. **Fix Engine + Data + UI:**
+     - Harden `src/utils/RubyText.jsx` so plain Hiragana/Katakana is **never** wrapped in `<ruby>`, even in fallback mode (split mixed chunks cleanly so only Kanji stems receive `<rt>`).
+     - Fix all invalid/missing entries in `src/data/kanjiRubyMap.js` and lesson/exercise data files.
+     - Ensure every Kanji-bearing Japanese UI slot renders clean `<RubyText>` with accurate furigana, and every plain-kana slot renders clean normal text.
+  3. **Verify & Report:**
+     - Run the audit script proving: **`0` plain-kana `<ruby>` violations** AND **`0` unannotated Kanji missing furigana** across all 50 lessons.
+     - Run `npm run build` (`0` errors).
+     - Push `origin/muse/zoro-ruby-text-audit-fix` and log exact before/after counts + commit SHA in `.agent/comms/to_master.md`.
 
-### Execution Plan (2-Gate Workflow — No Wasted Bulk Work)
+---
 
-#### Gate 1 — Style & Consistency Pilot (6 Images FIRST, Wait for Ken/Yuki Approval)
-Read `docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md` and inspect `docs/art-bible/lesson-style-ref-kaiwa.jpg` first. Then generate **fresh (zero `img2img` trace)** pilot assets in **one unified modern anime style**:
-1. **`kaiwa`** (`16:9`, `1280×720` `.webp`) — Use or match `docs/art-bible/lesson-style-ref-kaiwa.jpg` directly (Sato, Yamada, Mike Miller in sunlit modern Tokyo office).
-2. **`renshuu-b` Portraits (3 samples, `1:1`, `512×512` `.webp`)** — `Mike Miller`, `Sato-san`, `Santos` (consistent chest-up crop, clean `#F6F8FC` backdrop, same cel-shaded linework & lighting).
-3. **`renshuu-c` / `mondai` Mini-Scenes (2 samples, `4:3`, `800×600` `.webp`)** —
-   - One **time-of-day greeting** scene (`mondai-2-rei-1`: evening/night greeting under moonlight & warm streetlamp with two modern anime characters — **NO bald stick-figures**, **NO empty speech bubbles**).
-   - One **age/child** scene (`renshuu-c2` or `mondai-2-2`: friendly adult talking with a cute modern anime child — **NO 90s bald baby**).
-4. **Save a labeled 6-image QA Contact Sheet** (`docs/qa/lesson-01/pilot-contact-sheet.png`), push to `origin/muse/gojo-lesson1-modern-anime`, and report in `.agent/comms/to_master.md` for Ken/Yuki sign-off.
-
-#### Gate 2 — Full Lesson 1 Set (ONLY After Gate 1 Sign-Off)
-- Complete the remaining Lesson 1 portraits (`b1–b3`) and mini-scenes (`c1–c3`, `mondai-2-*`) using the exact approved Gate 1 style & cast lock.
-- Output optimized `.webp` files cleanly, wire into Lesson 1 UI if requested, run `npm run build` (`0` errors), and report in `.agent/comms/to_master.md`.
+## Directive 3 — `🎨 [Muse - Roronoa Zoro]` *(continuation open to `🎨 Geto`)* — Track B: Remaining 49 Lessons Modern Anime Illustrations (`Batch 0` → `N5` → `N4`)
+- **Full Self-Contained Batch Plan:** Read **`docs/art-bible/LESSON-BATCH-PLAN.md`** and **`docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md`** (reference image: `docs/art-bible/lesson-style-ref-kaiwa.jpg`).
+- **Execution Order:**
+  1. Finish **Track A (Ruby Text Audit & Fix)** first.
+  2. Start **Batch 0 (Shared Master Cast Portraits)** on `muse/zoro-lessons-batch0-cast` (reuse Gojo's approved `Miller`, `Sato`, `Santos` portraits once merged to `main`, and generate the remaining cast portraits in the exact same style).
+  3. Proceed batch-by-batch through **`N5-B1` (`L2–6`) → `N5-B5` (`L22–25`)**, then **`N4-B1` (`L26–30`) → `N4-B5` (`L46–50`)** — **1 branch + 1 QA Contact Sheet gate per batch**, checking off each completed batch in `docs/art-bible/LESSON-BATCH-PLAN.md` so `Zoro` or `Geto` can resume seamlessly at any point.
