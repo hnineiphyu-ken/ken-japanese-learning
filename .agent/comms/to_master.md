@@ -81,3 +81,10 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Zoro: Directive 3 Batch 0 Shared Master Cast COMPLETE
+- Branch `muse/zoro-lessons-batch0-cast` from origin/main; hep untouched, no self-merge. Commit `5efc6a6`.
+- 14 cast portraits at `public/images/lessons/cast/<slug>.webp` (1:1 512×512): Miller, Sato, Yamada, Santos, Karina, Watt, Gupta, Tawapon, Schmidt reused exact from `muse/zoro-lesson1-modern-anime` Lesson 1 set; Maria, Kimura, Watanabe, Boy Kid, Girl Kid generated fresh in locked Modern Slice-of-Life Anime style.
+- QA contact sheet: `docs/qa/lesson-batches/batch-0-cast-sheet.png` (viewed: style consistent, chest-up framing, pale backdrop, no text/bubbles). Batch 0 checked off in `docs/art-bible/LESSON-BATCH-PLAN.md`. `npm run build` 0 errors.
+- Flags: Maria slightly warmer/more painterly and resembles Karina (coral blouse distinguishes); Girl Kid reads ~8–10 rather than 7; Watanabe grey-at-temples subtle.
+- Paused — N5-B1 not started, awaiting Ken gate.
