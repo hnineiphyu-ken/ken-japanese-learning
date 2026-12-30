@@ -87,3 +87,8 @@
 - **Images:** 25 (5/lesson: kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp) in `public/images/lessons/lesson-31/` … `lesson-35/`. L31 plans/restaurant dream, L32 advice/sick Miller, L33 pictogram signs (symbols only, zero text), L34 origami/instructions, L35 Hakone onsen + Fuji/conditionals. Batch 0 cast locks, adult outfits, no school uniform, no text/bubbles/stick/90s.
 - **QA:** `docs/qa/lesson-batches/n4-b2-contact-sheet.png` viewed — style consistent. LESSON-BATCH-PLAN.md N4-B2 checked off. `npm run build` 0 errors.
 - **Flags (minor):** L32 kaiwa desk papers tiny illegible scribbles; L32 renshuu-c2 alarm clock slightly cropped at right edge (tick marks only); L32 mondai-2-2 Gupta skin tone slightly lighter than ref; L33 Tanaka wears glasses.
+
+## Directive 3 N4-B2 small fixes — DONE (2026-12-30, Zoro)
+- **Commit:** `36de549` on `muse/zoro-lessons-n4-b2` (not merged, hep untouched).
+- L32 kaiwa desk papers/notebook/mug now completely blank (no scribbles/marks); L32 renshuu-c2 alarm clock fully inside frame with right-edge margin (tick marks only, no numbers).
+- QA contact sheet refreshed `docs/qa/lesson-batches/n4-b2-contact-sheet.png`, viewed. `npm run build` 0 errors.
