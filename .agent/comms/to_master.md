@@ -81,3 +81,9 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## N4-B1 (L26–L30) Modern Anime Illustrations — DONE (Zoro, 2026-12-30)
+- **Commit:** `d093f6c` on `muse/zoro-lessons-n4-b1` (from origin/main, not merged; hep untouched).
+- **What:** 25 images, 5 per lesson (kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp) at `public/images/lessons/lesson-26/` … `lesson-30/`. L26 explanations (garbage sorting, late train, clinic throat, broken umbrella, empty wallet), L27 potential (Fuji balcony view, swimming, piano, speaking Japanese, horse riding), L28 simultaneous (cooking+phone, eating+TV, music+study, walking+phone, reading on train), L29 resultant states (open bag papers, broken window, door left open light on, lost key, fallen bicycle), L30 preparations (party prep, suitcase packing, advance tickets, documents for tomorrow, restaurant reservation).
+- **QA:** `docs/qa/lesson-batches/n4-b1-contact-sheet.png` viewed — style consistent, cast locks match, no readable text/speech bubbles/stick figures. N4-B1 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
+- **Flags (minor):** Sato/Kimura/Karina skirts read slightly school-uniform-like in L26 kaiwa, L29 renshuu-c1/mondai; tiny illegible intercom buttons L26 kaiwa.
