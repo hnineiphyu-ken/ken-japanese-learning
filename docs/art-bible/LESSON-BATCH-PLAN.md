@@ -41,7 +41,7 @@
 | `[ ]` Pending | **N5-B2** | **L7–L11** (Tools/Giving-Receiving, Adjectives/Towns, Likes/Skills, Existence `います/あります`, Counters) | `muse/zoro-lessons-n5-b2` | `5 kaiwa` + `15–25` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N5-B3** | **L12–L16** (Past/Comparisons/Seasons, Wants `たい`, Te-form Requests, Permissions/Work, Daily Routine) | `muse/zoro-lessons-n5-b3` | `5 kaiwa` + `15–25` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N5-B4** | **L17–L21** (Nai-form/Health, Hobbies/Dictionary-form, Experiences `たことがある`, Plain Style, Opinions) | `muse/zoro-lessons-n5-b4` | `5 kaiwa` + `15–25` key scenes + QA Contact Sheet |
-| `[ ]` Pending | **N5-B5** | **L22–L25** (Noun Modification/Clothes & Homes, When/Directions, Giving/Receiving Favors, Conditionals `たら`) | `muse/zoro-lessons-n5-b5` | `4 kaiwa` + `12–20` key scenes + QA Contact Sheet |
+| `[x]` Done 2026-12-30 (20 images, branch muse/zoro-lessons-n5-b5) | **N5-B5** | **L22–L25** (Noun Modification/Clothes & Homes, When/Directions, Giving/Receiving Favors, Conditionals `たら`) | `muse/zoro-lessons-n5-b5` | `4 kaiwa` + `12–20` key scenes + QA Contact Sheet |
 
 ### JLPT N4 Batches (`Lessons 26 – 50`) — Start After N5 Complete
 | Status | Batch ID | Lessons & Core Themes | Branch | Per-Batch Target |
