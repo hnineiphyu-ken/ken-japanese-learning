@@ -87,3 +87,8 @@
 - **What:** 25 images, 5 per lesson (kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp) at `public/images/lessons/lesson-26/` … `lesson-30/`. L26 explanations (garbage sorting, late train, clinic throat, broken umbrella, empty wallet), L27 potential (Fuji balcony view, swimming, piano, speaking Japanese, horse riding), L28 simultaneous (cooking+phone, eating+TV, music+study, walking+phone, reading on train), L29 resultant states (open bag papers, broken window, door left open light on, lost key, fallen bicycle), L30 preparations (party prep, suitcase packing, advance tickets, documents for tomorrow, restaurant reservation).
 - **QA:** `docs/qa/lesson-batches/n4-b1-contact-sheet.png` viewed — style consistent, cast locks match, no readable text/speech bubbles/stick figures. N4-B1 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
 - **Flags (minor):** Sato/Kimura/Karina skirts read slightly school-uniform-like in L26 kaiwa, L29 renshuu-c1/mondai; tiny illegible intercom buttons L26 kaiwa.
+
+## N4-B1 Small Fixes — DONE (Zoro, 2026-12-30)
+- **Commit:** `6511424` on `muse/zoro-lessons-n4-b1` (not merged; hep untouched).
+- **What:** Adult outfits replacing school-uniform reads — L26 kaiwa (navy office suit trousers + heels; intercom buttons now completely blank, no marks), L29 renshuu-c1 (navy blazer + straight trousers, adult teacher), L29 mondai-2-1 (plain long straight skirt + adult flats, no plaid/socks/loafers), L29 mondai-2-2 (green casual jacket + jeans + sneakers). Contact sheet refreshed.
+- **QA:** Each edited image + refreshed contact sheet viewed — adult reads clear, style/cast/composition preserved, no text/bubbles. `npm run build` 0 errors.
