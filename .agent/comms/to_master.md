@@ -81,3 +81,9 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## Directive 3 N5-B4 (L17–L21) — DONE (Zoro, 2026-12-30, awaiting Ken/Yuki gate)
+- **Branch:** `muse/zoro-lessons-n5-b4` from origin/main `91f0bcd` (pushed, not merged; hep untouched). **Commit:** `c2f579b`.
+- **Images:** 25 total — per lesson kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp in `public/images/lessons/lesson-17/` … `lesson-21/`. L17 clinic/no-photo/passport/Sunday sleep/pharmacy; L18 camera hobby/kanji reading/ski/music/handwash; L19 diet party/sumo/Fuji/horse/tennis; L20 Fuji plan cafe/casual meal/beer/rainy home/5:30 clock (dots only); L21 football opinion/rain umbrella/convenient station/shinkansen/party prep.
+- **QA:** `docs/qa/lesson-batches/n5-b4-contact-sheet.png` viewed — style consistent, cast locks match Batch 0, no text/bubbles/stick figures. N5-B4 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
+- **Flags (minor):** Matsumoto/Kobayashi/Yoshiko have no Batch 0 portrait (prompt-described; Matsumoto reads younger with glasses in L21 kaiwa); L18 animal prints detailed not silhouettes; L19 Sato tennis skirt reads school-like; L21 light rain already falling in renshuu-c1.
