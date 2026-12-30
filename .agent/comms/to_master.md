@@ -81,3 +81,12 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## Directive 1 Ruby Text & Furigana Two-Way Audit + Fix — DONE (Zoro, 2026-12-30, paused for Ken gate before Directive 2)
+- **Branch:** `muse/zoro-ruby-text-audit-fix` from origin/main `91f0bcd`, not merged, hep untouched. Fix commit `d889640`.
+- **Audit:** `node scripts/audit-ruby.mjs` (rerunnable; imports the same pure engine `src/utils/rubySegments.js` that RubyText.jsx renders). 15,088 Japanese entries across all 50 lessons data (lessonContent/N4, lessonExercises/N4, wordsData/N4, grammarQuizData, conjunctionData, kanjiRubyMap) + JSX raw-slot scan (LessonExercises, Accordion, LessonDetailPage, KotobaPage, QuizPage, LessonsPage, BasicsPage).
+- **Before:** Check1 kana/symbol/digit-in-ruby-base = 571 (digit+kanji 567, symbol 4, pure kana 0); Check2 kanji-missing-furigana = 144; kanjiRubyMap self-audit 60/0; raw JSX slots 53 (incl. false positives); parenthesized-furigana entries 34.
+- **After:** Check1 = 0, Check2 = 0, kanjiRubyMap 0/0, raw JSX slots = 0. Parenthesized entries (34, e.g. 何歳（おいくつ）) now render ruby on the kanji + plain parenthetical alternative reading, no kana wrapped, no conflict.
+- **Fixes:** (1) Engine extracted to pure `rubySegments.js`; sanitize step guarantees ruby base is kanji-only — digit+kanji split (９歳→９+歳/さい, 地下1階, 18,600円, 20歳/たち), mixed fallback split cleanly. (2) kanjiRubyMap: +155 entries (compounds like 空欄補充・読解・現在・意志・結果 + single-kanji safety), fixed 良い:い→よい. (3) UI slots: titles/patterns/speakers/names/ans/mondai options/headings/Accordion jp+title now render RubyText.
+- **Verification:** audit exit 0 (0/0), `npm run build` 0 errors. Spot-checks: ９歳です, 何歳（おいくつ）, 良い, 地下1階, 18,600円, 問題4:空欄補充（疑問詞・語彙） segment correctly.
+- **Flags:** Decorative single-kanji nav/icon labels outside directive scope (Header/Navigation/Landing watermarks, Quiz type icons 語/文/助/基) intentionally left without furigana as design glyphs. Digit readings themselves are plain text now (furigana only on counter kanji), per Ken rule.
