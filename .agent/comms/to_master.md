@@ -81,3 +81,12 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Zoro: Directive 3 Batch N4-B4 (L41–L45) complete
+- Branch: `muse/zoro-lessons-n4-b4` (from origin/main, not merged, hep untouched)
+- Commit: `ce11097` feat(lesson-art): N4-B4 Lesson 41-45 modern anime illustrations (25 images)
+- 25 images: per lesson kaiwa 1280x720 + renshuu-c1/c2 + mondai-2-1/2-2 800x600 webp under `public/images/lessons/lesson-41/` … `lesson-45/`
+- Themes: L41 polite giving/receiving, L42 purpose tame ni, L43 appearance sou, L44 excess/ease sugi/yasui, L45 baai/noni
+- QA contact sheet: `docs/qa/lesson-batches/n4-b4-contact-sheet.png` (viewed: style consistent, cast lock, adult outfits, no text/bubbles/stick/90s)
+- LESSON-BATCH-PLAN.md N4-B4 checked off; `npm run build` 0 errors
+- Paused for Ken gate; N4-B5 not started.
