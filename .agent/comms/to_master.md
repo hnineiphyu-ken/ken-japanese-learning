@@ -81,3 +81,12 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Zoro: Lesson 1 Gate 2 COMPLETE (Directive 2)
+- Branch `muse/zoro-lesson1-modern-anime` from origin/main; hep untouched, no self-merge. Commit `d57a283`.
+- Reused Gojo Gate 1 exact files (kaiwa, Miller/Sato/Santos portraits, mondai-2-rei-1, mondai-2-2) — not redrawn.
+- New 11 images: portraits Yamada/Watt/Tawapon/Schmidt/Gupta/Karina (1:1 512×512), scenes renshuu-c1/c2/c3 + mondai-2-1 + mondai-2-3 (4:3 800×600). Total Lesson 1 set = 17 images.
+- Assets in `docs/qa/lesson-01/lesson-01-*.webp` + app paths `public/images/lessons/lesson-01/*.webp`. UI wiring not yet added (no existing lesson-image slots in code) — assets ready for wiring batch.
+- QA contact sheet: `docs/qa/lesson-01/lesson1-full-contact-sheet.png` (viewed: style consistent, no text/bubbles/stick figures). `npm run build` 0 errors.
+- Flags: Tawapon face similar to Yamada (lab coat distinguishes); Gupta reads late-20s; Karina slightly painterly.
+- Paused — Directive 3 / Batch 0 not started, awaiting Ken gate.
