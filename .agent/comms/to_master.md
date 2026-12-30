@@ -88,3 +88,8 @@
 - **Style:** Modern slice-of-life anime per style guide, cast locks consistent, zero text/speech bubbles/stick figures.
 - **QA:** `docs/qa/lesson-batches/n5-b2-contact-sheet.png` viewed; N5-B2 checked off in LESSON-BATCH-PLAN.md; `npm run build` 0 errors.
 - **Flags (minor):** L9 kaiwa tickets read slightly like blank papers; L9 piano sheet music faint abstract notation; L10 post office uses red 〒 symbol; L11 market background produce piles distant.
+
+## Directive 3 N5-B2 Small Fixes — DONE (Zoro, 2026-12-30, awaiting Ken gate)
+- **Branch:** `muse/zoro-lessons-n5-b2` (not merged, hep untouched). **Commit:** `b58b1ea`.
+- **What:** L9 kaiwa tickets now colored coral/teal concert-ticket stubs with perforation + music-note motif, no text; L9 piano (mondai-2-1) sheet music blank cream pages, no notation; L11 market (renshuu-c2) background produce piles removed/neutral crates+awnings, exactly 4 red apples foreground unambiguous. L10 red 〒 symbol kept (not lettering).
+- **QA:** refreshed `docs/qa/lesson-batches/n5-b2-contact-sheet.png` viewed; `npm run build` 0 errors.
