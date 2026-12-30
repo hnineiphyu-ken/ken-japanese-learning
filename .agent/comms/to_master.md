@@ -87,3 +87,8 @@
 - 20 images: L22–25 each kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp under `public/images/lessons/lesson-XX/`.
 - QA contact sheet `docs/qa/lesson-batches/n5-b5-contact-sheet.png` viewed; style consistent, cast locks, no readable text/bubbles/stick figures. N5-B5 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
 - Flags: tiny illegible line marks on floor-plan/magazine props; L25 mondai-2-1 uses thought cloud for world-travel daydream. N5 batches complete; paused before N4-B1.
+
+## 2026-12-30 — Zoro N5-B5 small fixes
+- Commit `e9c8818` on `muse/zoro-lessons-n5-b5`, not merged, hep untouched.
+- L22 kaiwa desk/wall floor-plan sheets now blank cream paper (no lines/marks); L22 mondai-2-2 coffee-table magazine blank cover. L25 thought cloud kept.
+- Contact sheet refreshed `docs/qa/lesson-batches/n5-b5-contact-sheet.png`, viewed. `npm run build` 0 errors. Paused before N4-B1.
