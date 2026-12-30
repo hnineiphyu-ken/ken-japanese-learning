@@ -90,3 +90,10 @@
 - **Fixes:** (1) Engine extracted to pure `rubySegments.js`; sanitize step guarantees ruby base is kanji-only — digit+kanji split (９歳→９+歳/さい, 地下1階, 18,600円, 20歳/たち), mixed fallback split cleanly. (2) kanjiRubyMap: +155 entries (compounds like 空欄補充・読解・現在・意志・結果 + single-kanji safety), fixed 良い:い→よい. (3) UI slots: titles/patterns/speakers/names/ans/mondai options/headings/Accordion jp+title now render RubyText.
 - **Verification:** audit exit 0 (0/0), `npm run build` 0 errors. Spot-checks: ９歳です, 何歳（おいくつ）, 良い, 地下1階, 18,600円, 問題4:空欄補充（疑問詞・語彙） segment correctly.
 - **Flags:** Decorative single-kanji nav/icon labels outside directive scope (Header/Navigation/Landing watermarks, Quiz type icons 語/文/助/基) intentionally left without furigana as design glyphs. Digit readings themselves are plain text now (furigana only on counter kanji), per Ken rule.
+
+## Directive 1 small fix — title + decorative furigana (Zoro, 2026-12-30, Ken: ထည့်ပေး)
+- Commit `bbbc8a0` on `muse/zoro-ruby-text-audit-fix`, not merged, hep untouched.
+- Lesson titles 第N課 now RubyText (だい・か, digit plain): LessonDetail topbar + sticky bar + kaiwa heading, ShadowingAudio heading (+文型). LessonsPage/Kotoba/Quiz already had it.
+- Decorative kanji now compact small-rt ruby (`.ruby-compact`, 7–7.5px, line-height 1.15, no layout bloat): Header/Navigation nav-jp glyphs (課か/語ご/問もん/基き/五ご/四よん/戦せん), Quiz type icons (語ご/文ぶん/助じょ/基き), Landing portal tag 日本語学習 + quick-link chips.
+- Kept glyph-only: Landing 五/四 watermarks (110px, aria-hidden, 3.5% opacity design backdrop — furigana would clutter).
+- Verification: audit still 0/0 exit 0, `npm run build` 0 errors, mobile 390×844 screenshot shows だい3か title + sticky bar.
