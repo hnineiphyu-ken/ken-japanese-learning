@@ -89,3 +89,8 @@
 - QA: `docs/qa/lesson-batches/n5-b3-contact-sheet.png` viewed — style consistent, cast lock, no readable text/bubbles/stick figures. Minor flags: L13 kaiwa noren has text-like symbol, L12 mondai-2-2 slightly painterly, tiny illegible marks L15 kaiwa receipt / L16 ATM keypad.
 - LESSON-BATCH-PLAN.md N5-B3 checked off. `npm run build` 0 errors.
 - Paused for Ken gate before N5-B4.
+
+## 2026-12-30 — Zoro N5-B3 small fixes DONE
+- Commit `a792f95` on `muse/zoro-lessons-n5-b3` (not merged, hep untouched): L13 kaiwa noren plain (symbols removed), L15 kaiwa receipt blank, L16 kaiwa ATM keypad blank keys/no marks.
+- Contact sheet refreshed `docs/qa/lesson-batches/n5-b3-contact-sheet.png`, viewed verify. `npm run build` 0 errors.
+- Paused for Ken gate before N5-B4.
