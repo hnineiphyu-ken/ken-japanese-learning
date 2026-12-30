@@ -88,3 +88,8 @@
 - QA contact sheet: `docs/qa/lesson-batches/batch-0-cast-sheet.png` (viewed: style consistent, chest-up framing, pale backdrop, no text/bubbles). Batch 0 checked off in `docs/art-bible/LESSON-BATCH-PLAN.md`. `npm run build` 0 errors.
 - Flags: Maria slightly warmer/more painterly and resembles Karina (coral blouse distinguishes); Girl Kid reads ~8–10 rather than 7; Watanabe grey-at-temples subtle.
 - Paused — N5-B1 not started, awaiting Ken gate.
+
+## 2026-12-30 — Zoro: Batch 0 small fixes (Ken gate)
+- Commit `100390a` on `muse/zoro-lessons-batch0-cast`: Maria redrawn clearly distinct from Karina (curly auburn-copper shoulder hair, freckles, hazel eyes, coral blouse + cream cardigan, clean cel shading); Girl Kid redrawn reading ~7 (round cheeks, chin-length bob + bangs, pink clip/cardigan); Watanabe grey temples now clearly visible (charcoal suit, teal tie, no glasses).
+- Contact sheet refreshed `docs/qa/lesson-batches/batch-0-cast-sheet.png` (viewed). `npm run build` 0 errors.
+- Paused — N5-B1 not started, awaiting Ken gate.
