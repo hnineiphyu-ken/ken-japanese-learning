@@ -46,7 +46,7 @@
 ### JLPT N4 Batches (`Lessons 26 – 50`) — Start After N5 Complete
 | Status | Batch ID | Lessons & Core Themes | Branch | Per-Batch Target |
 |---|---|---|---|---|
-| `[ ]` Pending | **N4-B1** | **L26–L30** (Explanations `んです`, Potential Form, Simultaneous Actions, Resultant States, Preparations) | `muse/zoro-lessons-n4-b1` | `5 kaiwa` + `15–20` key scenes + QA Contact Sheet |
+| `[x]` Done 2026-12-30 (25 images, branch muse/zoro-lessons-n4-b1) | **N4-B1** | **L26–L30** (Explanations `んです`, Potential Form, Simultaneous Actions, Resultant States, Preparations) | `muse/zoro-lessons-n4-b1` | `5 kaiwa` + `15–20` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N4-B2** | **L31–L35** (Volitional/Plans, Advice `ほうがいい`, Imperatives/Signs, Following Instructions, Conditionals `ば`) | `muse/zoro-lessons-n4-b2` | `5 kaiwa` + `15–20` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N4-B3** | **L36–L40** (Goals `ように`, Passive Voice, Nominalization `の`, Cause/Reason, Embedded Questions) | `muse/zoro-lessons-n4-b3` | `5 kaiwa` + `15–20` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N4-B4** | **L41–L45** (Polite Giving/Receiving, Purpose `ために`, Appearance `そう`, Excess/Ease, Assumptions `場合は`) | `muse/zoro-lessons-n4-b4` | `5 kaiwa` + `15–20` key scenes + QA Contact Sheet |
