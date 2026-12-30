@@ -81,3 +81,9 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Zoro N5-B5 (L22–25) complete
+- Branch `muse/zoro-lessons-n5-b5` from origin/main, commit `51854a3`, not merged, hep untouched.
+- 20 images: L22–25 each kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp under `public/images/lessons/lesson-XX/`.
+- QA contact sheet `docs/qa/lesson-batches/n5-b5-contact-sheet.png` viewed; style consistent, cast locks, no readable text/bubbles/stick figures. N5-B5 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
+- Flags: tiny illegible line marks on floor-plan/magazine props; L25 mondai-2-1 uses thought cloud for world-travel daydream. N5 batches complete; paused before N4-B1.
