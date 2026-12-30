@@ -85,3 +85,7 @@
 ## 2026-12-30 — Directive 3 N4-B3 (L36–40) DONE — Zoro
 - Branch `muse/zoro-lessons-n4-b3` from origin/main, commit `6f1c621`, 25 images (kaiwa 1280×720 + 4 scenes 800×600 per lesson), QA `docs/qa/lesson-batches/n4-b3-contact-sheet.png` viewed, plan checked off, `npm run build` 0 errors. Not merged, hep untouched. Paused for Ken gate before N4-B4.
 - Flags: L39 mondai-2-1 distant accident indistinct (traffic jam clear); L36 kaiwa Sato stretches in blazer.
+
+## 2026-12-30 — Directive 3 N4-B3 small fixes DONE — Zoro
+- Branch `muse/zoro-lessons-n4-b3`, fix commit `64d22c2`: L36 kaiwa Sato now in teal athletic zip jacket + leggings + running shoes stretching in park (no blazer); L39 mondai-2-1 traffic jam cause clear — stopped bumper-to-bumper cars with brake lights, orange cones + striped barricade narrowing lane ahead, no graphic accident.
+- QA contact sheet refreshed `docs/qa/lesson-batches/n4-b3-contact-sheet.png`, viewed; `npm run build` 0 errors. Not merged, hep untouched. Paused for Ken gate before N4-B4.
