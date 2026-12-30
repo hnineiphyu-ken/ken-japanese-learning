@@ -81,3 +81,10 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## N4-B5 (L46-50) — Zoro, 2026-12-30
+- Final batch done: 25 images (5 kaiwa 1280x720 + 20 scenes 800x600 webp) public/images/lessons/lesson-46..50/
+- L46 just-done, L47 hearsay, L48 causative, L49 honorifics, L50 humble/farewell
+- QA: docs/qa/lesson-batches/n4-b5-contact-sheet.png viewed, style consistent, no text/bubbles
+- LESSON-BATCH-PLAN N4-B5 checked off. npm run build 0 errors.
+- Flags: L46 groom ring mostly hidden; L47 kaiwa storm already raining slightly strong.
