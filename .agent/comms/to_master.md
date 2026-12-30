@@ -88,3 +88,7 @@
 - QA: docs/qa/lesson-batches/n4-b5-contact-sheet.png viewed, style consistent, no text/bubbles
 - LESSON-BATCH-PLAN N4-B5 checked off. npm run build 0 errors.
 - Flags: L46 groom ring mostly hidden; L47 kaiwa storm already raining slightly strong.
+
+## N4-B5 small fixes — Zoro, 2026-12-30
+- `ad9f461`: L47 kaiwa storm gathering not yet raining (dark clouds, wind-bent trees, dry street/glass, no rain streaks); L46 mondai-2-2 newlyweds groom gold ring clearly visible beside bride's ring.
+- Contact sheet refreshed docs/qa/lesson-batches/n4-b5-contact-sheet.png, viewed. npm run build 0 errors.
