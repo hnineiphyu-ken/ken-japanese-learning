@@ -81,3 +81,10 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Gojo: Lesson 1 Modern Anime Gate 1 Pilot (6 images)
+- Branch `muse/gojo-lesson1-modern-anime` from origin/main (`f23a843`); hep untouched, no self-merge.
+- Pilot assets in `docs/qa/lesson-01/`: `lesson-01-kaiwa.webp` (16:9 1280×720, from approved style anchor), portraits `lesson-01-renshuu-b-{miller,sato,santos}.webp` (1:1 512×512, #F6F8FC backdrop), mini-scenes `lesson-01-mondai-2-rei-1.webp` (night greeting) + `lesson-01-mondai-2-2.webp` (age/child), both 4:3 800×600.
+- All fresh generations per art bible: no img2img textbook trace, no speech bubbles/text/borders, no stick figures; cast lock + anatomy check (two legs/feet) verified.
+- QA contact sheet: `docs/qa/lesson-01/pilot-contact-sheet.png`. Commit `edac7bc`.
+- Awaiting Ken/Yuki Gate 1 sign-off before Gate 2 full Lesson 1 set.
