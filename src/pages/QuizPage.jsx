@@ -378,8 +378,8 @@ export default function QuizPage({ level: propLevel }) {
     <div>
       {/* Hero Card */}
       <div className="hero-card quiz-hero-card">
-        <div className="hero-tag">{isN4 ? 'JLPT N4 Practice · 初級 II' : 'JLPT N5 Practice · 初級 I'}</div>
-        <h1 className="hero-title">Interactive Quiz (練習問題) — {isN4 ? 'JLPT N4' : 'JLPT N5'}</h1>
+        <div className="hero-tag">{isN4 ? <>JLPT N4 Practice · <RubyText text="初級" /> II</> : <>JLPT N5 Practice · <RubyText text="初級" /> I</>}</div>
+        <h1 className="hero-title">Interactive Quiz (<RubyText text="練習問題" />) — {isN4 ? 'JLPT N4' : 'JLPT N5'}</h1>
         <p className="hero-desc">
           {isN4
             ? 'Lessons 26–50 အတွင်းရှိ N4 ဝေါဟာရ၊ သဒ္ဒါပုံစံများ နှင့် စကားဆက် (Particles & Conjunctions) များကို ဖတ်နည်း Furigana နှင့် အသံထွက်ပါဝင်သော Quiz ဖြင့် လေ့ကျင့်ပါ။'
@@ -605,7 +605,7 @@ export default function QuizPage({ level: propLevel }) {
                       >
                         {lessonNumbers.map(l => (
                           <option key={l} value={l}>
-                            Minna no Nihongo Lesson {l} (第{l}課)
+                            Minna no Nihongo Lesson {l} (<RubyText text={`第${l}課`} />)
                           </option>
                         ))}
                       </select>
@@ -622,7 +622,7 @@ export default function QuizPage({ level: propLevel }) {
                           >
                             {lessonNumbers.map(l => (
                               <option key={l} value={l}>
-                                Lesson {l} (第{l}課)
+                                Lesson {l} (<RubyText text={`第${l}課`} />)
                               </option>
                             ))}
                           </select>
@@ -637,7 +637,7 @@ export default function QuizPage({ level: propLevel }) {
                           >
                             {lessonNumbers.filter(l => l >= rangeFrom).map(l => (
                               <option key={l} value={l}>
-                                Lesson {l} (第{l}課)
+                                Lesson {l} (<RubyText text={`第${l}課`} />)
                               </option>
                             ))}
                           </select>

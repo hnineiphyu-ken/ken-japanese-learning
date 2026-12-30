@@ -381,7 +381,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               {isN4 ? 'N4' : 'N5'} · Lesson {currentLessonNum}
             </span>
             <span className="study-sticky-title jp">
-              第{currentLessonNum}課 · {meta?.jp || meta?.t}
+              第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
             </span>
           </div>
           <div className="study-sticky-arrows">
@@ -419,7 +419,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               className="study-step-tab"
               onClick={() => goStep(s.id)}
             >
-              <span className="study-step-jp jp">{s.jp}</span>
+              <span className="study-step-jp jp"><RubyText text={s.jp} /></span>
               <span className="study-step-sub">{s.shortLabel}</span>
             </button>
           ))}
@@ -472,7 +472,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                 <span className="study-rail-num">{s.num}</span>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '13px', fontWeight: 800 }}>{s.label}</div>
-                  <div className="jp" style={{ fontSize: '11px', opacity: 0.78 }}>{s.jp}</div>
+                  <div className="jp" style={{ fontSize: '11px', opacity: 0.78 }}><RubyText text={s.jp} /></div>
                 </div>
               </button>
             ))}
@@ -500,7 +500,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                       whiteSpace: 'nowrap'
                     }}
                   >
-                    {g.no || idx + 1}. {g.title || g.point}
+                    {g.no || idx + 1}. <RubyText text={g.title || g.point} />
                   </a>
                 ))}
               </div>
@@ -514,7 +514,7 @@ export default function LessonDetailPage({ level: propLevel }) {
             <span className="study-step-meta">
               <span>Lesson {currentLessonNum} · Step {stepIndex + 1}/5</span>
               <span>·</span>
-              <span className="jp">{STEPS[stepIndex]?.jp}</span>
+              <span className="jp"><RubyText text={STEPS[stepIndex]?.jp} /></span>
             </span>
 
             <div className="study-toggle-group">
@@ -615,14 +615,14 @@ export default function LessonDetailPage({ level: propLevel }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span className="study-soft-badge alt">📚 Reference</span>
                     <h3 style={{ fontSize: '16px', fontWeight: 900, margin: 0 }}>
-                      参考語彙と情報 (Useful Charts &amp; Reference Notes)
+                      <RubyText text="参考語彙と情報" /> (Useful Charts &amp; Reference Notes)
                     </h3>
                   </div>
 
                   {referenceNotes.map((refBlock, rIdx) => (
                     <div key={rIdx} className="grammar-subrule">
                       <div className="grammar-subrule-label">
-                        {refBlock.title}{showMeaning && refBlock.titleMy ? ` — ${refBlock.titleMy}` : ''}
+                        <RubyText text={refBlock.title} />{showMeaning && refBlock.titleMy ? ` — ${refBlock.titleMy}` : ''}
                       </div>
                       {showMeaning && refBlock.noteMy && (
                         <div className="grammar-subrule-text">{refBlock.noteMy}</div>
@@ -737,7 +737,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                                         )}
                                         {ex.ans && (
                                           <div style={{ fontSize: '12.5px', color: 'var(--primary)', fontWeight: 700, marginTop: '2px' }}>
-                                            ➔ {ex.ans}
+                                            ➔ <RubyText text={ex.ans} />
                                           </div>
                                         )}
                                       </div>
@@ -785,7 +785,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                                 )}
                                 {ex.ans && (
                                   <div style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 700, marginTop: '2px' }}>
-                                    ➔ {ex.ans}
+                                    ➔ <RubyText text={ex.ans} />
                                   </div>
                                 )}
                               </div>
@@ -815,14 +815,14 @@ export default function LessonDetailPage({ level: propLevel }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span className="study-soft-badge alt">📚 Reference</span>
                     <h3 style={{ fontSize: '16px', fontWeight: 900, margin: 0 }}>
-                      参考語彙と情報 (Useful Charts &amp; Reference Notes)
+                      <RubyText text="参考語彙と情報" /> (Useful Charts &amp; Reference Notes)
                     </h3>
                   </div>
 
                   {referenceNotes.map((refBlock, rIdx) => (
                     <div key={rIdx} className="grammar-subrule">
                       <div className="grammar-subrule-label">
-                        {refBlock.title}{showMeaning && refBlock.titleMy ? ` — ${refBlock.titleMy}` : ''}
+                        <RubyText text={refBlock.title} />{showMeaning && refBlock.titleMy ? ` — ${refBlock.titleMy}` : ''}
                       </div>
                       {showMeaning && refBlock.noteMy && (
                         <div className="grammar-subrule-text">{refBlock.noteMy}</div>
@@ -863,7 +863,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                 <div className="grammar-card">
                   <div>
                     <h2 style={{ fontSize: '16.5px', fontWeight: 900, margin: 0 }}>
-                      第{currentLessonNum}課 文型 (Core Sentence Patterns)
+                      <RubyText text={`第${currentLessonNum}課 文型`} /> (Core Sentence Patterns)
                     </h2>
                     <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
                       ဒီသင်ခန်းစာအတွက် အဓိကဝါကျတည်ဆောက်ပုံများ။
@@ -876,7 +876,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
                             <span className="study-soft-badge">Pattern {b.no}</span>
-                            {b.pattern && <span className="word-tag" style={{ fontSize: '11px', fontWeight: 800 }}>{b.pattern}</span>}
+                            {b.pattern && <span className="word-tag" style={{ fontSize: '11px', fontWeight: 800 }}><RubyText text={b.pattern} /></span>}
                           </div>
                           <div className="jp ruby-text" style={{ fontSize: '16px', fontWeight: 800 }}>
                             <RubyText text={b.jp} reading={b.rd || ''} />
@@ -898,7 +898,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                 <div className="grammar-card">
                   <div>
                     <h2 style={{ fontSize: '16.5px', fontWeight: 900, margin: 0 }}>
-                      第{currentLessonNum}課 例文 (Example Q&amp;A Dialogues)
+                      <RubyText text={`第${currentLessonNum}課 例文`} /> (Example Q&amp;A Dialogues)
                     </h2>
                     <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: '3px 0 0' }}>
                       နေ့စဉ်သုံး အမေး/အဖြေ နမူနာစာကြောင်းတွဲများ။
@@ -1099,7 +1099,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               </div>
             ) : (
               <div className="coming-soon-card">
-                <h4>Lesson {currentLessonNum} Dialogue (会話)</h4>
+                <h4>Lesson {currentLessonNum} Dialogue (<RubyText text="会話" />)</h4>
                 <p style={{ color: 'var(--muted)', fontSize: '13px' }}>Dialogue coming soon.</p>
               </div>
             )
@@ -1187,7 +1187,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                             onClick={() => selectQuizOpt(opt, oIdx)}
                             style={{ textAlign: 'left', padding: '12px 14px', fontSize: '13.5px', fontWeight: 800 }}
                           >
-                            {opt.text}
+                            <RubyText text={opt.text} />
                           </button>
                         );
                       })}

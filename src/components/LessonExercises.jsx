@@ -264,7 +264,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
     return (
       <div className="coming-soon-card">
         <h4 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 6px', color: 'var(--ink)' }}>
-          Lesson {lessonNum} Exercises (練習・問題)
+          Lesson {lessonNum} Exercises (<RubyText text="練習・問題" />)
         </h4>
         <p style={{ color: 'var(--muted)', fontSize: '13.5px', maxWidth: '480px', margin: '0 auto 14px' }}>
           Textbook exercises for Lesson {lessonNum} will be added soon.
@@ -314,7 +314,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
             className="ex-pill-btn"
             onClick={() => setActiveSubTab(t.id)}
           >
-            <span className="ex-pill-title jp">{t.title}</span>
+            <span className="ex-pill-title jp"><RubyText text={t.title} /></span>
             <span className="ex-pill-sub">{t.sub}</span>
           </button>
         ))}
@@ -328,7 +328,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <span className="study-soft-badge">A-{idx + 1}</span>
                 <span className="jp" style={{ fontSize: '16px', fontWeight: 800, color: 'var(--ink)' }}>
-                  {item.pattern}
+                  <RubyText text={item.pattern} />
                 </span>
               </div>
 
@@ -364,7 +364,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   {item.patterns.map((p, pIdx) => (
                     <div key={pIdx} className="grammar-example-row" style={{ background: 'var(--bg-card-subtle)' }}>
-                      <span className="jp" style={{ fontSize: '14px', fontWeight: 700 }}>{p.pattern}</span>
+                      <span className="jp" style={{ fontSize: '14px', fontWeight: 700 }}><RubyText text={p.pattern} /></span>
                     </div>
                   ))}
                 </div>
@@ -395,7 +395,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                       fontSize: '12px'
                     }}
                   >
-                    <div style={{ fontWeight: 800 }}>{c.flag} {c.name} {c.age ? `(${c.age}歳)` : ''}</div>
+                    <div style={{ fontWeight: 800 }}>{c.flag} <RubyText text={c.name} /> {c.age ? <>({c.age}<RubyText text="歳" />)</> : ''}</div>
                     <div style={{ color: 'var(--muted)', fontSize: '11px' }}>{[c.country, c.job].filter(Boolean).join(' · ')}</div>
                   </div>
                 ))}
@@ -422,7 +422,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
             <div className="grammar-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                 <h3 style={{ fontSize: '15.5px', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
-                  {activeDrill.title}
+                  <RubyText text={activeDrill.title} />
                 </h3>
                 <div style={{ display: 'flex', gap: '6px' }}>
                   <button
@@ -450,7 +450,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                 <div className="grammar-formula-box" style={{ color: 'var(--ink)', background: 'var(--bg-card-subtle)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                     <span style={{ fontSize: '11.5px', color: 'var(--primary)', fontWeight: 900 }}>
-                      例 (Example){activeDrill.example.prompt ? ` — ${activeDrill.example.prompt}` : ''}
+                      例 (Example){activeDrill.example.prompt ? <> — <RubyText text={activeDrill.example.prompt} /></> : ''}
                     </span>
                     <SmallAudioButton text={activeDrill.example.rd || activeDrill.example.jp} />
                   </div>
@@ -556,7 +556,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
               <div key={item.no} className="grammar-card">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                   <span className="study-soft-badge">Dialogue {item.no}</span>
-                  <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink)' }}>{item.title}</span>
+                  <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink)' }}><RubyText text={item.title} /></span>
                 </div>
                 {showMeaning && item.descMy && (
                   <p style={{ fontSize: '12.5px', color: 'var(--muted)', margin: 0 }}>{item.descMy}</p>
@@ -567,7 +567,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                     <div key={lIdx} className={`kaiwa-bubble ${lIdx % 2 === 1 ? 'alt' : ''}`}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1 }}>
                         <span className={`study-soft-badge ${lIdx % 2 === 0 ? 'neutral' : 'alt'}`}>
-                          {ln.speaker}
+                          <RubyText text={ln.speaker} />
                         </span>
                         <div style={{ flex: 1 }}>
                           <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800 }}>
@@ -607,7 +607,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                           {sub.lines.map((sl, sIdx) => (
                             <div key={sIdx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginTop: '4px' }}>
                               <div style={{ fontSize: '13.5px', fontWeight: 700 }} className="jp ruby-text">
-                                <span style={{ color: 'var(--muted)', marginRight: '4px' }}>{sl.speaker}:</span>
+                                <span style={{ color: 'var(--muted)', marginRight: '4px' }}><RubyText text={sl.speaker} />:</span>
                                 <RubyText text={sl.jp} reading={sl.rd} />
                               </div>
                               <SmallAudioButton text={sl.rd || sl.jp} />
@@ -644,7 +644,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
           {activeMondai && (
             <div className="grammar-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                <h3 style={{ fontSize: '15.5px', fontWeight: 900, margin: 0 }}>{activeMondai.title}</h3>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 900, margin: 0 }}><RubyText text={activeMondai.title} /></h3>
                 {activeMondai.items.length > 0 && (
                   <div style={{ display: 'flex', gap: '6px' }}>
                     <button
@@ -672,7 +672,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
               {activeMondai.passage && (
                 <div className="grammar-subrule">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span className="grammar-subrule-label">Reading Passage (読解)</span>
+                    <span className="grammar-subrule-label">Reading Passage (<RubyText text="読解" />)</span>
                     <SmallAudioButton text={activeMondai.passageRd || activeMondai.passage} />
                   </div>
                   <div className="jp ruby-text" style={{ fontSize: '15px', fontWeight: 800, whiteSpace: 'pre-line' }}>
@@ -716,7 +716,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                             {it.options.map((opt, oIdx) => {
                               if (!interactiveMcq) {
                                 return (
-                                  <span key={oIdx} className="word-tag" style={{ fontSize: '12px' }}>{opt}</span>
+                                  <span key={oIdx} className="word-tag" style={{ fontSize: '12px' }}><RubyText text={opt} /></span>
                                 );
                               }
                               const isPicked = picked === opt;
@@ -736,7 +736,7 @@ export default function LessonExercises({ lessonNum, exercisesData, showRomaji =
                                   className={cls}
                                   onClick={() => chooseMondaiOption(key, opt)}
                                 >
-                                  {opt}
+                                  <RubyText text={opt} />
                                 </button>
                               );
                             })}

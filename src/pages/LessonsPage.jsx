@@ -149,7 +149,7 @@ export default function LessonsPage({ level: propLevel }) {
               <div>
                 <div className="lesson-dir-top">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    <span className="lesson-dir-badge">第{meta.l}課</span>
+                    <span className="lesson-dir-badge"><RubyText text={`第${meta.l}課`} /></span>
                     {hasPdfGuide && (
                       <span className="study-soft-badge alt">
                         PDF Guide

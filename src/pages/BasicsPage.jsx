@@ -106,7 +106,7 @@ export default function BasicsPage() {
       {/* Hero Card */}
       <div className="hero-card">
         <div className="hero-tag">Grammar &amp; Number Foundation</div>
-        <h1 className="hero-title">Essential Basics (基本)</h1>
+        <h1 className="hero-title">Essential Basics (<RubyText text="基本" />)</h1>
         <p className="hero-desc">
           ဂျပန်ဂဏန်း (၀ မှ သိန်း ၁,၀၀၀)၊ ရေတွက်နည်း ၁၁ မျိုး၊ နေ့စဉ်နှုတ်ဆက်စကား ၂၀ ခု၊ အချိန်နာရီ နှင့် ပြက္ခဒိန်ရက်စွဲများကို အသံထွက်နှင့်တကွ လေ့လာပါ။
         </p>
@@ -201,7 +201,7 @@ export default function BasicsPage() {
           {currentGreetings.map((g, idx) => (
             <div key={idx} className="rt-row">
               <span className="rt-n">{(greetPage - 1) * GREET_PER_PAGE + idx + 1}.</span>
-              <span className="rt-j jp">{g.jp}</span>
+              <span className="rt-j jp"><RubyText text={g.jp} /></span>
               <span className="rt-r">{g.rom}</span>
               <span className="rt-m">
                 {g.en} · {g.my}

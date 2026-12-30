@@ -122,10 +122,10 @@ export default function KotobaPage({ level: propLevel }) {
       {/* Hero Card */}
       <div className="hero-card">
         <div className="hero-tag">
-          {isN4 ? 'JLPT N4 Lexicon · 初級 II' : 'JLPT N5 Lexicon · 初級 I'}
+          {isN4 ? <>JLPT N4 Lexicon · <RubyText text="初級" /> II</> : <>JLPT N5 Lexicon · <RubyText text="初級" /> I</>}
         </div>
         <h1 className="hero-title">
-          Kotoba Vocabulary (単語) — {isN4 ? 'JLPT N4' : 'JLPT N5'}
+          Kotoba Vocabulary (<RubyText text="単語" />) — {isN4 ? 'JLPT N4' : 'JLPT N5'}
         </h1>
         <p className="hero-desc">
           {isN4
@@ -171,7 +171,7 @@ export default function KotobaPage({ level: propLevel }) {
           </option>
           {lessonList.map(l => (
             <option key={l} value={l}>
-              Lesson {l} (第{l}課)
+              Lesson {l} (<RubyText text={`第${l}課`} />)
             </option>
           ))}
         </select>
