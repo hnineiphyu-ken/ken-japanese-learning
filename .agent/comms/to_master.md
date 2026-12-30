@@ -87,3 +87,10 @@
 - 25 images: L2-L6 each kaiwa 1280x720 + renshuu-c1/c2 + mondai-2-1/2-2 800x600 webp in `public/images/lessons/lesson-0X/`; cast portraits reused exact from Batch 0 branch in `public/images/lessons/cast/`.
 - QA contact sheet `docs/qa/lesson-batches/n5-b1-contact-sheet.png` viewed: style consistent, no text/speech bubbles/stick figures. N5-B1 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
 - Flags: L2 renshuu-c1 far book reads near-desk; L3 mondai-2-2 pointing arm passes in front of Miller; L6 mondai-2-1 tennis reads doubles same-side. Paused before N5-B2 for Ken gate.
+
+## 2026-12-30 — Zoro N5-B1 small fixes DONE
+- Branch `muse/zoro-lessons-n5-b1`, commit `4a5b873`, not merged, hep untouched. Ken chose small fixes before N5-B2.
+- L2 renshuu-c1: Sato points to blank blue book on distant desk, rows of desks between, near notebook contrast — far reads clearly, no text.
+- L3 mondai-2-2: Sato points left toward cafe entrance, arm no longer crosses Miller; Miller arms relaxed.
+- L6 mondai-2-1 tennis: net center frame, Sato left / Karina right opposite sides.
+- Contact sheet refreshed `docs/qa/lesson-batches/n5-b1-contact-sheet.png`, viewed. `npm run build` 0 errors. Paused before N5-B2.
