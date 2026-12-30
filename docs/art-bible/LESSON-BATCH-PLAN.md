@@ -31,7 +31,7 @@
 ### Pilot & Shared Cast Foundation
 | Status | Batch ID | Scope | Branch | Key Deliverables |
 |---|---|---|---|---|
-| `[~]` In Progress (`Gojo`) | **Pilot-L1** | **N5 Lesson 1** (Gate 1 Passed `9.9/10`, Gate 2 completing) | `muse/gojo-lesson1-modern-anime` | Full Lesson 1 set (`kaiwa` + `b` portraits + `c/mondai` scenes) |
+| `[~]` Handed to `Zoro` | **Pilot-L1** | **N5 Lesson 1** (Gojo Gate 1 Passed `9.9/10`; **Zoro completes Gate 2**) | `muse/zoro-lesson1-modern-anime` | Reuse Gojo Gate 1 approved assets + complete remaining Lesson 1 set (`kaiwa` + `b` portraits + `c/mondai` scenes) + QA Contact Sheet |
 | `[ ]` Pending | **Batch-0** | **Shared Master Cast Portraits** (`12–15` recurring characters) | `muse/zoro-lessons-batch0-cast` | `public/images/lessons/cast/*.webp` (`Miller, Sato, Yamada, Santos, Karina, Watt, Gupta, Tawapon, Schmidt, Maria, Kimura, Watanabe, Boy/Girl Kids`) + `docs/qa/lesson-batches/batch-0-cast-sheet.png` |
 
 ### JLPT N5 Batches (`Lessons 2 – 25`)

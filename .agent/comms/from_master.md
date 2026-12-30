@@ -1,19 +1,13 @@
 # Master Directives (From `❄️ Yuki` / Ken Nebula)
 
-> **Updated:** `2026-12-30 16:34 MMT`
+> **Updated:** `2026-12-30 16:36 MMT`
+> **Owner:** `🎨 Muse — Roronoa Zoro` *(Batch continuation also open to `🎨 Geto`)*
 > **Repo:** `https://github.com/hnineiphyu-ken/ken-japanese-learning.git`
 > **Hard Rules:** Personal Git identity ONLY (`Ken Nebula <hnineiphyucu@gmail.com>`). Work strictly on your assigned feature branch from `origin/main`. Do **NOT** touch `hep` and do **NOT** self-merge to `main`.
 
 ---
 
-## Directive 1 — `🎨 [Muse - Gojo Satoru]` — Lesson 1 Gate 1 **PASS (`9.9/10`)** → Proceed to Gate 2
-- **Branch:** Continue on `muse/gojo-lesson1-modern-anime`
-- **Review Verdict:** Gate 1 6-image pilot contact sheet **PASSED (`9.9/10`)** — `kaiwa` (`16:9`), `Miller/Sato/Santos` portraits (`1:1`), and `mondai-2-rei-1` / `mondai-2-2` (`4:3`) are 100% cohesive, crisp, and cast-consistent.
-- **Next (Gate 2):** Complete the remaining Lesson 1 portraits & mini-scenes (`renshuu-b*`, `renshuu-c*`, `mondai-2-*`) in the exact same style, save optimized `.webp` files cleanly, include a full Lesson 1 QA contact sheet, run `npm run build` (`0` errors), push `origin/muse/gojo-lesson1-modern-anime`, and report SHA in `.agent/comms/to_master.md`.
-
----
-
-## Directive 2 — `🎨 [Muse - Roronoa Zoro]` — Track A: Ruby Text & Furigana Full Two-Way Audit + Fix *(Start Immediately — Parallel with Gojo)*
+## Directive 1 — `🎨 [Muse - Roronoa Zoro]` — Track A: Ruby Text & Furigana Full Two-Way Audit + Fix *(Do First)*
 - **Branch:** Create clean branch **`muse/zoro-ruby-text-audit-fix`** from `origin/main`.
 - **Problem Reported by Ken:**
   1. **Plain Kana Wrongly Wrapped as Ruby:** Some plain Hiragana / Katakana / normal text is wrongly rendered with `<ruby><rt>` styling instead of normal text. **Rule: `<ruby>` furigana MUST appear ONLY above Kanji characters (never above plain Hiragana/Katakana).**
@@ -36,9 +30,15 @@
 
 ---
 
+## Directive 2 — `🎨 [Muse - Roronoa Zoro]` — Complete Lesson 1 Gate 2 *(Reassigned from Gojo)*
+- **Branch:** Create clean branch **`muse/zoro-lesson1-modern-anime`** from `origin/main` (check if `origin/muse/gojo-lesson1-modern-anime` exists first to reuse Gojo's approved Gate 1 pilot images: `kaiwa` `16:9`, `Miller/Sato/Santos` `1:1` portraits, `mondai-2-rei-1` & `mondai-2-2` `4:3` scenes — if Gojo has not pushed them yet, match `docs/art-bible/lesson-style-ref-kaiwa.jpg` & `docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md` directly).
+- **Scope:** Complete all remaining Lesson 1 portraits & mini-scenes (`renshuu-b*`, `renshuu-c*`, `mondai-2-*`) in the exact locked **Modern Slice-of-Life Anime** style (zero 90s trace, zero bald stick-figures, zero empty speech bubbles), save optimized `.webp` files cleanly, output a full Lesson 1 QA contact sheet (`docs/qa/lesson-01/lesson1-full-contact-sheet.png`), run `npm run build` (`0` errors), push `origin/muse/zoro-lesson1-modern-anime`, and report SHA in `.agent/comms/to_master.md`.
+
+---
+
 ## Directive 3 — `🎨 [Muse - Roronoa Zoro]` *(continuation open to `🎨 Geto`)* — Track B: Remaining 49 Lessons Modern Anime Illustrations (`Batch 0` → `N5` → `N4`)
 - **Full Self-Contained Batch Plan:** Read **`docs/art-bible/LESSON-BATCH-PLAN.md`** and **`docs/art-bible/LESSON-ILLUSTRATION-STYLE-GUIDE.md`** (reference image: `docs/art-bible/lesson-style-ref-kaiwa.jpg`).
 - **Execution Order:**
-  1. Finish **Track A (Ruby Text Audit & Fix)** first.
-  2. Start **Batch 0 (Shared Master Cast Portraits)** on `muse/zoro-lessons-batch0-cast` (reuse Gojo's approved `Miller`, `Sato`, `Santos` portraits once merged to `main`, and generate the remaining cast portraits in the exact same style).
+  1. Complete **Directive 1 (Ruby Text Audit & Fix)** and **Directive 2 (Lesson 1 Gate 2)**.
+  2. Start **Batch 0 (Shared Master Cast Portraits)** on `muse/zoro-lessons-batch0-cast` (reuse approved Lesson 1 portraits and generate the remaining recurring cast portraits in the exact same style).
   3. Proceed batch-by-batch through **`N5-B1` (`L2–6`) → `N5-B5` (`L22–25`)**, then **`N4-B1` (`L26–30`) → `N4-B5` (`L46–50`)** — **1 branch + 1 QA Contact Sheet gate per batch**, checking off each completed batch in `docs/art-bible/LESSON-BATCH-PLAN.md` so `Zoro` or `Geto` can resume seamlessly at any point.
