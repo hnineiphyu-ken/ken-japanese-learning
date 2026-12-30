@@ -37,7 +37,7 @@
 ### JLPT N5 Batches (`Lessons 2 – 25`)
 | Status | Batch ID | Lessons & Core Themes | Branch | Per-Batch Target |
 |---|---|---|---|---|
-| `[ ]` Pending | **N5-B1** | **L2–L6** (Objects `これ/それ`, Places `ここ/そこ`, Time/Daily Schedule, Going/Coming, Food/Actions) | `muse/zoro-lessons-n5-b1` | `5 kaiwa` (`16:9`) + `15–25` key `renshuu/mondai` scenes (`4:3`) + QA Contact Sheet |
+| `[x]` Done 2026-12-30 (25 images, branch muse/zoro-lessons-n5-b1) | **N5-B1** | **L2–L6** (Objects `これ/それ`, Places `ここ/そこ`, Time/Daily Schedule, Going/Coming, Food/Actions) | `muse/zoro-lessons-n5-b1` | `5 kaiwa` (`16:9`) + `15–25` key `renshuu/mondai` scenes (`4:3`) + QA Contact Sheet |
 | `[ ]` Pending | **N5-B2** | **L7–L11** (Tools/Giving-Receiving, Adjectives/Towns, Likes/Skills, Existence `います/あります`, Counters) | `muse/zoro-lessons-n5-b2` | `5 kaiwa` + `15–25` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N5-B3** | **L12–L16** (Past/Comparisons/Seasons, Wants `たい`, Te-form Requests, Permissions/Work, Daily Routine) | `muse/zoro-lessons-n5-b3` | `5 kaiwa` + `15–25` key scenes + QA Contact Sheet |
 | `[ ]` Pending | **N5-B4** | **L17–L21** (Nai-form/Health, Hobbies/Dictionary-form, Experiences `たことがある`, Plain Style, Opinions) | `muse/zoro-lessons-n5-b4` | `5 kaiwa` + `15–25` key scenes + QA Contact Sheet |
