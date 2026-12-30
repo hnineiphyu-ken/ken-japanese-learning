@@ -81,3 +81,9 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## Directive 3 N4-B2 (L31–35) — DONE (2026-12-30, Zoro)
+- **Branch:** `muse/zoro-lessons-n4-b2` from origin/main (not merged, hep untouched). **Commit:** `c93750a`.
+- **Images:** 25 (5/lesson: kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp) in `public/images/lessons/lesson-31/` … `lesson-35/`. L31 plans/restaurant dream, L32 advice/sick Miller, L33 pictogram signs (symbols only, zero text), L34 origami/instructions, L35 Hakone onsen + Fuji/conditionals. Batch 0 cast locks, adult outfits, no school uniform, no text/bubbles/stick/90s.
+- **QA:** `docs/qa/lesson-batches/n4-b2-contact-sheet.png` viewed — style consistent. LESSON-BATCH-PLAN.md N4-B2 checked off. `npm run build` 0 errors.
+- **Flags (minor):** L32 kaiwa desk papers tiny illegible scribbles; L32 renshuu-c2 alarm clock slightly cropped at right edge (tick marks only); L32 mondai-2-2 Gupta skin tone slightly lighter than ref; L33 Tanaka wears glasses.
