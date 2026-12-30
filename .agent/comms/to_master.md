@@ -90,3 +90,8 @@
 - QA contact sheet: `docs/qa/lesson-batches/n4-b4-contact-sheet.png` (viewed: style consistent, cast lock, adult outfits, no text/bubbles/stick/90s)
 - LESSON-BATCH-PLAN.md N4-B4 checked off; `npm run build` 0 errors
 - Paused for Ken gate; N4-B5 not started.
+
+## 2026-12-30 — Zoro: N4-B4 small fixes
+- Commit: `0b8a400` fix(lesson-art): N4-B4 small fixes blank board, Sato casual, mirror reflection
+- L43 kaiwa A-frame board blank; L42 renshuu-c2 Sato home casual cardigan (no blazer); L44 kaiwa mirror frame + glass glare, reflection clearly one Maria
+- Contact sheet refreshed docs/qa/lesson-batches/n4-b4-contact-sheet.png (viewed); npm run build 0 errors; paused, N4-B5 not started.
