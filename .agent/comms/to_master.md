@@ -81,3 +81,10 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## Directive 3 N5-B2 (L7–L11) — DONE (Zoro, 2026-12-30, awaiting Ken gate)
+- **Branch:** `muse/zoro-lessons-n5-b2` from origin/main (not merged, hep untouched). **Commit:** `c31398b`.
+- **What:** 25 images (5/lesson: kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp) at `public/images/lessons/lesson-07/` … `lesson-11/`. L7 tools/giving-receiving, L8 adjectives/towns, L9 likes/skills, L10 existence/positions, L11 counters (7 tables / 4 apples / 3 people+2 dogs / 5 envelopes verified exact).
+- **Style:** Modern slice-of-life anime per style guide, cast locks consistent, zero text/speech bubbles/stick figures.
+- **QA:** `docs/qa/lesson-batches/n5-b2-contact-sheet.png` viewed; N5-B2 checked off in LESSON-BATCH-PLAN.md; `npm run build` 0 errors.
+- **Flags (minor):** L9 kaiwa tickets read slightly like blank papers; L9 piano sheet music faint abstract notation; L10 post office uses red 〒 symbol; L11 market background produce piles distant.
