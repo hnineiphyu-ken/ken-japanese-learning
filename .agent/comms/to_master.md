@@ -81,3 +81,11 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Zoro Directive 3 N5-B3 (L12–L16) DONE
+- Branch: `muse/zoro-lessons-n5-b3` from origin/main, not merged, hep untouched.
+- Commit: `9caf69e` — 25 images (5/lesson: kaiwa 1280×720 + renshuu-c1/c2 + mondai-2-1/2-2 800×600 webp) in `public/images/lessons/lesson-12/` … `lesson-16/`.
+- L12 past/comparisons (Gion return, rain, exam, sea-vs-mountain, Kyoto-vs-Tokyo), L13 wants (restaurant separate bills, car, sushi, France cooking, thirsty), L14 te-form requests (taxi Karina, wait, luggage, phone, writing form), L15 permissions/work (cafe family, photo permission, no-smoking pictogram, office, family dinner), L16 routine (ATM Maria, morning routine, concert→restaurant, Osaka food street, jogging).
+- QA: `docs/qa/lesson-batches/n5-b3-contact-sheet.png` viewed — style consistent, cast lock, no readable text/bubbles/stick figures. Minor flags: L13 kaiwa noren has text-like symbol, L12 mondai-2-2 slightly painterly, tiny illegible marks L15 kaiwa receipt / L16 ATM keypad.
+- LESSON-BATCH-PLAN.md N5-B3 checked off. `npm run build` 0 errors.
+- Paused for Ken gate before N5-B4.
