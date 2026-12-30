@@ -81,3 +81,9 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## 2026-12-30 — Zoro Directive 3 N5-B1 (Lessons 2-6) DONE
+- Branch `muse/zoro-lessons-n5-b1` from origin/main, commit `4a9fd67`, not merged, hep untouched.
+- 25 images: L2-L6 each kaiwa 1280x720 + renshuu-c1/c2 + mondai-2-1/2-2 800x600 webp in `public/images/lessons/lesson-0X/`; cast portraits reused exact from Batch 0 branch in `public/images/lessons/cast/`.
+- QA contact sheet `docs/qa/lesson-batches/n5-b1-contact-sheet.png` viewed: style consistent, no text/speech bubbles/stick figures. N5-B1 checked off in LESSON-BATCH-PLAN.md. `npm run build` 0 errors.
+- Flags: L2 renshuu-c1 far book reads near-desk; L3 mondai-2-2 pointing arm passes in front of Miller; L6 mondai-2-1 tennis reads doubles same-side. Paused before N5-B2 for Ken gate.
