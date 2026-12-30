@@ -331,7 +331,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               {isN4 ? 'JLPT N4' : 'JLPT N5'} · LESSON {currentLessonNum} OF {maxLesson}
             </div>
             <div className="study-topbar-title jp ruby-text">
-              第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
+              <RubyText text={`第${currentLessonNum}課`} /> · <RubyText text={meta?.jp || meta?.t} />
             </div>
             {meta?.d && <div className="study-topbar-sub">{meta.d}</div>}
           </div>
@@ -381,7 +381,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               {isN4 ? 'N4' : 'N5'} · Lesson {currentLessonNum}
             </span>
             <span className="study-sticky-title jp">
-              第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
+              <RubyText text={`第${currentLessonNum}課`} /> · <RubyText text={meta?.jp || meta?.t} />
             </span>
           </div>
           <div className="study-sticky-arrows">
@@ -434,7 +434,7 @@ export default function LessonDetailPage({ level: propLevel }) {
               {isN4 ? 'JLPT N4' : 'JLPT N5'} · LESSON {currentLessonNum}
             </div>
             <div className="study-rail-lesson-title jp ruby-text">
-              第{currentLessonNum}課 · <RubyText text={meta?.jp || meta?.t} />
+              <RubyText text={`第${currentLessonNum}課`} /> · <RubyText text={meta?.jp || meta?.t} />
             </div>
             <div className="study-rail-lesson-nav">
               <button
@@ -1012,7 +1012,7 @@ export default function LessonDetailPage({ level: propLevel }) {
                       </div>
                     )}
                     <h2 className="jp ruby-text" style={{ fontSize: '17px', fontWeight: 900, margin: 0 }}>
-                      第{currentLessonNum}課 会話: <RubyText text={kaiwa.title} reading={kaiwa.titleRd || ''} />{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
+                      <RubyText text={`第${currentLessonNum}課`} /> <RubyText text="会話" />: <RubyText text={kaiwa.title} reading={kaiwa.titleRd || ''} />{kaiwa.titleMy ? ` (${kaiwa.titleMy})` : ''}
                     </h2>
                     {showMeaning && (kaiwa.settingMy || kaiwa.setting || kaiwa.situationMy) && (
                       <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '4px 0 0' }}>

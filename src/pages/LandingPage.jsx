@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ANDROID_APK_URL, ANDROID_APK_VERSION } from '../utils/appRelease';
+import RubyText from '../utils/RubyText';
 
 const TRACKS = [
   {
@@ -83,7 +84,7 @@ export default function LandingPage() {
     <div className="landing-page-container">
       {/* Compact Hero Banner */}
       <section className="portal-hero">
-        <span className="portal-kanji-tag">日本語学習ポータル · JLPT TRACKS</span>
+        <span className="portal-kanji-tag"><RubyText text="日本語学習" className="ruby-compact" />ポータル · JLPT TRACKS</span>
         <h1 className="portal-title">Master Japanese Step by Step</h1>
         <p className="portal-desc">
           မိမိလေ့လာလိုသော JLPT အဆင့်ကို ရွေးချယ်ပြီး သင်ခန်းစာ၊ ဝေါဟာရ၊ အသံထွက် နှင့် လေ့ကျင့်ခန်းများကို အစဉ်လိုက် Self-Study လုပ်နိုင်ပါတယ်။
@@ -136,7 +137,7 @@ export default function LandingPage() {
 
               <div className="track-quick-links">
                 {track.quickLinks.map(ql => (
-                  <Link key={ql.to} to={ql.to} className="quick-chip">{ql.label}</Link>
+                  <Link key={ql.to} to={ql.to} className="quick-chip"><RubyText text={ql.label} className="ruby-compact" /></Link>
                 ))}
               </div>
             </div>

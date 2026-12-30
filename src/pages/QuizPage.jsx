@@ -424,7 +424,7 @@ export default function QuizPage({ level: propLevel }) {
                 className={`quiz-type-card ${quizType === 'kotoba' ? 'active' : ''}`}
                 onClick={() => setQuizType('kotoba')}
               >
-                <div className="quiz-type-icon jp">語</div>
+                <div className="quiz-type-icon jp"><RubyText text="語" reading="ご" className="ruby-compact" /></div>
                 <div className="quiz-type-text">
                   <div className="quiz-type-title">Kotoba</div>
                   <div className="quiz-type-desc">{isN4 ? '918 N4 Vocab' : '1,523 N5 Vocab'}</div>
@@ -436,7 +436,7 @@ export default function QuizPage({ level: propLevel }) {
                 className={`quiz-type-card ${quizType === 'grammar' ? 'active' : ''}`}
                 onClick={() => setQuizType('grammar')}
               >
-                <div className="quiz-type-icon jp">文</div>
+                <div className="quiz-type-icon jp"><RubyText text="文" reading="ぶん" className="ruby-compact" /></div>
                 <div className="quiz-type-text">
                   <div className="quiz-type-title">Grammar</div>
                   <div className="quiz-type-desc">Patterns &amp; Usage</div>
@@ -448,7 +448,7 @@ export default function QuizPage({ level: propLevel }) {
                 className={`quiz-type-card ${quizType === 'conjunction' ? 'active' : ''}`}
                 onClick={() => setQuizType('conjunction')}
               >
-                <div className="quiz-type-icon jp">助</div>
+                <div className="quiz-type-icon jp"><RubyText text="助" reading="じょ" className="ruby-compact" /></div>
                 <div className="quiz-type-text">
                   <div className="quiz-type-title">စကားဆက်</div>
                   <div className="quiz-type-desc">Particles &amp; Links</div>
@@ -461,7 +461,7 @@ export default function QuizPage({ level: propLevel }) {
                   className={`quiz-type-card ${quizType === 'basics' ? 'active' : ''}`}
                   onClick={() => setQuizType('basics')}
                 >
-                  <div className="quiz-type-icon jp">基</div>
+                  <div className="quiz-type-icon jp"><RubyText text="基" reading="き" className="ruby-compact" /></div>
                   <div className="quiz-type-text">
                     <div className="quiz-type-title">Basics</div>
                     <div className="quiz-type-desc">Numbers &amp; Counters</div>

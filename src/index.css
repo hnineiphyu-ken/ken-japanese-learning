@@ -613,6 +613,20 @@ rt {
   line-height: 2 !important;
   display: inline-block;
 }
+/* Compact ruby for nav/icon/chip glyphs: small rt, no layout bloat */
+.ruby-sentence.ruby-compact {
+  line-height: 1.15 !important;
+}
+.ruby-compact rt {
+  font-size: 7px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.75;
+}
+.nav-item .nav-jp .ruby-compact rt,
+.quiz-type-icon .ruby-compact rt {
+  font-size: 7.5px;
+}
 .rt-j .ruby-sentence {
   line-height: 1.85 !important;
   padding-top: 2px;

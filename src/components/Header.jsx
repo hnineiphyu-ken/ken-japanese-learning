@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useActiveLevel } from '../utils/useActiveLevel';
+import RubyText from '../utils/RubyText';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -156,34 +157,34 @@ export default function Header() {
           <div className="mobile-landing-nav-group">
             <div className="mobile-nav-heading">Select Course Track</div>
             <NavLink to="/n5/lessons" className="nav-item">
-              <span className="nav-jp">五</span> <strong>JLPT N5</strong> · Lessons 1–25
+              <span className="nav-jp"><RubyText text="五" reading="ご" className="ruby-compact" /></span> <strong>JLPT N5</strong> · Lessons 1–25
             </NavLink>
             <NavLink to="/n4/lessons" className="nav-item">
-              <span className="nav-jp">四</span> <strong>JLPT N4</strong> · Lessons 26–50
+              <span className="nav-jp"><RubyText text="四" reading="よん" className="ruby-compact" /></span> <strong>JLPT N4</strong> · Lessons 26–50
             </NavLink>
             <NavLink to="/n5/kotoba" className="nav-item">
-              <span className="nav-jp">語</span> N5 Kotoba (1,523 Words)
+              <span className="nav-jp"><RubyText text="語" reading="ご" className="ruby-compact" /></span> N5 Kotoba (1,523 Words)
             </NavLink>
             <NavLink to="/n4/kotoba" className="nav-item">
-              <span className="nav-jp">語</span> N4 Kotoba (918 Words)
+              <span className="nav-jp"><RubyText text="語" reading="ご" className="ruby-compact" /></span> N4 Kotoba (918 Words)
             </NavLink>
             <a href="/kotoba-battle/" className="nav-item">
-              <span className="nav-jp">戦</span> Kotoba Battle (Game)
+              <span className="nav-jp"><RubyText text="戦" reading="せん" className="ruby-compact" /></span> Kotoba Battle (Game)
             </a>
           </div>
         ) : isN4 ? (
           <>
             <NavLink to="/n4/lessons" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">課</span> Lessons (26–50)
+              <span className="nav-jp"><RubyText text="課" reading="か" className="ruby-compact" /></span> Lessons (26–50)
             </NavLink>
             <NavLink to="/n4/kotoba" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">語</span> Kotoba (918 Vocab)
+              <span className="nav-jp"><RubyText text="語" reading="ご" className="ruby-compact" /></span> Kotoba (918 Vocab)
             </NavLink>
             <NavLink to="/n4/quiz" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">問</span> Quiz (N4)
+              <span className="nav-jp"><RubyText text="問" reading="もん" className="ruby-compact" /></span> Quiz (N4)
             </NavLink>
             <NavLink to="/n5/basics" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">基</span> N5 Basics
+              <span className="nav-jp"><RubyText text="基" reading="き" className="ruby-compact" /></span> N5 Basics
             </NavLink>
           </>
         ) : (
@@ -195,16 +196,16 @@ export default function Header() {
               <span className="nav-jp">ア</span> Katakana
             </NavLink>
             <NavLink to="/n5/basics" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">基</span> Basics
+              <span className="nav-jp"><RubyText text="基" reading="き" className="ruby-compact" /></span> Basics
             </NavLink>
             <NavLink to="/n5/kotoba" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">語</span> Kotoba (Vocab)
+              <span className="nav-jp"><RubyText text="語" reading="ご" className="ruby-compact" /></span> Kotoba (Vocab)
             </NavLink>
             <NavLink to="/n5/quiz" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">問</span> Quiz
+              <span className="nav-jp"><RubyText text="問" reading="もん" className="ruby-compact" /></span> Quiz
             </NavLink>
             <NavLink to="/n5/lessons" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-              <span className="nav-jp">課</span> Lessons (1–25)
+              <span className="nav-jp"><RubyText text="課" reading="か" className="ruby-compact" /></span> Lessons (1–25)
             </NavLink>
           </>
         )}
