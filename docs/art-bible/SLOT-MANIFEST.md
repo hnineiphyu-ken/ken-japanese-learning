@@ -36,6 +36,10 @@
   renshuu/mondai fixes depicting that sentence, `theme-only` where no repo
   sentence matches, cast portraits verified) plus
   `verified 2026-12-31 full-size`. No † slot remains brief-only.
+- **‡ MED-fixed 2026-12-31, verified 2026-12-31 full-size:** depiction is
+  the post-redraw scene from MED group A (cast Gupta/Watt/Yamada/Boy;
+  Lesson 1 renshuu-c2/c3, mondai-2-3, renshuu-b-gupta), each viewed
+  full-size against its target scene before claiming.
 - **Status key:**
   - `kaiwa-match` — depicts the lesson 会話 (kaiwa) scene/people.
   - `bunkei-scene` — depicts (approximately) the cited bunkei/reibun sentence;
@@ -56,17 +60,17 @@
 |---|---|---|---|
 | cast/miller.webp | Mike Miller portrait, blond, beige suit, red tie | わたしは マイク・ミラーです。 | bunkei-scene |
 | cast/sato.webp | Sato portrait, black bob, navy suit | — | theme-only |
-| cast/yamada.webp | Yamada portrait, glasses, grey suit, ID lanyard | — | theme-only |
+| cast/yamada.webp ‡ | Yamada redrawn: 38yo mature, rectangular glasses, grey suit, blank ID badge (distinct from Tawapon) | — | theme-only, verified 2026-12-31 full-size (cast portrait verified) |
 | cast/santos.webp | Santos portrait, moustache, navy suit | サントスさんは 学生じゃ ありません。 | bunkei-scene |
 | cast/karina.webp | Karina portrait, long dark wavy hair, cream cardigan | — | theme-only |
-| cast/watt.webp | Watt portrait, glasses + moustache, beige suit | — | theme-only |
-| cast/gupta.webp | Gupta portrait, blue shirt, navy tie | — | theme-only |
+| cast/watt.webp ‡ | Watt redrawn: 45yo target (reads late-40s), grey-streaked brown hair, round glasses, grey-flecked moustache, beige tweed (distinct from Miller) | ワットさんは さくら大学の 先生です。 | bunkei-scene, verified 2026-12-31 full-size |
+| cast/gupta.webp ‡ | Gupta redrawn: 42yo, grey temples, stubble, mature face, light-blue shirt, navy tie | グプタさんは 会社員ですか。 | bunkei-scene, verified 2026-12-31 full-size |
 | cast/tawapon.webp † | Tawapon redrawn: 19-year-old Thai student (was adult doctor in white coat) | — | theme-only, verified 2026-12-31 full-size (cast portrait verified) |
 | cast/schmidt.webp | Schmidt portrait, grey hair + moustache, navy suit | — | theme-only |
 | cast/maria.webp † | Maria redrawn: 37 years old, long hair (was short hair, ~25; L16 teaching point) | マリアさんは 髪が 長いです。 | bunkei-scene, verified 2026-12-31 full-size |
 | cast/kimura.webp | Kimura portrait, ponytail, green blazer | — | theme-only |
 | cast/watanabe.webp | Watanabe portrait, dark suit, green tie | — | theme-only |
-| cast/boy.webp | Boy kid portrait, blue star T-shirt | あそこに 男の子が います。 | bunkei-scene |
+| cast/boy.webp ‡ | Boy Kid redrawn: age ~6 (5–8 canon), round cheeks, large head proportion, blue star T-shirt | あそこに 男の子が います。 | bunkei-scene, verified 2026-12-31 full-size |
 | cast/girl.webp | Girl kid portrait, pink cardigan, hair clip | — | theme-only |
 
 > **Cast canon flags (honest, not fixed here):** the style-guide cast table
@@ -92,15 +96,15 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-01/renshuu-b-watt.webp | Watt portrait | — | theme-only |
 | lesson-01/renshuu-b-tawapon.webp † | Tawapon redrawn: 19-year-old Thai student (was white-coat doctor) | — | theme-only, verified 2026-12-31 full-size (cast portrait verified) |
 | lesson-01/renshuu-b-schmidt.webp | Schmidt portrait | — | theme-only |
-| lesson-01/renshuu-b-gupta.webp | Gupta portrait | — | theme-only |
+| lesson-01/renshuu-b-gupta.webp ‡ | Gupta portrait, identical to fixed cast/gupta.webp (42yo) | グプタさんは 会社員ですか。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-01/renshuu-b-karina.webp | Karina portrait | — | theme-only |
 | lesson-01/renshuu-c1.webp | Sato bows greeting Miller in office | — | theme-only |
-| lesson-01/renshuu-c2.webp | Sato at reception, man shows a card/paper | — | theme-only |
-| lesson-01/renshuu-c3.webp | Yamada introduces Miller to Sato (kaiwa repeat) | kaiwa「初めまして」 | kaiwa-match |
+| lesson-01/renshuu-c2.webp ‡ | Name confirmation: Miller hand-to-ear mishearing, Lee (35, Korean researcher, long ponytail, sage blazer) hand-on-chest correcting her name; no card/paper | 失礼ですが、お名前は？／イーです。 (練習C2) | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-01/renshuu-c3.webp ‡ | Sato introduces Miller to Tanaka (older greying businessman, charcoal suit) in office entrance lobby; Miller bows (練習C3, not a kaiwa duplicate) | 田中さん、おはよう ございます。／こちらは ミラーさんです。 (練習C3) | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-01/mondai-2-rei-1.webp | Sato + Yamada greet on street at night | — | theme-only |
 | lesson-01/mondai-2-1.webp | Sato + Yamada bow on street, daytime | — | theme-only |
 | lesson-01/mondai-2-2.webp | Woman kneels talking to schoolboy with randoseru | — | theme-only |
-| lesson-01/mondai-2-3.webp | Sato talks with a doctor (stethoscope) in clinic lobby | — | theme-only |
+| lesson-01/mondai-2-3.webp ‡ | Wang (29, Chinese doctor, white coat + stethoscope, mature) talks with Sato in hospital waiting area; distinct from 19yo student Tawapon | ワンさんは 医者です。／ワンさんは 29歳です。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ## Lessons 2–6 (N5-B1)
 

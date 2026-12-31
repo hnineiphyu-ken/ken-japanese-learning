@@ -96,3 +96,8 @@
 - **Remaining unverifiable: 5** (unnamed N4-B1/B2 audit slots at contact-sheet resolution; no † slot remains unverifiable).
 - **Honest flags:** style-guide cast table still contradicts Tawapon/Maria canon (flagged, not edited); L19 kaiwa Maria still old curly-auburn look vs new long-hair cast portrait (MED consistency, not fixed in HIGH scope).
 - **Verification:** 31 † rows transformed, 0 `unverifiable (brief-only)` rows left; `npm run build` exit 0.
+
+## 2026-12-31 — Zoro: MED fix group A (style guide canon + slot manifest)
+- Style-guide cast table corrected to repo canon: Tawapon 19 Thai student (NO lab coat), Maria 37 Brazilian long hair, Gupta 42, Watt 45, Yamada 38, Boy/Girl Kid 5-8, plus Miller 28, Sato 29, Santos 39, Karina 24, Schmidt 52, Kimura 29, Lee 35, Wang 29 doctor, Watanabe (age not in repo data). Removed "holding a blank name card" example.
+- SLOT-MANIFEST: ‡ MED-fixed entries for cast gupta/watt/yamada/boy and lesson-01 renshuu-b-gupta, renshuu-c2 (Lee name confirmation), renshuu-c3 (Tanaka introduction), mondai-2-3 (Wang doctor), all verified 2026-12-31 full-size; cast-canon flag updated to fixed with remaining honest flags (L19 Maria look, L1 watt/yamada portraits not synced).
+- `npm run build` 0 errors. No hep, no merge, LOW untouched.
