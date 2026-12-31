@@ -95,3 +95,8 @@
 - Commit: `0b8a400` fix(lesson-art): N4-B4 small fixes blank board, Sato casual, mirror reflection
 - L43 kaiwa A-frame board blank; L42 renshuu-c2 Sato home casual cardigan (no blazer); L44 kaiwa mirror frame + glass glare, reflection clearly one Maria
 - Contact sheet refreshed docs/qa/lesson-batches/n4-b4-contact-sheet.png (viewed); npm run build 0 errors; paused, N4-B5 not started.
+
+## 2026-12-31 — Zoro: HIGH-only fix group E, N4-B4 (L41)
+- Redrawn `public/images/lessons/lesson-41/kaiwa.webp` (1280x720): Miller holds the Kyoto souvenir CUP (indigo/gold floral mug) in both hands showing it off; Yamada beside him comments/gestures, empty-handed. No gift box, no handover from Yamada (cup came from kacho per dialogue). No text/bubbles.
+- Verified full-size; contact sheet v3 `docs/qa/lesson-batches/n4-b4-contact-sheet-v3-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b4-contact-sheet-v3-2026-12-31.png).
+- `npm run build` 0 errors. HIGH only; no MED/LOW touched. Not merged, hep untouched.
