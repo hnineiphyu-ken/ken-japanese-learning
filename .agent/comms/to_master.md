@@ -92,3 +92,8 @@
 - Commit `e9c8818` on `muse/zoro-lessons-n5-b5`, not merged, hep untouched.
 - L22 kaiwa desk/wall floor-plan sheets now blank cream paper (no lines/marks); L22 mondai-2-2 coffee-table magazine blank cover. L25 thought cloud kept.
 - Contact sheet refreshed `docs/qa/lesson-batches/n5-b5-contact-sheet.png`, viewed. `npm run build` 0 errors. Paused before N4-B1.
+
+## HIGH Fix Group C N5-B5 L22 — DONE (Zoro, 2026-12-31, awaiting review)
+- **Branch:** `muse/zoro-lessons-n5-b5` (not merged, hep untouched).
+- **What:** L22 mondai-2-1 regenerated: Sato (Batch-0 cast lock: dark navy-black bob) center-frame in a clothing shop WEARING A BRIGHT RED KNIT SWEATER (red hat removed, no hats anywhere, only red clothing in image), beige pleated skirt; foreground pair points toward/identifies her among muted-color shoppers and garment racks. No text/bubbles. Same path/dims 800×600 webp.
+- **QA:** verified full-size; refreshed `docs/qa/lesson-batches/n5-b5-contact-sheet.png` viewed; `npm run build` 0 errors.
