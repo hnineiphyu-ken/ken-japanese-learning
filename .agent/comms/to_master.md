@@ -128,3 +128,15 @@
 - Each verified full-size; contact sheet refreshed `docs/qa/lesson-batches/n5-b1-contact-sheet.png` (red labels = MED fixes), viewed; copy `lesson-n5-b1-contact-sheet-v4-2026-12-31.png` in your_files/kotoba-battle.
 - Manifest branch NOT edited (coordinator owns); slot->sentence mapping in Zoro MED-B report for coordinator.
 - `npm run build` 0 errors (built in 14.37s).
+
+## 2026-12-31 — Zoro LOW fixes N5-B1 (L2-6) DONE
+- Ken authorized LOW round 2026-12-31; branch `muse/zoro-lessons-n5-b1`, not merged, hep untouched.
+- 6 redrawn same paths/dims (kaiwa 1280x720, scenes 800x600 webp), Modern Slice-of-Life, no text/bubbles/stick figures, verified full-size + contact sheet v5 viewed:
+  - L3 kaiwa: Maria canon 37yo, very long dark-brown wavy hair to waist (curly-auburn lookalike removed), wine counter department-store basement, blank bottle labels.
+  - L3 renshuu-c2: Maria canon long hair gesturing to elevator over there (エレベーターは あそこです).
+  - L5 renshuu-c1: Karina adult university outfit cycling to university campus gate/clock tower (自転車で 大学へ 行きます cue).
+  - L5 renshuu-c2: Miller stepping into stopped taxi at dusk residential street (タクシーで うちへ 帰ります).
+  - L5 mondai-2-2: Miller returning home, briefcase (no suitcase), genkan/slippers/warm interior.
+  - L6 mondai-2-2: Sato+Miller in cinema auditorium, red seat rows, projector beam, popcorn, wordless screen, no text.
+- Contact sheet `lesson-n5-b1-contact-sheet-v5-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
+- Manifest rows for coordinator: lesson-03/kaiwa + renshuu-c2 Maria long-hair depiction; lesson-05/renshuu-c1 -> bunkei-scene 自転車で大学へ; lesson-05/renshuu-c2 depiction; lesson-05/mondai-2-2 return-home theme; lesson-06/mondai-2-2 cinema theme. All verified 2026-12-31 full-size.
