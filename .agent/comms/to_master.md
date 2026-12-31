@@ -103,3 +103,8 @@
 - **Branch:** `muse/zoro-lessons-n4-b1` (pushed, not merged; hep untouched). MED group E only, LOW untouched.
 - **Redrawn 4 (same paths/dims webp, kaiwa 1280×720, mondai 800×600), each verified full-size:** L27 kaiwa Hayashi with real-estate staff, caged small bird on desk, dog/cat prohibition cards (kaiwa「ペットも 飼えますか」); L28 mondai-2-2 Miller jogging at sunrise with daily-habit check calendar (毎朝ジョギングをしています。); L29 mondai-2-1 empty classroom, cracked/open window, curtain blowing, papers scattered (窓が割れています。); L29 mondai-2-2 woman stretching relieved at desk beside finished homework stack in the evening (宿題を全部やってしまいました。).
 - **QA:** No readable gibberish text/bubbles, adult outfits. Contact sheet refreshed `docs/qa/lesson-batches/n4-b1-contact-sheet.png` (all 25, MED-E fixed marked) and viewed; copy at `~/workspace/your_files/kotoba-battle/lesson-n4-b1-contact-sheet-v4-2026-12-31.png`. `npm run build` 0 errors.
+
+## N4-B1 LOW Tiny-Mark Clean (L29) — DONE (Zoro, 2026-12-31)
+- **Branch:** `muse/zoro-lessons-n4-b1` (pushed, not merged; hep untouched). LOW tiny-mark scope only; the 3 N4 LOW redraws are in N4-B2 (L31/L34/L35).
+- **Cleaned 1 (same path/dims 1280×720 webp, verified full-size + zoom crop):** L29 kaiwa tiny smiley mark on desk sign removed by inpainting; sign now completely blank, rest of image unchanged. Previously flagged L26 kaiwa intercom marks were already blanked in small fixes; ID-badge photo remains illegible with no readable text (left as-is, no fake text added).
+- **QA:** Contact sheet v5 `docs/qa/lesson-batches/n4-b1-contact-sheet.png` viewed; copy `~/workspace/your_files/kotoba-battle/lesson-n4-b1-contact-sheet-v5-2026-12-31.png`. `npm run build` 0 errors.
