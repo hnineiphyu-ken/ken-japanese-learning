@@ -6649,8 +6649,8 @@ export const WORDS = [
   },
   {
     "jp": "何階",
-    "rd": "なんかい",
-    "rom": "nankai",
+    "rd": "なんがい",
+    "rom": "nangai",
     "en": "which floor",
     "my": "ဘယ်နှစ်ထပ်",
     "cat": "Minna L3"
@@ -13898,8 +13898,8 @@ export const MINNA = [
   },
   {
     "jp": "何階",
-    "rd": "なんかい",
-    "rom": "nankai",
+    "rd": "なんがい",
+    "rom": "nangai",
     "en": "which floor",
     "my": "ဘယ်နှစ်ထပ်",
     "l": 3

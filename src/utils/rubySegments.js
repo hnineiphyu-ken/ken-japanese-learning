@@ -137,6 +137,12 @@ function alignSinglePass(text, reading, allowDigitPrefix = false) {
   return nodes;
 }
 
+// Keys by first character (longest first) for overlap checks below.
+const KEYS_BY_FIRST_CHAR = {};
+for (const key of SORTED_KEYS) {
+  (KEYS_BY_FIRST_CHAR[key[0]] ||= []).push(key);
+}
+
 export function renderFallbackSegments(text) {
   if (!text) return [];
   if (!HAS_KANJI_RE.test(text)) return [{ text }];
@@ -147,10 +153,35 @@ export function renderFallbackSegments(text) {
 
   KANJI_REGEX.lastIndex = 0;
   while ((match = KANJI_REGEX.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push({ text: text.slice(lastIndex, match.index) });
+    let matchStart = match.index;
+    let matchedKanji = match[0];
+    let matchEnd = KANJI_REGEX.lastIndex;
+    // A match starting with a digit or ・ can shadow a longer compound
+    // starting inside it (２時 in ２時間半, ・金 in ・金閣寺, ・日 in
+    // ・日本語): leftmost match wins in the regex, so prefer an inner key
+    // that extends past this match's end. Other matches are exempt
+    // (大学 in 大学生 must not yield to 学生, 何と must not yield to
+    // と言います, で 降り must not yield to 降ります).
+    if (/^[0-9０-９・]/.test(matchedKanji)) {
+      let best = null;
+      for (let start = matchStart + 1; start < matchEnd; start++) {
+        for (const key of KEYS_BY_FIRST_CHAR[text[start]] || []) {
+          const end = start + key.length;
+          if (end > matchEnd && text.startsWith(key, start) && (!best || end > best.end)) {
+            best = { start, key, end };
+          }
+        }
+      }
+      if (best) {
+        matchStart = best.start;
+        matchedKanji = best.key;
+        matchEnd = best.end;
+        KANJI_REGEX.lastIndex = matchEnd;
+      }
     }
-    const matchedKanji = match[0];
+    if (matchStart > lastIndex) {
+      parts.push({ text: text.slice(lastIndex, matchStart) });
+    }
     const furigana = KANJI_RUBY_MAP[matchedKanji];
     const aligned = alignSegments(matchedKanji, furigana);
     if (aligned) {
@@ -158,7 +189,7 @@ export function renderFallbackSegments(text) {
     } else {
       parts.push({ base: matchedKanji, rt: furigana });
     }
-    lastIndex = KANJI_REGEX.lastIndex;
+    lastIndex = matchEnd;
   }
 
   if (lastIndex < text.length) {
@@ -167,12 +198,24 @@ export function renderFallbackSegments(text) {
   return applyDigitCounterReadings(parts);
 }
 
+// Irregular digit+日 readings (dates and durations share them except
+// 1日, see below). The FULL reading goes in rt over 日: showing only the
+// suffix (14日 か, 1日 いたち) hides the fused digit part a learner
+// cannot recover from the plain digit. Regular values keep rt にち.
+export const IRREGULAR_DAY_READINGS = {
+  1: 'ついたち', 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか',
+  6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか', 10: 'とおか',
+  14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか',
+};
+
 // Digit+counter readings in fallback (no rd to align): the counter kanji's
 // default map reading is wrong after digits (5人 ひと→にん, 10分/30分
-// ふん→ぷん, 3階 かい→がい, 1階 かい part of いっかい, halfwidth 1日
-// ひ→いたち part of ついたち). rd-aligned text never reaches here, so
-// data-distinguished contexts (1日 duration rd いちにち) keep their reading.
-// Digits stay plain (no rt on digits) — only the counter part is corrected.
+// ふん→ぷん, 3階 かい→がい, 3本 ほん→ぼん, 1匹 ひき→ぴき, 3杯
+// はい→ばい, 2日 ひ→ふつか, 20歳 さい→はたち). rd-aligned text never
+// reaches here, so data-distinguished contexts (1日 duration rd
+// いちにち) keep their reading. Digits stay plain (no rt on digits);
+// irregular fused readings (day table, はたち) show in full over the
+// counter kanji, regular counters show only the counter part.
 function digitCounterRt(base, value, nextText, prevText) {
   const last = value % 10;
   switch (base) {
@@ -180,16 +223,24 @@ function digitCounterRt(base, value, nextText, prevText) {
     case '分': return value > 0 && [0, 1, 3, 4, 6, 8].includes(last) ? 'ぷん' : 'ふん';
     case '階': return value === 3 ? 'がい' : 'かい';
     case '月': return 'がつ';
-    case '歳': return value === 20 ? 'たち' : 'さい';
+    case '歳': return value === 20 ? 'はたち' : 'さい';
+    // Sound changes keyed on the last digit (3ぼん/13ぼん, 6ぽん/16ぽん,
+    // 10ぽん/20ぽん; same pattern for 匹/杯 with ぴき・びき / ぱい・ばい).
+    case '本': return last === 3 ? 'ぼん' : [0, 6, 8].includes(last) && value > 0 ? 'ぽん' : 'ほん';
+    case '匹': return last === 3 ? 'びき' : [0, 1, 6, 8].includes(last) && value > 0 ? 'ぴき' : 'ひき';
+    case '杯': return last === 3 ? 'ばい' : [0, 1, 6, 8].includes(last) && value > 0 ? 'ぱい' : 'はい';
     case '日': {
-      if (value !== 1) return null;
-      // 1日 duration (いちにち) vs date 1st (ついたち): rd distinguishes
-      // where present; in fallback, duration markers in the following
-      // text (1日に〜回, 1日だけ, 1日が, 1日・…, 1日 36時間) or an
-      // explicit いちにち gloss before it keep the にち part.
-      if (/いちにち/.test(prevText)) return 'にち';
-      if (/^(だけ|が|は|・|に[^。]*回|\s*[0-9０-９])/.test(nextText)) return 'にち';
-      return 'いたち';
+      // Range/list shorthand 2, 3日 (に、さんにち) is duration, not date.
+      if (/[0-9０-９]\s*[,、，]\s*[0-9０-９]+$/.test(prevText)) return 'にち';
+      if (value === 1) {
+        // 1日 duration (いちにち) vs date 1st (ついたち): rd distinguishes
+        // where present; in fallback, duration markers in the following
+        // text (1日に〜回, 1日だけ, 1日が, 1日・…, 1日 36時間) or an
+        // explicit いちにち gloss before it keep the にち part.
+        if (/いちにち/.test(prevText)) return 'にち';
+        if (/^(だけ|が|は|・|に[^。]*回|\s*[0-9０-９])/.test(nextText)) return 'にち';
+      }
+      return IRREGULAR_DAY_READINGS[value] || 'にち';
     }
     default: return null;
   }
@@ -197,7 +248,7 @@ function digitCounterRt(base, value, nextText, prevText) {
 
 function applyDigitCounterReadings(parts) {
   return parts.map((seg, i) => {
-    if (!seg.base || !['人', '分', '階', '月', '歳', '日'].includes(seg.base)) return seg;
+    if (!seg.base || !['人', '分', '階', '月', '歳', '日', '本', '匹', '杯'].includes(seg.base)) return seg;
     const prev = parts[i - 1];
     if (!prev || prev.base || !prev.text) return seg;
     const m = prev.text.match(/([0-9０-９][0-9０-９,、，]*)$/);
@@ -290,9 +341,20 @@ export function alignSegments(text, reading) {
 
 // Counter/kanji readings used to split digit+kanji ruby bases
 // (e.g. ９歳/きゅうさい -> plain ９ + ruby 歳/さい; digits are never ruby base).
+// Fused digit+counter readings shown in FULL over the counter kanji in
+// rd-aligned text too (14日 rt じゅうよっか not か, 20歳 rt はたち not
+// たち): the digit side is plain text, so a suffix-only rt would hide
+// the irregular part. splitMixedBase lets the digit part consume zero
+// reading when the remaining reading is exactly one of these.
+const FULL_COUNTER_READINGS = {
+  日: Object.values(IRREGULAR_DAY_READINGS),
+  歳: ['はたち'],
+};
 const COUNTER_READINGS = {
-  歳: ['さい', 'たち'], 時: ['じ'], 分: ['ふん', 'ぷん'], 円: ['えん'],
-  階: ['かい', 'がい'], 日: ['にち', 'か', 'つか', 'いたち'], 月: ['がつ', 'げつ'],
+  歳: ['はたち', 'さい', 'たち'], 時: ['じ'], 分: ['ふん', 'ぷん'], 円: ['えん'],
+  階: ['かい', 'がい'],
+  日: [...Object.values(IRREGULAR_DAY_READINGS), 'にち', 'か', 'つか', 'いたち'],
+  月: ['がつ', 'げつ'],
   年: ['ねん'], 人: ['にん', 'り'], 本: ['ほん', 'ぽん', 'ぼん'], 枚: ['まい'],
   台: ['だい'], 回: ['かい'], 番: ['ばん'], 号: ['ごう'], 週: ['しゅう'],
   間: ['かん'], 個: ['こ'], 匹: ['ひき', 'ぴき', 'びき'], 冊: ['さつ'],
@@ -325,6 +387,16 @@ function splitMixedBase(base, rt) {
     }
     // Plain part: consume its literal kana reading if present, else any
     // non-empty slice (digit readings), leaving room for later kanji parts.
+    // Exception first: a digit part before 日/歳 whose remaining reading
+    // is exactly a fused irregular reading consumes zero, so the full
+    // reading lands in rt (14日 じゅうよっか, 20歳 はたち).
+    if (/^[0-9０-９]/.test(part) && i + 1 < parts.length && KANJI_ONLY_RE.test(parts[i + 1])) {
+      const full = FULL_COUNTER_READINGS[parts[i + 1]] || [];
+      if (full.includes(reading.slice(pos))) {
+        const rest = rec(i + 1, pos);
+        if (rest) return [{ text: part }, ...rest];
+      }
+    }
     const lit = normLit(part);
     const tries = [];
     if (lit && reading.startsWith(lit, pos)) tries.push(lit.length);
