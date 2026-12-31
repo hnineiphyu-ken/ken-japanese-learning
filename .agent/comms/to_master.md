@@ -100,3 +100,15 @@
 - **What (5 images redrawn, same paths/dims, verified full-size):** L13 kaiwa tempura set (Miller) + gyudon (Yamada) on table, waitress with blank bill tray, both men holding own wallets asking separate bills (別々に お願いします); L13 renshuu-c2 Sato outside sushi shop looking longingly at window sushi display, not yet eating (すしを 食べたいです); L13 mondai-2-1 Karina learning cooking in a Paris cooking class, chef instructor guiding her whisking, Eiffel Tower through window (フランスへ 料理を 習いに 行きます); L15 kaiwa cinema lobby exit after the film, Miller showing family photo on phone to Kimura, no cafe (ご家族は？); L15 mondai-2-2 Kimura family dinner, exactly 3 people: Kimura + father (bank employee, suit/tie) + mother (glasses, textbooks behind), per kaiwa 3人です。父は 銀行員です。母は 高校で 英語を 教えて います。
 - **QA:** each verified full-size; contact sheet v4 viewed; `npm run build` 0 errors.
 - **Manifest updates needed (slot-manifest branch):** lesson-13/kaiwa, lesson-13/renshuu-c2, lesson-13/mondai-2-1, lesson-15/kaiwa depictions (sentences unchanged); lesson-15/mondai-2-2 theme-only -> bunkei/kaiwa-scene 3人です。父は 銀行員です。母は 高校で 英語を 教えて います。
+
+## 2026-12-31 — Zoro LOW fixes N5-B3 (L12-16) DONE
+- Ken authorized LOW round 2026-12-31; branch `muse/zoro-lessons-n5-b3`, not merged, hep untouched.
+- 5 redrawn same paths/dims (kaiwa 1280x720, scenes 800x600 webp), Modern Slice-of-Life, no text/bubbles/stick figures, verified full-size + contact sheet v5 viewed:
+  - L12 kaiwa: bright summer, Miller in summer shirt with suitcase giving Kyoto souvenir and showing phone photo of Gion Festival float/crowd to building manager (祇園祭は どうでしたか／写真を たくさん 撮りました。これです。).
+  - L14 kaiwa: Karina in taxi back seat pointing right, traffic signal + flower shop clearly visible ahead (あの 信号を 右へ 曲がって ください／あの 花屋の 前で 止めて ください).
+  - L14 mondai-2-2: Maria (37yo long dark-brown hair) writing address on blank form at post-office counter, envelope/parcel beside, clerk waiting, no readable text.
+  - L16 renshuu-c1: clear morning sequence wake -> wash face at sink (no food/tray at sink) -> breakfast at table (朝 起きて、顔を 洗って、ご飯を 食べます).
+  - L16 mondai-2-1: Osaka canal takoyaki stall, steam, lively crowd eating/laughing, lanterns blank (大阪は 食べ物が 美味しくて、にぎやかです).
+- Contact sheet `lesson-n5-b3-contact-sheet-v5-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
+- Manifest rows for coordinator: lesson-12/kaiwa, lesson-14/kaiwa, lesson-14/mondai-2-2, lesson-16/renshuu-c1, lesson-16/mondai-2-1 depictions as above. Verified 2026-12-31 full-size.
+- Remaining note: L16 kaiwa Maria still curly-auburn lookalike (not in this LOW task list).
