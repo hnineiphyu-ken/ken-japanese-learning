@@ -114,3 +114,9 @@
 - Contact sheet `lesson-n5-b2-contact-sheet-v5-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
 - Manifest rows for coordinator: lesson-08/kaiwa depiction (+Tomoko, Maria long hair); lesson-08/mondai-2-2 depiction Sato adult quiet street. Verified 2026-12-31 full-size.
 - Remaining note: L7 kaiwa Maria still curly-auburn lookalike (not in this LOW task list).
+
+## 2026-12-31 — Zoro LOW Maria lookalike fix N5-B2 L7 kaiwa DONE
+- Ken authorized LOW round 2026-12-31 ("LOW တွေ ဆက်ပြင်ပါ"); branch `muse/zoro-lessons-n5-b2`, not merged, hep untouched.
+- L7 kaiwa redrawn same path/dims 1280x720 webp: Maria now canon 37yo, very long dark-brown waist-length hair (was curly-auburn lookalike), same Yamada-home scene — Tomoko serving coffee, Maria admiring spoon, Santos + Yamada seated. Modern Slice-of-Life, no text/bubbles. Verified full-size.
+- Contact sheet `lesson-n5-b2-contact-sheet-v6-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
+- Manifest row for coordinator: lesson-07/kaiwa depiction Maria canon long dark-brown hair. Verified 2026-12-31 full-size.
