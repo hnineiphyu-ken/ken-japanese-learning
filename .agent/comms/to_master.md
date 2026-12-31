@@ -120,3 +120,10 @@
 - L7 kaiwa redrawn same path/dims 1280x720 webp: Maria now canon 37yo, very long dark-brown waist-length hair (was curly-auburn lookalike), same Yamada-home scene — Tomoko serving coffee, Maria admiring spoon, Santos + Yamada seated. Modern Slice-of-Life, no text/bubbles. Verified full-size.
 - Contact sheet `lesson-n5-b2-contact-sheet-v6-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
 - Manifest row for coordinator: lesson-07/kaiwa depiction Maria canon long dark-brown hair. Verified 2026-12-31 full-size.
+
+## 2026-12-31 — Zoro re-audit fixes N5-B2 (L7-11) DONE
+- Branch `muse/zoro-lessons-n5-b2` from origin tip 22d1a72, not merged, hep untouched. No cast copies on this branch.
+- 5 redrawn same paths/dims, Modern Slice-of-Life, no text/bubbles/stick figures, verified full-size: L11 renshuu-c1 corporate meeting room (presentation screen, carpet, glass wall, not classroom) exactly 7 tables count-verified; L10 kaiwa single unified Asia-store scene, Miller once, clerk points to bottom-shelf fish-sauce bottles, no invented girl; L9 kaiwa Kimura coat+bag on, apologetic phone decline, friend waiting in doorway = prior plan; L8 mondai-2-2 Sato adult office outfit (long pencil skirt/heels) quiet Nara street (奈良は静かな町です); L9 renshuu-c2 theme-only redrawn to repo sentence マリアさんはかたかなが少しわかります — Maria 37 long dark hair studying blank flash cards.
+- Maria lookalike search B2: no curly-auburn short-hair Maria remaining (L7/L8/L9 Maria long dark canon; Karina shoulder-wavy is Karina).
+- DO-NOT-WIRE (theme/identity unverifiable, left as-is): L7 mondai-2-1 (scissors naming only), L8 renshuu-c1 (sakura adjective, companion unspecified), L10 renshuu-c2 (woman identity unspecified), L11 mondai-2-2 (5 envelopes vs postcard-count sentences).
+- Contact sheet `lesson-n5-b2-contact-sheet-v7-2026-12-31.png` (your_files/kotoba-battle) viewed. `npm run build` 0 errors.
