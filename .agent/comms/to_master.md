@@ -103,3 +103,9 @@
 - renshuu-b-gupta replaced with fixed Batch 0 cast portrait (Gupta ~42, 512x512, identical file).
 - QA duplicates in docs/qa/lesson-01/ updated identically. Verified EVERY changed image full-size individually + contact sheet v4 `lesson1-contact-sheet-v4-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge, LOW untouched.
 - Honest remaining (not in this MED group scope): Lesson 1 renshuu-b-watt / renshuu-b-yamada still hold the older younger-looking portraits, not yet synced to the new Batch 0 cast versions.
+
+## 2026-12-31 — Zoro: LOW fix (Lesson 1 portrait sync)
+- renshuu-b-watt and renshuu-b-yamada synced to the new Batch 0 cast portraits (exact file reuse, md5-identical): Watt ~45 clean cel, Yamada clean cel grey suit/blank ID badge.
+- renshuu-b-sato (reads 29), renshuu-b-karina (24, student cue: backpack strap + notebook) and renshuu-b-gupta (42, clean cel) also synced exact from cast. QA duplicates in docs/qa/lesson-01/ updated identically. All 512x512.
+- mondai-2-rei-1 left unchanged: depicted sentence unverifiable from manifest (theme-only row), noted not guessed.
+- Verified full-size + contact sheet v5 `lesson1-contact-sheet-v5-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge.
