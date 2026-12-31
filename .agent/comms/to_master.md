@@ -92,3 +92,10 @@
 ## N4-B5 small fixes — Zoro, 2026-12-30
 - `ad9f461`: L47 kaiwa storm gathering not yet raining (dark clouds, wind-bent trees, dry street/glass, no rain streaks); L46 mondai-2-2 newlyweds groom gold ring clearly visible beside bride's ring.
 - Contact sheet refreshed docs/qa/lesson-batches/n4-b5-contact-sheet.png, viewed. npm run build 0 errors.
+
+## 2026-12-31 — Zoro: HIGH-only fix group E, N4-B5 (L47 done, L48 pending)
+- Redrawn L47 `kaiwa.webp` (1280x720): Yamamoto (wavy hair, no glasses, navy suit) + Yamada (glasses, grey suit) calm indoors; phone forecast icons sun -> snowflake/down-arrow/wind, no text; sunny calm outside, no storm now, no Miller.
+- Redrawn L47 `renshuu-c1.webp` (800x600): woman at HOME on sofa in cardigan/skirt holding a Bali beach photo/postcard; Bali only inside the photo, not in Bali.
+- Redrawn L47 `mondai-2-2.webp` (800x600): Clara as a CHILD (~7) living in France in the past — French street, bakery, baguette, satchel, nostalgic golden light.
+- Verified each full-size; contact sheet v3 `docs/qa/lesson-batches/n4-b5-contact-sheet-v3-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v3-2026-12-31.png). `npm run build` 0 errors.
+- UNFIXED in this pass: L48 `renshuu-c2.webp` (parents sending older son to study in England) — still the old small-child image; needs a follow-up generation pass (4-image-per-response media limit reached with L41+L47x3). HIGH only; no MED/LOW touched. Not merged, hep untouched.
