@@ -114,3 +114,12 @@
 - Verified each full-size individually (incl. L46 ring zoom; duplicate husband ring removed). Contact sheet v5 `docs/qa/lesson-batches/n4-b5-contact-sheet-v5-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v5-2026-12-31.png). `npm run build` 0 errors.
 - Manifest updates needed (SLOT-MANIFEST.md lives on muse/zoro-lessons-slot-manifest, not this branch): L46 mondai-2-2, L48 mondai-2-1, L50 kaiwa, L50 renshuu-c2 (theme-only -> bunkei-scene), L50 mondai-2-1 (theme-only -> bunkei-scene) depicted-scene rows + verified 2026-12-31 full-size.
 - MED group G only; LOW untouched. Not merged, hep untouched.
+
+## 2026-12-31 — Zoro: LOW fix group, N4-B5 (L48-L50) COMPLETE
+- L48 `kaiwa.webp` (1280x720): wall clock corrected to exactly 4:00 — long minute hand straight up at 12, short hour hand exactly toward 4 (was 12:20). Kimura bowing to bucho asking early leave unchanged. Verified full-size + clock zoom.
+- L49 `renshuu-c2.webp` (800x600): spare black eyeglasses removed from desk in front of stacked books; Watt still wearing his own round glasses in his study with student at door. 「ワット先生は研究室にいらっしゃいます。」
+- L50 `renshuu-c1.webp` (800x600): Miller pointing at schedule board — calendar/grid with soft colored blocks, NO readable text/letters/numbers — explaining to Sato + bucho. 「きょうの予定をご説明します。」
+- L50 `mondai-2-2.webp` (800x600): guest (grey suit, briefcase, face visible) present at reception, Sato bowing/welcoming him with open-hand gesture; telephone on table beside staircase retained. 「電話は階段の横にございます。」
+- Verified each full-size individually + L48 clock zoom. Contact sheet v6 `docs/qa/lesson-batches/n4-b5-contact-sheet-v6-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v6-2026-12-31.png). `npm run build` 0 errors.
+- Manifest updates needed (SLOT-MANIFEST.md lives on muse/zoro-lessons-slot-manifest, not this branch): L48 kaiwa (clock 4:00), L49 renshuu-c2 (no spare glasses), L50 renshuu-c1 (schedule grid + pointing), L50 mondai-2-2 (guest welcomed at reception, phone by stairs) rows + verified 2026-12-31 full-size.
+- LOW group only. Not merged, hep untouched.
