@@ -111,3 +111,8 @@
 - Watt redrawn reading ~45 (not older: light grey streaks only, no deep wrinkles, round glasses, beige tweed) in clean cel; Gupta/Yamada/Boy Kid redrawn in clean cel matching the older portraits, painterly texture reduced, identities kept (Gupta 42 grey temples/stubble; Yamada grey suit/rectangular glasses/blank ID badge; Boy ~6 blue star tee).
 - All 512x512 same paths, Modern Slice-of-Life Anime, no text/bubbles. Verified each changed image full-size + contact sheet v5 `lesson-batch0-cast-contact-sheet-v5-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge.
 - Honest flags: Gupta cel is flatter than the soft-gradient portraits; Yamada reads slightly younger than 38 (mid-30s); Kimura reads late-20s.
+
+## 2026-12-31 — Zoro: Re-audit fix F (cast age youthification)
+- Maria redrawn reading ~37 (not 28): mature face, defined cheekbones/jaw, subtle under-eye + smile lines, long dark wavy hair, rust wrap top + cream cardigan kept. Sato redrawn reading ~29 and Kimura ~29: mature adult face shape, smaller less-round eyes, faint smile/under-eye lines, outfits/hair kept (Sato black bob/navy blazer; Kimura ponytail/green blazer). Boy Kid redrawn ~6 (round cheeks, smaller shoulders, blue star tee); Girl Kid adjusted ~7 (narrower smaller torso, pink clip/cardigan kept). All 512x512 same paths, uniform head scale/framing, clean cel, no text/bubbles.
+- Verified each changed portrait full-size individually + contact sheet v6 `lesson-batch0-cast-contact-sheet-v6-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge.
+- Honest flags: at full size Maria can read late-30s to ~40 and Kimura early-30s (under-eye lines strongest); Sato reads ~29-31. Ages are now clearly older than the youthified versions, not younger.
