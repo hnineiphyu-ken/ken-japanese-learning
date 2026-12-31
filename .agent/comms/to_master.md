@@ -88,3 +88,11 @@
 - **HIGH-fixed † slots (31):** described from 2026-12-31 redraw brief, marked unverifiable (brief-only) until redrawn files pass visual QA. Includes Tawapon/Maria portraits, L2/L3/L4/L5/L6/L11/L19/L28/L29/L41 kaiwa, L11 counts (7 tables/4 apples), L22 red sweater, L26 c1/c2 swap, L27/L28 renshuu, L30 meeting prep, L47 hearsay, L48 son England.
 - **Sources:** v2 contact sheets 2026-12-30 viewed slot by slot, lessonContent.js/lessonContentN4.js, textbook audit 2026-12-30, `git ls-tree` on batch branches. Audit's 5 unnamed unverifiable N4-B1/B2 slots noted for full-res re-check.
 - **Verification:** 276 table rows counted, 31 unverifiable; `npm run build` exit 0.
+
+## HIGH Fix — Slot Manifest Verification Update (2026-12-31)
+- **Branch:** `muse/zoro-lessons-slot-manifest` (not merged; hep untouched).
+- **What:** `docs/art-bible/SLOT-MANIFEST.md` — all 31 † HIGH-fixed slots moved from `unverifiable (brief-only)` to proper status (`kaiwa-match` / `bunkei-scene` / `theme-only` where no repo sentence matches; cast portraits verified), each marked verified 2026-12-31 full-size. Warning + remaining genuinely unverifiable slots kept as-is.
+- **Specifics:** L3 renshuu-c2 depicts 「エレベーターはあそこです」 (bunkei-scene, verified); L11 tables=7 / apples=4 grounding-verified, existing files untouched; L4 clocks 6:00/11:00 two hands verified zoomed; L48 renshuu-c2 older son leaving for England verified.
+- **Remaining unverifiable: 5** (unnamed N4-B1/B2 audit slots at contact-sheet resolution; no † slot remains unverifiable).
+- **Honest flags:** style-guide cast table still contradicts Tawapon/Maria canon (flagged, not edited); L19 kaiwa Maria still old curly-auburn look vs new long-hair cast portrait (MED consistency, not fixed in HIGH scope).
+- **Verification:** 31 † rows transformed, 0 `unverifiable (brief-only)` rows left; `npm run build` exit 0.
