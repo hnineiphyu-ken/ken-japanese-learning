@@ -95,3 +95,11 @@
 - Tawapon redrawn: 19yo Thai male student, youthful, messy black hair, teal hoodie + backpack strap, no glasses, NO lab coat/suit — clearly distinct from Yamada. Replaced `public/images/lessons/lesson-01/renshuu-b-tawapon.webp` and QA duplicate `docs/qa/lesson-01/lesson-01-renshuu-b-tawapon.webp` (512x512, identical to Batch 0 cast portrait). No Maria portrait exists in Lesson 1 set.
 - Verified full-size individually + refreshed `docs/qa/lesson-01/lesson1-full-contact-sheet.png` (viewed). `npm run build` 0 errors. No hep, no merge.
 - Flag: style guide cast table still lists Tawapon as mid-20s researcher/lab coat — needs updating to textbook canon (not edited in this HIGH-only fix).
+
+## 2026-12-31 — Zoro: MED fix group A (Lesson 1 scenes + Gupta)
+- renshuu-c3 redrawn 800x600: Renshuu C Situation 3 — Sato greets/introduces Miller to Tanaka in office entrance lobby; Tanaka present as older greying businessman in charcoal suit bowing to blond Miller (no longer a duplicate of kaiwa Sato/Yamada/Miller desk scene).
+- renshuu-c2 redrawn 800x600: Renshuu C Situation 2 name confirmation — Miller hand-to-ear mishearing, Lee (35yo Korean researcher, long black ponytail, sage-green blazer) hand-on-chest correcting her name; NO blank card/paper anywhere.
+- mondai-2-3 redrawn 800x600: Wang (29yo Chinese doctor, white coat + stethoscope, mature side-part hair) talking with Sato in hospital waiting area — visually distinct from 19yo hoodie student Tawapon.
+- renshuu-b-gupta replaced with fixed Batch 0 cast portrait (Gupta ~42, 512x512, identical file).
+- QA duplicates in docs/qa/lesson-01/ updated identically. Verified EVERY changed image full-size individually + contact sheet v4 `lesson1-contact-sheet-v4-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge, LOW untouched.
+- Honest remaining (not in this MED group scope): Lesson 1 renshuu-b-watt / renshuu-b-yamada still hold the older younger-looking portraits, not yet synced to the new Batch 0 cast versions.
