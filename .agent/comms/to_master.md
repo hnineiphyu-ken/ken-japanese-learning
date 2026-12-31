@@ -99,3 +99,8 @@
 - Redrawn L47 `mondai-2-2.webp` (800x600): Clara as a CHILD (~7) living in France in the past — French street, bakery, baguette, satchel, nostalgic golden light.
 - Verified each full-size; contact sheet v3 `docs/qa/lesson-batches/n4-b5-contact-sheet-v3-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v3-2026-12-31.png). `npm run build` 0 errors.
 - UNFIXED in this pass: L48 `renshuu-c2.webp` (parents sending older son to study in England) — still the old small-child image; needs a follow-up generation pass (4-image-per-response media limit reached with L41+L47x3). HIGH only; no MED/LOW touched. Not merged, hep untouched.
+
+## 2026-12-31 — Zoro: HIGH fix L48 renshuu-c2 COMPLETE (N4-B5 group E closed)
+- Redrawn L48 `renshuu-c2.webp` (800x600): parents (mother navy suit/bob, father glasses/charcoal suit/teal tie) waving off their older son (~19-20, tall, navy sweater) at the airport — textbooks under his arm, backpack, rolling suitcase with Union Jack sticker; London poster (Big Ben, Thames, red double-decker bus) on the wall, plane outside, blank boards, no text/bubbles. Replaces the old small-child image.
+- Verified full-size individually; contact sheet v4 `docs/qa/lesson-batches/n4-b5-contact-sheet-v4-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v4-2026-12-31.png). `npm run build` 0 errors.
+- N4-B5 HIGH items now all fixed (L47 x3 + L48 x1). HIGH only; no MED/LOW touched. Not merged, hep untouched.
