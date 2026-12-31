@@ -123,3 +123,15 @@
 - Verified each full-size individually + L48 clock zoom. Contact sheet v6 `docs/qa/lesson-batches/n4-b5-contact-sheet-v6-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v6-2026-12-31.png). `npm run build` 0 errors.
 - Manifest updates needed (SLOT-MANIFEST.md lives on muse/zoro-lessons-slot-manifest, not this branch): L48 kaiwa (clock 4:00), L49 renshuu-c2 (no spare glasses), L50 renshuu-c1 (schedule grid + pointing), L50 mondai-2-2 (guest welcomed at reception, phone by stairs) rows + verified 2026-12-31 full-size.
 - LOW group only. Not merged, hep untouched.
+
+## 2026-12-31 — Zoro: re-audit fix, N4-B5 COMPLETE
+- L47 mondai-2-2: present-day narrator + listener indoors, narrator holding large photo album; child Clara in France exists only inside the framed photo (past + hearsay framing clear).
+- L47 renshuu-c2: Maria canon (37, very long wavy dark-brown hair past chest, rust top) sick in bed coughing into tissue; red curly hair removed.
+- L46 mondai-2-2: wife Yamamoto distinct from Sato (long chestnut side ponytail, rounder face); exactly 3 blank calendar month pages (grid only, no readable text) behind newlyweds, both rings visible.
+- L48 renshuu-c2: mother age-plausible vs adult son (~55, grey-streaked bun, mature face); father distinct from bucho (mustache, no glasses, brown jacket).
+- L50 kaiwa: bucho same face + thin rectangular glasses as L48 kaiwa / L50 renshuu-c1, distinct from blond Miller.
+- L50 mondai-2-1: guest distinct face (curly silver hair, grey beard, round glasses, brown tweed) struggling with heavy bag, Sato helping.
+- L50 mondai-2-2: Sato open-palm gesture directly to telephone on table beside staircase, guest looking at phone.
+- L46 renshuu-c1: Karina identity clear (24, shoulder-length dark wavy hair, cream cardigan, backpack + textbook tote, leaving home); distinct from Maria (long hair) and Sato (bob/suit).
+- Duplicate-cast check on v7 sheet: Sato/Miller/Yamada/bucho repeats are the same recurring characters; wife/Maria/Karina/guest/father/mother all distinct. Minor remaining: L48 renshuu-c1 generic mother still bob-like, L49 renshuu-c1 older man without glasses could read as a bucho variant — not in this re-audit list, untouched.
+- Verified each redraw full-size; contact sheet v7 docs/qa/lesson-batches/n4-b5-contact-sheet-v7-2026-12-31.png viewed (+ copy your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v7-2026-12-31.png). npm run build exit 0. Not merged, hep untouched.
