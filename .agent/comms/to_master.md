@@ -107,3 +107,9 @@
 - Header ‡ definition + status key (`dialogue-scene`/`kaiwa-scene`) + coverage counts updated; stale L19 Maria / cast-canon flags corrected (long-hair redraw verified).
 - Contact sheets copied + viewed: `lesson-n4-b3-contact-sheet-v4-2026-12-31.png`, `lesson-n4-b4-contact-sheet-v4-2026-12-31.png` in your_files/kotoba-battle (from n4-b3/n4-b4 branches).
 - `npm run build` 0 errors. LOW untouched.
+
+## 2026-12-31 — Zoro: LOW manifest integration (slot manifest)
+- Branch `muse/zoro-lessons-slot-manifest` (not merged, hep untouched). Integrated LOW round into `docs/art-bible/SLOT-MANIFEST.md`: **57 rows** updated/touched (56 changed images + lesson-01/mondai-2-rei-1 unchanged note), marked §, each changed slot `verified 2026-12-31 full-size` per its batch log — Batch 0 cast ×10 (Sato 29, Karina 24 student cue, Kimura 29, Girl ~7, Maria/Watanabe framing, Watt ~45 + Gupta/Yamada/Boy clean cel), Lesson 1 portrait sync ×5 (watt/yamada/sato/karina/gupta exact from cast), N5-B1 ×6, N5-B2 ×2, N5-B3 ×5, N5-B4 ×10, N5-B5 ×2, N4-B1 ×1 (L29 kaiwa desk-sign smiley cleaned), N4-B2 ×3, N4-B3 ×4, N4-B4 ×4, N4-B5 ×4.
+- Status upgrades only where logs say: lesson-05/renshuu-c1, lesson-20/mondai-2-2, lesson-20/renshuu-c2, lesson-21/renshuu-c2 theme-only → bunkei-scene. No sentences invented.
+- Honest unverifiable notes kept: lesson-01/mondai-2-rei-1 depicted sentence unverifiable (left unchanged, theme-only); L31 intention/tomorrow (つもり／明日から) and L35 conditional (なら) cannot be pictured directly; L40 height number not shown (blank altitude marker, no numbers). Remaining noted: L7/L16 kaiwa Maria curly-auburn lookalike (not in LOW scope); cast flags Gupta cel flatter, Yamada reads mid-30s, Kimura late-20s.
+- Sources: `git show origin/<branch>:.agent/comms/to_master.md` LOW entries for batch0-cast, lesson1-modern-anime, lessons-n5-b1..b5, lessons-n4-b1..b5. `npm run build` 0 errors.
