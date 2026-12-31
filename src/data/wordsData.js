@@ -542,8 +542,8 @@ export const WORDS = [
   },
   {
     "jp": "外",
-    "rd": "そと / がい",
-    "rom": "soto / gai",
+    "rd": "そと",
+    "rom": "soto",
     "en": "outside",
     "my": "အပြင်",
     "cat": "Places and Locations"
@@ -1527,8 +1527,8 @@ export const WORDS = [
   },
   {
     "jp": "四",
-    "rd": "し／よん",
-    "rom": "shi / yon",
+    "rd": "よん",
+    "rom": "yon",
     "en": "four",
     "my": "လေး",
     "cat": "Numbers",
@@ -1560,8 +1560,8 @@ export const WORDS = [
   },
   {
     "jp": "七",
-    "rd": "しち／なな",
-    "rom": "shichi / nana",
+    "rd": "なな",
+    "rom": "nana",
     "en": "seven",
     "my": "ခုနစ်",
     "cat": "Numbers",
@@ -1582,8 +1582,8 @@ export const WORDS = [
   },
   {
     "jp": "九",
-    "rd": "く／きゅう",
-    "rom": "ku / kyuu",
+    "rd": "きゅう",
+    "rom": "kyuu",
     "en": "nine",
     "my": "ကိုး",
     "cat": "Numbers",
@@ -1692,8 +1692,8 @@ export const WORDS = [
   },
   {
     "jp": "零",
-    "rd": "れい／ゼロ",
-    "rom": "rei / zero",
+    "rd": "れい",
+    "rom": "rei",
     "en": "zero",
     "my": "သုည",
     "cat": "Numbers",
@@ -1703,8 +1703,8 @@ export const WORDS = [
   },
   {
     "jp": "何",
-    "rd": "なん／なに",
-    "rom": "nan / nani",
+    "rd": "なに",
+    "rom": "nani",
     "en": "what; how many",
     "my": "ဘာ/ဘယ်လောက်",
     "cat": "Numbers",
@@ -1725,8 +1725,8 @@ export const WORDS = [
   },
   {
     "jp": "〜本",
-    "rd": "〜ほん/ぼん/ぽん",
-    "rom": "~hon/bon/pon",
+    "rd": "〜ほん",
+    "rom": "~hon",
     "en": "long thin objects (pens, bottles)",
     "my": "ချောင်း (ရှည်သောပစ္စည်း)",
     "cat": "Counters",
@@ -1758,8 +1758,8 @@ export const WORDS = [
   },
   {
     "jp": "〜匹",
-    "rd": "〜ひき/びき/ぴき",
-    "rom": "~hiki/biki/piki",
+    "rd": "〜ひき",
+    "rom": "~hiki",
     "en": "small animals",
     "my": "ကောင် (တိရစ္ဆာန်ငယ်)",
     "cat": "Counters",
@@ -1780,8 +1780,8 @@ export const WORDS = [
   },
   {
     "jp": "〜羽",
-    "rd": "〜わ/は/ば",
-    "rom": "~wa/ha/ba",
+    "rd": "〜わ",
+    "rom": "~wa",
     "en": "birds; rabbits",
     "my": "ကောင် (ငှက်/ယုန်)",
     "cat": "Counters",
@@ -1802,8 +1802,8 @@ export const WORDS = [
   },
   {
     "jp": "〜杯",
-    "rd": "〜はい/ばい/ぱい",
-    "rom": "~hai/bai/pai",
+    "rd": "〜はい",
+    "rom": "~hai",
     "en": "cups; glasses; bowls",
     "my": "ခွက် (ခွက်/ပန်းကန်)",
     "cat": "Counters",
@@ -1813,8 +1813,8 @@ export const WORDS = [
   },
   {
     "jp": "〜人",
-    "rd": "〜にん/り",
-    "rom": "~nin/ri",
+    "rd": "〜にん",
+    "rom": "~nin",
     "en": "people",
     "my": "ယောက် (လူ)",
     "cat": "Counters",
@@ -1835,8 +1835,8 @@ export const WORDS = [
   },
   {
     "jp": "〜階",
-    "rd": "〜かい/がい",
-    "rom": "~kai/gai",
+    "rd": "〜かい",
+    "rom": "~kai",
     "en": "floors of a building",
     "my": "ထပ် (အဆောက်အအုံ)",
     "cat": "Counters",
@@ -2242,8 +2242,8 @@ export const WORDS = [
   },
   {
     "jp": "〜分",
-    "rd": "〜ふん/ぷん",
-    "rom": "~fun/pun",
+    "rd": "〜ふん",
+    "rom": "~fun",
     "en": "minutes",
     "my": "မိနစ်",
     "cat": "Time Words",
@@ -2276,8 +2276,8 @@ export const WORDS = [
   },
   {
     "jp": "〜日",
-    "rd": "〜にち/か",
-    "rom": "~nichi/ka",
+    "rd": "〜にち",
+    "rom": "~nichi",
     "en": "day of month",
     "my": "ရက်",
     "cat": "Time Words",
@@ -8837,8 +8837,8 @@ export const WORDS = [
   },
   {
     "jp": "～ヶ月",
-    "rd": "～げつ",
-    "rom": "~getsu",
+    "rd": "～かげつ",
+    "rom": "~kagetsu",
     "en": "~ months",
     "my": "～လကြာ",
     "cat": "Minna L11"
@@ -12016,8 +12016,8 @@ export const WORDS = [
   },
   {
     "jp": "十四",
-    "rd": "じゅうよん／じゅうし",
-    "rom": "juu-yon / juu-shi",
+    "rd": "じゅうよん",
+    "rom": "juu-yon",
     "en": "fourteen",
     "my": "ဆယ့်လေး",
     "cat": "Numbers",
@@ -12049,8 +12049,8 @@ export const WORDS = [
   },
   {
     "jp": "十七",
-    "rd": "じゅうなな／じゅうしち",
-    "rom": "juu-nana / juu-shichi",
+    "rd": "じゅうなな",
+    "rom": "juu-nana",
     "en": "seventeen",
     "my": "ဆယ့်ခုနှစ်",
     "cat": "Numbers",
@@ -12071,8 +12071,8 @@ export const WORDS = [
   },
   {
     "jp": "十九",
-    "rd": "じゅうきゅう／じゅうく",
-    "rom": "juu-kyuu / juu-ku",
+    "rd": "じゅうきゅう",
+    "rom": "juu-kyuu",
     "en": "nineteen",
     "my": "ဆယ့်ကိုး",
     "cat": "Numbers",
@@ -17074,8 +17074,8 @@ export const MINNA = [
   },
   {
     "jp": "外",
-    "rd": "そと / がい",
-    "rom": "soto / gai",
+    "rd": "そと",
+    "rom": "soto",
     "en": "outside",
     "my": "အပြင်(မှာ)",
     "l": 10
@@ -17514,8 +17514,8 @@ export const MINNA = [
   },
   {
     "jp": "～ヶ月",
-    "rd": "～げつ",
-    "rom": "~getsu",
+    "rd": "～かげつ",
+    "rom": "~kagetsu",
     "en": "~ months",
     "my": "～လကြာ",
     "l": 11

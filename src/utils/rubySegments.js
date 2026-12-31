@@ -164,7 +164,56 @@ export function renderFallbackSegments(text) {
   if (lastIndex < text.length) {
     parts.push({ text: text.slice(lastIndex) });
   }
-  return parts;
+  return applyDigitCounterReadings(parts);
+}
+
+// Digit+counter readings in fallback (no rd to align): the counter kanji's
+// default map reading is wrong after digits (5人 ひと→にん, 10分/30分
+// ふん→ぷん, 3階 かい→がい, 1階 かい part of いっかい, halfwidth 1日
+// ひ→いたち part of ついたち). rd-aligned text never reaches here, so
+// data-distinguished contexts (1日 duration rd いちにち) keep their reading.
+// Digits stay plain (no rt on digits) — only the counter part is corrected.
+function digitCounterRt(base, value, nextText, prevText) {
+  const last = value % 10;
+  switch (base) {
+    case '人': return value === 1 || value === 2 ? 'り' : 'にん';
+    case '分': return value > 0 && [0, 1, 3, 4, 6, 8].includes(last) ? 'ぷん' : 'ふん';
+    case '階': return value === 3 ? 'がい' : 'かい';
+    case '月': return 'がつ';
+    case '歳': return value === 20 ? 'たち' : 'さい';
+    case '日': {
+      if (value !== 1) return null;
+      // 1日 duration (いちにち) vs date 1st (ついたち): rd distinguishes
+      // where present; in fallback, duration markers in the following
+      // text (1日に〜回, 1日だけ, 1日が, 1日・…, 1日 36時間) or an
+      // explicit いちにち gloss before it keep the にち part.
+      if (/いちにち/.test(prevText)) return 'にち';
+      if (/^(だけ|が|は|・|に[^。]*回|\s*[0-9０-９])/.test(nextText)) return 'にち';
+      return 'いたち';
+    }
+    default: return null;
+  }
+}
+
+function applyDigitCounterReadings(parts) {
+  return parts.map((seg, i) => {
+    if (!seg.base || !['人', '分', '階', '月', '歳', '日'].includes(seg.base)) return seg;
+    const prev = parts[i - 1];
+    if (!prev || prev.base || !prev.text) return seg;
+    const m = prev.text.match(/([0-9０-９][0-9０-９,、，]*)$/);
+    if (!m) return seg;
+    const value = parseInt(
+      m[1].replace(/[,、，]/g, '').replace(/[０-９]/g, ch => String(ch.charCodeAt(0) - 0xff10)),
+      10,
+    );
+    if (Number.isNaN(value)) return seg;
+    // Following surface text (plain + bases) so 1日に 何回 is visible
+    // even though 何回 is its own ruby segment.
+    const nextText = parts.slice(i + 1, i + 5)
+      .map(s => s.base || s.text || '').join('');
+    const rt = digitCounterRt(seg.base, value, nextText, prev.text);
+    return rt ? { base: seg.base, rt } : seg;
+  });
 }
 
 export function alignSegments(text, reading) {
@@ -302,11 +351,14 @@ function splitMixedBase(base, rt) {
 }
 
 // Guarantee Check 1: no ruby base ever contains kana/digits/symbols.
+// Also trim rt: rd word-spacing must not leak into furigana
+// (妻 つま␣, 中 ␣なか, 見 ␣み) when jp has no matching space.
 function sanitizeSegments(segments) {
   return segments.flatMap(seg => {
     if (!seg.base) return [seg];
-    if (KANJI_ONLY_RE.test(seg.base) && seg.rt) return [seg];
-    return splitMixedBase(seg.base, seg.rt);
+    if (KANJI_ONLY_RE.test(seg.base) && seg.rt) return [{ base: seg.base, rt: seg.rt.trim() }];
+    return splitMixedBase(seg.base, seg.rt).map(s =>
+      s.base ? { base: s.base, rt: (s.rt || '').trim() } : s);
   });
 }
 

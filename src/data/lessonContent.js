@@ -473,7 +473,7 @@ export const LESSON_CONTENT = {
           },
           {
             "jp": "10歳 / 20歳 / 何歳",
-            "rd": "じゅっさい / はたち / なんさい (おいくつ)",
+            "rd": "じゅっさい / はたち / なんさい",
             "rom": "jussai / hatachi / nansai (oikutsu)",
             "my": "၁၀ နှစ် / ၂၀ နှစ် / ဘယ်နှစ်နှစ်လဲ"
           }
@@ -2798,7 +2798,7 @@ export const LESSON_CONTENT = {
               },
               {
                 "jp": "いっしょに 昼ごはんを 食べませんか。……ええ、食べましょう。",
-                "rd": "いっしょに ひるごはんを たべませんか。……ええ、食べましょう。",
+                "rd": "いっしょに ひるごはんを たべませんか。……ええ、たべましょう。",
                 "rom": "Issho ni hirugohan o tabemasen ka. ……Ee, tabemashou.",
                 "my": "အတူတူ နေ့လယ်စာ စားကြမလား။ ……အင်း၊ စားကြရအောင်။"
               }
@@ -7015,7 +7015,7 @@ export const LESSON_CONTENT = {
               },
               {
                 "jp": "この 仕事が 終わってから、食べます。",
-                "rd": "この しごとが おわってから、食べます。",
+                "rd": "この しごとが おわってから、たべます。",
                 "rom": "Kono shigoto ga owatte kara, tabemasu.",
                 "my": "ဒီအလုပ် ပြီးမှ စားပါမယ်။"
               }
@@ -8796,7 +8796,7 @@ export const LESSON_CONTENT = {
         "examples": [
           {
             "jp": "日本は 物価が 高いと 思います。",
-            "rd": "にほんは ぶっか が たかいと おもいます。",
+            "rd": "にほんは ぶっかが たかいと おもいます。",
             "rom": "Nihon wa bukka ga takai to omoimasu.",
             "my": "ဂျပန်က ကုန်ဈေးနှုန်း ကြီးတယ်လို့ ထင်ပါတယ်။"
           }
