@@ -104,3 +104,10 @@
 - Redrawn 512x512, same paths, Modern Slice-of-Life Anime, no text/bubbles: Gupta reads ~42 (grey temples, stubble, mature face, light-blue shirt/navy tie); Watt ~45 target, reads late-40s (grey-streaked brown hair, round glasses, grey-flecked moustache, beige tweed — clearly distinct from young blond Miller); Yamada ~38 (mature face, rectangular glasses, grey suit, blank ID badge — clearly distinct from 19yo hoodie Tawapon); Boy Kid age ~6 (round cheeks, large head proportion, blue star T-shirt).
 - Verified EVERY changed image full-size individually + contact sheet v4 `lesson-batch0-cast-contact-sheet-v4-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge, LOW untouched.
 - Honest flag: Watt reads slightly older than 45 (late-40s/early-50s, older-looking than Schmidt 52 in sheet) and the four new portraits are a touch more painterly/detailed than the older cel portraits; ages/distinctness targets met, style family kept.
+
+## 2026-12-31 — Zoro: LOW fix (Batch 0 cast portraits)
+- Sato redrawn reading 29 (mature office worker, black bob, navy blazer); Karina 24 with clear student cue (backpack strap + plain notebook, casual cardigan/tee); Kimura reading 29 (ponytail, green blazer); Girl Kid ~7 (round cheeks, pink clip/cardigan, framed farther back).
+- Uniform head scale/framing: Maria zoomed out slightly, Watanabe zoomed in (crop), Boy/Girl/Karina/Gupta scaled to match the portrait set head scale.
+- Watt redrawn reading ~45 (not older: light grey streaks only, no deep wrinkles, round glasses, beige tweed) in clean cel; Gupta/Yamada/Boy Kid redrawn in clean cel matching the older portraits, painterly texture reduced, identities kept (Gupta 42 grey temples/stubble; Yamada grey suit/rectangular glasses/blank ID badge; Boy ~6 blue star tee).
+- All 512x512 same paths, Modern Slice-of-Life Anime, no text/bubbles. Verified each changed image full-size + contact sheet v5 `lesson-batch0-cast-contact-sheet-v5-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge.
+- Honest flags: Gupta cel is flatter than the soft-gradient portraits; Yamada reads slightly younger than 38 (mid-30s); Kimura reads late-20s.
