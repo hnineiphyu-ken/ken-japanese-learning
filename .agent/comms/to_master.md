@@ -81,3 +81,10 @@
 - Builds: `npm run build:game` 0 errors (44 modules, 2.13s); root `npm run build` 0 errors (4.62s).
 - Sanity: bundle contains nebby-logo ref, Weak-Word Dojo, Endless Nebula; 7 QA shots in docs/qa/kotoba-v22/, 9 nebby-dojo strips present.
 - Pushed origin/main via GitHub API (git protocol unavailable from VM); hep untouched.
+
+## HIGH Fix — Slot Manifest (2026-12-31, Ken approved HIGH fixes)
+- **Branch:** `muse/zoro-lessons-slot-manifest` (from origin/main, not merged; hep untouched).
+- **What:** `docs/art-bible/SLOT-MANIFEST.md` — all 276 slots (cast 14 + L1 17 actual filenames + L2–50 kaiwa/renshuu-c1/c2/mondai-2-1/2-2): path, depicted scene, nearest repo-data sentence (Japanese), status (kaiwa-match/bunkei-scene/theme-only/unverifiable). Prominent warning: renshuu/mondai filenames do NOT equal 練習C/問題2 items; UI must wire by manifest, never filename.
+- **HIGH-fixed † slots (31):** described from 2026-12-31 redraw brief, marked unverifiable (brief-only) until redrawn files pass visual QA. Includes Tawapon/Maria portraits, L2/L3/L4/L5/L6/L11/L19/L28/L29/L41 kaiwa, L11 counts (7 tables/4 apples), L22 red sweater, L26 c1/c2 swap, L27/L28 renshuu, L30 meeting prep, L47 hearsay, L48 son England.
+- **Sources:** v2 contact sheets 2026-12-30 viewed slot by slot, lessonContent.js/lessonContentN4.js, textbook audit 2026-12-30, `git ls-tree` on batch branches. Audit's 5 unnamed unverifiable N4-B1/B2 slots noted for full-res re-check.
+- **Verification:** 276 table rows counted, 31 unverifiable; `npm run build` exit 0.
