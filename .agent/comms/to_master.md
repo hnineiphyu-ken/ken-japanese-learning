@@ -93,3 +93,9 @@
 - **Branch:** `muse/zoro-lessons-n5-b2` (not merged, hep untouched). **Commit:** `b58b1ea`.
 - **What:** L9 kaiwa tickets now colored coral/teal concert-ticket stubs with perforation + music-note motif, no text; L9 piano (mondai-2-1) sheet music blank cream pages, no notation; L11 market (renshuu-c2) background produce piles removed/neutral crates+awnings, exactly 4 red apples foreground unambiguous. L10 red 〒 symbol kept (not lettering).
 - **QA:** refreshed `docs/qa/lesson-batches/n5-b2-contact-sheet.png` viewed; `npm run build` 0 errors.
+
+## HIGH Fix Group C N5-B2 L11 — DONE (Zoro, 2026-12-31, awaiting review)
+- **Branch:** `muse/zoro-lessons-n5-b2` (not merged, hep untouched).
+- **What:** L11 kaiwa regenerated: WANG (short black hair, dark teal sweater, no glasses — not blonde Miller) at post-office counter handing parcel to postal clerk; parcel label blank with kangaroo-silhouette motif only (Australia cue, zero letters/text/bubbles). Same path/dims 1280×720 webp.
+- **Counts re-verified, no change needed:** L11 renshuu-c1 tables = exactly 7 and renshuu-c2 apples = exactly 4, confirmed full-res visually + visual-grounding count (7 and 4); foreground unambiguous, no background extra tables/apples. Files untouched.
+- **QA:** refreshed `docs/qa/lesson-batches/n5-b2-contact-sheet.png` viewed; `npm run build` 0 errors.
