@@ -112,3 +112,9 @@
 - Contact sheet `lesson-n5-b3-contact-sheet-v5-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
 - Manifest rows for coordinator: lesson-12/kaiwa, lesson-14/kaiwa, lesson-14/mondai-2-2, lesson-16/renshuu-c1, lesson-16/mondai-2-1 depictions as above. Verified 2026-12-31 full-size.
 - Remaining note: L16 kaiwa Maria still curly-auburn lookalike (not in this LOW task list).
+
+## 2026-12-31 — Zoro LOW Maria lookalike fix N5-B3 L16 kaiwa DONE
+- Ken authorized LOW round 2026-12-31 ("LOW တွေ ဆက်ပြင်ပါ"); branch `muse/zoro-lessons-n5-b3`, not merged, hep untouched.
+- L16 kaiwa redrawn same path/dims 1280x720 webp: Maria now canon 37yo, very long dark-brown waist-length hair, no freckles (was curly red-haired young lookalike), same bank ATM scene — staff pointing at ATM screen, Maria holding card + handbag. Modern Slice-of-Life, no text/bubbles/readable lettering. Verified full-size.
+- Contact sheet `lesson-n5-b3-contact-sheet-v6-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
+- Manifest row for coordinator: lesson-16/kaiwa depiction Maria canon long dark-brown hair. Verified 2026-12-31 full-size.
