@@ -109,3 +109,8 @@
 - renshuu-b-sato (reads 29), renshuu-b-karina (24, student cue: backpack strap + notebook) and renshuu-b-gupta (42, clean cel) also synced exact from cast. QA duplicates in docs/qa/lesson-01/ updated identically. All 512x512.
 - mondai-2-rei-1 left unchanged: depicted sentence unverifiable from manifest (theme-only row), noted not guessed.
 - Verified full-size + contact sheet v5 `lesson1-contact-sheet-v5-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge.
+
+## 2026-12-31 — Zoro: Re-audit fix F (Lesson 1 Sato sync)
+- Duplicate cast copies checked across the whole branch: 9 renshuu-b portraits in `public/images/lessons/lesson-01/` plus QA duplicates in `docs/qa/lesson-01/`. Only Sato among the re-audit targets exists in Lesson 1 (no Maria/Kimura/Boy/Girl/Watanabe portraits); the other 8 already md5-match the cast branch.
+- renshuu-b-sato synced exact (md5-identical) to the new Batch 0 cast Sato reading ~29, in both public and docs/qa copies. 512x512.
+- Verified full-size + contact sheet v6 `lesson1-contact-sheet-v6-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge.
