@@ -90,3 +90,8 @@
 - QA contact sheet: `docs/qa/lesson-01/lesson1-full-contact-sheet.png` (viewed: style consistent, no text/bubbles/stick figures). `npm run build` 0 errors.
 - Flags: Tawapon face similar to Yamada (lab coat distinguishes); Gupta reads late-20s; Karina slightly painterly.
 - Paused — Directive 3 / Batch 0 not started, awaiting Ken gate.
+
+## 2026-12-31 — Zoro: HIGH fix group A (Lesson 1 Tawapon portrait)
+- Tawapon redrawn: 19yo Thai male student, youthful, messy black hair, teal hoodie + backpack strap, no glasses, NO lab coat/suit — clearly distinct from Yamada. Replaced `public/images/lessons/lesson-01/renshuu-b-tawapon.webp` and QA duplicate `docs/qa/lesson-01/lesson-01-renshuu-b-tawapon.webp` (512x512, identical to Batch 0 cast portrait). No Maria portrait exists in Lesson 1 set.
+- Verified full-size individually + refreshed `docs/qa/lesson-01/lesson1-full-contact-sheet.png` (viewed). `npm run build` 0 errors. No hep, no merge.
+- Flag: style guide cast table still lists Tawapon as mid-20s researcher/lab coat — needs updating to textbook canon (not edited in this HIGH-only fix).
