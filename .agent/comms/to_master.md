@@ -92,3 +92,8 @@
 - **Commit:** `36de549` on `muse/zoro-lessons-n4-b2` (not merged, hep untouched).
 - L32 kaiwa desk papers/notebook/mug now completely blank (no scribbles/marks); L32 renshuu-c2 alarm clock fully inside frame with right-edge margin (tick marks only, no numbers).
 - QA contact sheet refreshed `docs/qa/lesson-batches/n4-b2-contact-sheet.png`, viewed. `npm run build` 0 errors.
+
+## N4-B2 MED Fixes Group E (L33/L35) — DONE (Zoro, 2026-12-31)
+- **Branch:** `muse/zoro-lessons-n4-b2` (pushed, not merged; hep untouched). MED group E only, LOW untouched.
+- **Redrawn 3 (same paths/dims webp, kaiwa 1280×720, renshuu 800×600), each verified full-size:** L33 kaiwa Maria pointing at 立入禁止 sign with no-car/no-bicycle marks below, Tanaka explaining (kaiwa「この マークは どういう 意味ですか」; sign text correct); L33 renshuu-c1 Karina filling kettle at kitchen sink, water-shutoff notice poster + circled calendar day behind (あした、寮の水が止まるらしいです。); L35 kaiwa Miller seated with suitcase, Yamada recommending onsen trip, onsen symbol on laptop + map on desk (kaiwa「温泉なら、箱根が いいですよ」).
+- **QA:** No readable gibberish text/bubbles (only correct 立入禁止), adult outfits. Contact sheet refreshed `docs/qa/lesson-batches/n4-b2-contact-sheet.png` (all 25, MED-E fixed marked) and viewed; copy at `~/workspace/your_files/kotoba-battle/lesson-n4-b2-contact-sheet-v4-2026-12-31.png`. `npm run build` 0 errors.
