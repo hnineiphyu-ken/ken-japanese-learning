@@ -93,3 +93,9 @@
 - Commit `100390a` on `muse/zoro-lessons-batch0-cast`: Maria redrawn clearly distinct from Karina (curly auburn-copper shoulder hair, freckles, hazel eyes, coral blouse + cream cardigan, clean cel shading); Girl Kid redrawn reading ~7 (round cheeks, chin-length bob + bangs, pink clip/cardigan); Watanabe grey temples now clearly visible (charcoal suit, teal tie, no glasses).
 - Contact sheet refreshed `docs/qa/lesson-batches/batch-0-cast-sheet.png` (viewed). `npm run build` 0 errors.
 - Paused — N5-B1 not started, awaiting Ken gate.
+
+## 2026-12-31 — Zoro: HIGH fix group A (Batch 0 cast portraits)
+- Tawapon redrawn: 19yo Thai male student, youthful, messy black hair, teal hoodie + backpack strap, no glasses, NO lab coat/suit — clearly distinct from Yamada. `public/images/lessons/cast/tawapon.webp` 512x512.
+- Maria redrawn: 37yo Brazilian woman, mature, very long wavy dark-brown hair past chest to frame bottom (L16 long-hair point), rust wrap blouse + cream cardigan. `public/images/lessons/cast/maria.webp` 512x512.
+- Verified each full-size individually + refreshed `docs/qa/lesson-batches/batch-0-cast-sheet.png` (viewed). `npm run build` 0 errors. No hep, no merge.
+- Flag: style guide cast table still lists Tawapon as mid-20s researcher/lab coat and has no Maria row — needs updating to textbook canon (not edited in this HIGH-only fix).
