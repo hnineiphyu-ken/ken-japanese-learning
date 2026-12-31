@@ -109,3 +109,22 @@
   - L6 kaiwa: Sato invites Miller to hanami — sakura, picnic blanket, Osaka Castle behind.
 - Each image verified full-size; contact sheet refreshed `docs/qa/lesson-batches/n5-b1-contact-sheet.png` (red labels = HIGH fixes), viewed.
 - `npm run build` 0 errors (built in 3.62s).
+
+## 2026-12-31 — Zoro MED fixes group B N5-B1 (L2-6) DONE
+- Ken approved MED fixes 2026-12-31; branch `muse/zoro-lessons-n5-b1`, not merged, hep untouched, LOW untouched.
+- 12 redrawn at same paths (800x600 webp), Modern Slice-of-Life Anime cast lock, no text/bubbles; clocks blank-face generation + hands drawn in code, verified zoomed:
+  - L2 renshuu-c1: これ/それ/あれ contrast — near spiral notebook (Sato foreground), middle schedule book (Miller), far thick red dictionary on back desk.
+  - L2 renshuu-c2: 練習C3 この傘はミラーさんのですか — Sato holds umbrella, Miller present palm "not mine", Yamada claims it (わたしのです).
+  - L2 mondai-2-2: 問題2-2 man (Miller) gives chocolates to woman (Sato), she receives bowing thanks.
+  - L3 renshuu-c1: 練習C1 トイレはどこですか — Miller asks at reception, Sato points past elevators to restroom doorway (sink visible).
+  - L3 mondai-2-1: 練習C2 お国はどちらですか／タイです。うちはバンコクです — Tawapon (glasses, light-blue shirt, no lab coat) points at Thailand highlighted orange on SE-Asia map, red pin center.
+  - L3 mondai-2-2: 食堂はそこです／ここは食堂です — Sato points, Miller with tray at company cafeteria serving counter (set meals, ticket machine), not a cafe.
+  - L4 renshuu-c2: 練習C2 試験は10時から、12時に終わります — two wall clocks exactly 10:00 / 12:00, exam room behind.
+  - L4 mondai-2-1: 問題2-1 ロンドンは午前7時半です — Sato points at clock exactly 7:30 beside London/Big Ben poster (slot's real item, not lunch).
+  - L5 mondai-2-1: 問題2-1 ミラーさんは日曜日奈良へ行きました — Sato asks in office, Miller shows photo of Nara deer + five-story pagoda, souvenir bag.
+  - L6 renshuu-c1: ミラーさんはけさパンと卵を食べました (問題2-2 / 例文2) — Miller tray with toast + fried egg only, Sato asks; no coffee.
+  - L6 renshuu-c2: わたしは駅で新聞を買います (文型2) — Miller buys newspaper at station platform kiosk, coin handover, train behind.
+  - L6 mondai-2-1: 練習C3 あした一緒にテニスをしませんか／11時に駅で会いましょう — invitation at station entrance (racket+ball, racket bag, not playing), station clock exactly 11:00.
+- Each verified full-size; contact sheet refreshed `docs/qa/lesson-batches/n5-b1-contact-sheet.png` (red labels = MED fixes), viewed; copy `lesson-n5-b1-contact-sheet-v4-2026-12-31.png` in your_files/kotoba-battle.
+- Manifest branch NOT edited (coordinator owns); slot->sentence mapping in Zoro MED-B report for coordinator.
+- `npm run build` 0 errors (built in 14.37s).
