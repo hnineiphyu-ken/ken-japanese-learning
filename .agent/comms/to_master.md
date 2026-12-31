@@ -118,3 +118,10 @@
 - L16 kaiwa redrawn same path/dims 1280x720 webp: Maria now canon 37yo, very long dark-brown waist-length hair, no freckles (was curly red-haired young lookalike), same bank ATM scene — staff pointing at ATM screen, Maria holding card + handbag. Modern Slice-of-Life, no text/bubbles/readable lettering. Verified full-size.
 - Contact sheet `lesson-n5-b3-contact-sheet-v6-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
 - Manifest row for coordinator: lesson-16/kaiwa depiction Maria canon long dark-brown hair. Verified 2026-12-31 full-size.
+
+## 2026-12-31 — Zoro re-audit fixes N5-B3 (L12-16) DONE
+- Branch `muse/zoro-lessons-n5-b3` from origin tip 35ac61b, not merged, hep untouched. No cast copies on this branch.
+- 3 redrawn same paths/dims, Modern Slice-of-Life, no text/bubbles/stick figures, verified full-size: L16 renshuu-c2 concert-then-meal two-part sequence (applauding violin/piano left, restaurant meal right; コンサートが終わってから、食事しました); L12 renshuu-c1 Sato adult office trousers/blazer/heels in rain (no pleated skirt); L16 mondai-2-2 theme-only jogging redrawn to bunkei マリアさんは髪が長いです — Maria 37 very long dark hair in park.
+- Maria lookalike search B3: no curly-auburn short-hair Maria remaining (L14 mondai-2-2, L16 kaiwa/mondai-2-2 long dark canon).
+- DO-NOT-WIRE (left as-is): L13 mondai-2-2 (thirst cue, dialogue partner absent), L15 mondai-2-1 (generic office, IMC identity unverifiable visually).
+- Contact sheet `lesson-n5-b3-contact-sheet-v7-2026-12-31.png` (your_files/kotoba-battle) viewed. `npm run build` 0 errors.
