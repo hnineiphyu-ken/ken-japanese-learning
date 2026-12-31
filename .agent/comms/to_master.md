@@ -140,3 +140,10 @@
   - L6 mondai-2-2: Sato+Miller in cinema auditorium, red seat rows, projector beam, popcorn, wordless screen, no text.
 - Contact sheet `lesson-n5-b1-contact-sheet-v5-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
 - Manifest rows for coordinator: lesson-03/kaiwa + renshuu-c2 Maria long-hair depiction; lesson-05/renshuu-c1 -> bunkei-scene 自転車で大学へ; lesson-05/renshuu-c2 depiction; lesson-05/mondai-2-2 return-home theme; lesson-06/mondai-2-2 cinema theme. All verified 2026-12-31 full-size.
+
+## 2026-12-31 — Zoro re-audit fixes N5-B1 (L2-6) DONE
+- Branch `muse/zoro-lessons-n5-b1` from origin tip 42022de, not merged, hep untouched.
+- Cast sync: all 14 `public/images/lessons/cast/*.webp` exact md5 to Batch0 tip e6dd6d1 (11 files changed, miller/santos/schmidt already identical). N5-B2/B3 have no cast copies.
+- 5 redrawn same paths/dims, Modern Slice-of-Life, no text/bubbles/stick figures, verified full-size: L2 renshuu-c1 exactly three dictionaries near (red, Sato hand) / mid (blue, Miller) / far (green, back desk); L2 renshuu-c2 single umbrella, Schmidt present claiming it (hand on chest), Miller palm not-mine; L6 kaiwa Sato invites Miller at station, sakura+castle poster + blank calendar cue, no picnic; L6 mondai-2-1 Sato adult trousers/cardigan (no pleated school skirt) tennis invitation at station, clock exactly 11:00 two hands (code-drawn); L4 mondai-2-2 Miller asleep eyes closed, clock exactly 11:00 two hands (code-drawn, zoom-verified).
+- Maria lookalike search B1: none remaining (L3 Maria long dark hair canon).
+- Contact sheet `lesson-n5-b1-contact-sheet-v6-2026-12-31.png` (your_files/kotoba-battle) viewed. `npm run build` 0 errors.
