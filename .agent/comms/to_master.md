@@ -94,3 +94,9 @@
 - Commit `a792f95` on `muse/zoro-lessons-n5-b3` (not merged, hep untouched): L13 kaiwa noren plain (symbols removed), L15 kaiwa receipt blank, L16 kaiwa ATM keypad blank keys/no marks.
 - Contact sheet refreshed `docs/qa/lesson-batches/n5-b3-contact-sheet.png`, viewed verify. `npm run build` 0 errors.
 - Paused for Ken gate before N5-B4.
+
+## MED Fix Group C N5-B3 (L13/L15) — DONE (Zoro, 2026-12-31, awaiting review)
+- **Branch:** `muse/zoro-lessons-n5-b3` (not merged, hep untouched). LOW untouched.
+- **What (5 images redrawn, same paths/dims, verified full-size):** L13 kaiwa tempura set (Miller) + gyudon (Yamada) on table, waitress with blank bill tray, both men holding own wallets asking separate bills (別々に お願いします); L13 renshuu-c2 Sato outside sushi shop looking longingly at window sushi display, not yet eating (すしを 食べたいです); L13 mondai-2-1 Karina learning cooking in a Paris cooking class, chef instructor guiding her whisking, Eiffel Tower through window (フランスへ 料理を 習いに 行きます); L15 kaiwa cinema lobby exit after the film, Miller showing family photo on phone to Kimura, no cafe (ご家族は？); L15 mondai-2-2 Kimura family dinner, exactly 3 people: Kimura + father (bank employee, suit/tie) + mother (glasses, textbooks behind), per kaiwa 3人です。父は 銀行員です。母は 高校で 英語を 教えて います。
+- **QA:** each verified full-size; contact sheet v4 viewed; `npm run build` 0 errors.
+- **Manifest updates needed (slot-manifest branch):** lesson-13/kaiwa, lesson-13/renshuu-c2, lesson-13/mondai-2-1, lesson-15/kaiwa depictions (sentences unchanged); lesson-15/mondai-2-2 theme-only -> bunkei/kaiwa-scene 3人です。父は 銀行員です。母は 高校で 英語を 教えて います。
