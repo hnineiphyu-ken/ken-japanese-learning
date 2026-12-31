@@ -104,3 +104,13 @@
 - Redrawn L48 `renshuu-c2.webp` (800x600): parents (mother navy suit/bob, father glasses/charcoal suit/teal tie) waving off their older son (~19-20, tall, navy sweater) at the airport — textbooks under his arm, backpack, rolling suitcase with Union Jack sticker; London poster (Big Ben, Thames, red double-decker bus) on the wall, plane outside, blank boards, no text/bubbles. Replaces the old small-child image.
 - Verified full-size individually; contact sheet v4 `docs/qa/lesson-batches/n4-b5-contact-sheet-v4-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v4-2026-12-31.png). `npm run build` 0 errors.
 - N4-B5 HIGH items now all fixed (L47 x3 + L48 x1). HIGH only; no MED/LOW touched. Not merged, hep untouched.
+
+## 2026-12-31 — Zoro: MED fix group G, N4-B5 (L46-50) COMPLETE
+- Redrawn L46 `mondai-2-2.webp` (800x600): Yamada + Yamamoto newlywed couple AT HOME on sofa in casual clothes, tea mugs, both gold wedding rings visible (one each), blank wall calendar with flipped pages + green summer leaves + moving-in box = married 3 months ago; NO wedding dress/veil/bouquet/ceremony. 「山田さんと山本さんは3ヶ月前に結婚したばかりです。」
+- Redrawn L48 `mondai-2-1.webp` (800x600): university/adult seminar — teacher standing aside with open inviting palm, five ADULT students (20s-30s, laptops/notebooks) freely speaking/discussing opinions; NO children, NO hand-raising. 「先生は学生に自由に意見を言わせます。」
+- Redrawn L50 `kaiwa.webp` (1280x720): Miller (blonde, tan suit, burgundy tie, suitcase beside him) bowing deeply in grateful farewell to bucho ONLY — exactly two people; NO party crowd/bouquet/gifts/applause. 「心から 感謝いたします」
+- Redrawn L50 `renshuu-c2.webp` (800x600): Vietnamese woman in teal ao dai bowing humbly in arrival greeting to Sato, conical hat souvenir on her suitcase, framed Ha Long Bay photo on wall; Vietnam origin reads instantly. 「ベトナムから参りました。」
+- Redrawn L50 `mondai-2-1.webp` (800x600): older guest bent/struggling gripping a large bulging heavy brown bag with both hands, Sato leaning in with both hands reaching helpfully to carry it; NO refusing gesture.
+- Verified each full-size individually (incl. L46 ring zoom; duplicate husband ring removed). Contact sheet v5 `docs/qa/lesson-batches/n4-b5-contact-sheet-v5-2026-12-31.png` viewed (+ copy in your_files/kotoba-battle/lesson-n4-b5-contact-sheet-v5-2026-12-31.png). `npm run build` 0 errors.
+- Manifest updates needed (SLOT-MANIFEST.md lives on muse/zoro-lessons-slot-manifest, not this branch): L46 mondai-2-2, L48 mondai-2-1, L50 kaiwa, L50 renshuu-c2 (theme-only -> bunkei-scene), L50 mondai-2-1 (theme-only -> bunkei-scene) depicted-scene rows + verified 2026-12-31 full-size.
+- MED group G only; LOW untouched. Not merged, hep untouched.
