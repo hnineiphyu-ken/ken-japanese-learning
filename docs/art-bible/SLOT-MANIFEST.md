@@ -37,14 +37,22 @@
   sentence matches, cast portraits verified) plus
   `verified 2026-12-31 full-size`. No † slot remains brief-only.
 - **‡ MED-fixed 2026-12-31, verified 2026-12-31 full-size:** depiction is
-  the post-redraw scene from MED group A (cast Gupta/Watt/Yamada/Boy;
-  Lesson 1 renshuu-c2/c3, mondai-2-3, renshuu-b-gupta), each viewed
-  full-size against its target scene before claiming.
+  the post-redraw scene from the MED groups, each viewed full-size against
+  its target scene before claiming: group A (cast Gupta/Watt/Yamada/Boy;
+  Lesson 1 renshuu-c2/c3, mondai-2-3, renshuu-b-gupta) plus groups B–G
+  (57 slots: B N5-B1 L2–6 ×12, C L7/L9/L10/L13/L15 ×12, D L17–L24 ×10,
+  E L27–L29/L33/L35 ×7, F L36–L45 ×11, G L46/L48/L50 ×5). Group B
+  theme-only slots are reclassified `bunkei-scene`/`dialogue-scene`;
+  L9 mondai-2-1 is `bunkei-scene` (Karina painting 上手), L15 mondai-2-2
+  is `kaiwa-scene` (Kimura family of 3).
 - **Status key:**
   - `kaiwa-match` — depicts the lesson 会話 (kaiwa) scene/people.
   - `bunkei-scene` — depicts (approximately) the cited bunkei/reibun sentence;
     safe to wire beside that sentence, **not** beside the 練習C/問題2 item its
     filename suggests.
+  - `dialogue-scene` / `kaiwa-scene` — depicts the cited 練習C/問題2
+    dialogue or kaiwa-content sentence (not merely the lesson theme);
+    wire beside that sentence, not by filename.
   - `theme-only` — lesson-theme scene; no specific repo sentence. Decorative
     use only.
   - `unverifiable` — depiction not visually confirmed. No † HIGH-fixed slot
@@ -73,14 +81,11 @@
 | cast/boy.webp ‡ | Boy Kid redrawn: age ~6 (5–8 canon), round cheeks, large head proportion, blue star T-shirt | あそこに 男の子が います。 | bunkei-scene, verified 2026-12-31 full-size |
 | cast/girl.webp | Girl kid portrait, pink cardigan, hair clip | — | theme-only |
 
-> **Cast canon flags (honest, not fixed here):** the style-guide cast table
-> (`LESSON-ILLUSTRATION-STYLE-GUIDE.md`) still contradicts Tawapon/Maria canon
-> — it lists Tawapon as a mid-20s Thai researcher/doctor in a white lab coat
-> (canon: 19-year-old Thai student) and has no Maria entry reflecting the
-> 37-year-old long-hair canon. Flagged only; the style guide was not edited
-> in this update. Separately, L19 kaiwa Maria still has the old curly-auburn
-> look vs the new long-hair cast portrait — MED consistency issue, not fixed
-> in HIGH scope.
+> **Cast canon:** style-guide cast table corrected in MED group A
+> (Tawapon 19yo Thai student, no lab coat; Maria 37yo long hair; Gupta 42,
+> Watt 45, Yamada 38, Boy/Girl Kid 5–8). L19 kaiwa Maria was redrawn in
+> MED group D with the new long-hair cast look (37yo, hair to waist),
+> verified 2026-12-31 full-size.
 
 ## Lesson 1 — `public/images/lessons/lesson-01/` (actual filenames)
 
@@ -112,27 +117,27 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
 | lesson-02/kaiwa.webp † | Santos visits neighbour Yamada (apt 408→407), coffee/greeting gift | kaiwa「これから お世話に なります」 | kaiwa-match, verified 2026-12-31 full-size |
-| lesson-02/renshuu-c1.webp | Classroom, Sato points, Miller at desk with book/dictionary | これは 辞書です。 | bunkei-scene |
-| lesson-02/renshuu-c2.webp | Two women in lobby, one holding an umbrella | それは わたしの 傘です。 | bunkei-scene |
+| lesson-02/renshuu-c1.webp ‡ | これ/それ/あれ contrast: near spiral notebook (Sato foreground), middle schedule book (Miller), far thick red dictionary on back desk | これは 辞書です。／それは 辞書です。／あれは 辞書です。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-02/renshuu-c2.webp ‡ | Umbrella ownership claims: Sato holds umbrella, Miller palm-up 'not mine', Yamada claims it as his | この 傘は ミラーさんのですか。／いいえ、わたしのです。 (練習C3) | dialogue-scene, verified 2026-12-31 full-size |
 | lesson-02/mondai-2-1.webp † | Miller greets Tanaka (redrawn; was key handover at desk) | — | theme-only, verified 2026-12-31 full-size |
-| lesson-02/mondai-2-2.webp | Two women at cafe table, chocolates and coffee | — | theme-only |
+| lesson-02/mondai-2-2.webp ‡ | Miller gives chocolates to Sato; she receives them bowing in thanks | チョコレート、どうぞ。／ありがとうございます。 (問題2-2) | dialogue-scene, verified 2026-12-31 full-size |
 
 ### L3 kaiwa「これを ください」 Maria / department-store staff
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
 | lesson-03/kaiwa.webp † | Maria at wine counter in department-store basement (地下1階) | kaiwa「これを ください」 | kaiwa-match, verified 2026-12-31 full-size |
-| lesson-03/renshuu-c1.webp | Yamada points toward office rooms/doors | ここは 食堂です。 | theme-only |
+| lesson-03/renshuu-c1.webp ‡ | Miller asks at reception where the toilet is; Sato points past elevators to restroom doorway (sink visible) | トイレは どこですか。 (練習C1) | dialogue-scene, verified 2026-12-31 full-size |
 | lesson-03/renshuu-c2.webp | Elevator over there scene | エレベーターはあそこです。 | bunkei-scene, verified 2026-12-31 full-size |
-| lesson-03/mondai-2-1.webp | Teacher points at world map in classroom | — | theme-only |
-| lesson-03/mondai-2-2.webp | Sato points at a cafe from the street, Miller beside her | — | theme-only |
+| lesson-03/mondai-2-1.webp ‡ | Tawapon (19yo Thai student, glasses, light-blue shirt, no lab coat) points at Thailand highlighted orange on SE-Asia map, red pin at Bangkok | お国は どちらですか。／タイです。うちは バンコクです。 (練習C2) | dialogue-scene, verified 2026-12-31 full-size |
+| lesson-03/mondai-2-2.webp ‡ | Sato points out the company cafeteria; Miller with tray at serving counter (set meals, ticket machine), not a cafe | 食堂は そこです。／ここは 食堂です。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L4 kaiwa「そちらは 何時までですか」 Miller / Sato / shop「あすか」
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
 | lesson-04/kaiwa.webp † | Miller phones shop「あすか」asking hours/holiday | kaiwa「そちらは 何時までですか」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-04/renshuu-c1.webp † | Miller wakes in bed, clock clearly 6:00 (two hands, verified zoomed) | わたしは 毎朝 6時に 起きます。 | bunkei-scene, verified 2026-12-31 full-size |
-| lesson-04/renshuu-c2.webp | Office, Sato at laptop, Miller arrives with bag | わたしは きのう 勉強しました。 | theme-only |
-| lesson-04/mondai-2-1.webp | Sato + Miller eat bento on park bench | — | theme-only |
+| lesson-04/renshuu-c2.webp ‡ | Exam room with two wall clocks exactly 10:00 and 12:00 (start/finish) | 試験は 10時からです。12時に 終わります。 (練習C2) | dialogue-scene, verified 2026-12-31 full-size |
+| lesson-04/mondai-2-1.webp ‡ | Sato points at clock exactly 7:30 beside London/Big Ben poster | ロンドンは 午前 7時半です。 (問題2-1) | dialogue-scene, verified 2026-12-31 full-size |
 | lesson-04/mondai-2-2.webp † | Miller asleep at night, clock clearly 11:00 (two hands, verified zoomed) | — | theme-only, verified 2026-12-31 full-size |
 
 ### L5 kaiwa「この 電車は 甲子園へ 行きますか」 Santos / station staff
@@ -141,16 +146,16 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-05/kaiwa.webp † | Santos asks about ordinary (non-express) train to Koshien at station | kaiwa「この 電車は 甲子園へ 行きますか」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-05/renshuu-c1.webp | Karina rides bicycle under cherry blossoms | — | theme-only |
 | lesson-05/renshuu-c2.webp | Miller hails a taxi on city street | わたしは タクシーで うちへ 帰ります。 | bunkei-scene |
-| lesson-05/mondai-2-1.webp | Miller in airplane seat by window | わたしは 家族と 日本へ 来ました。 | theme-only |
+| lesson-05/mondai-2-1.webp ‡ | In office Sato asks Miller, who shows photo of Nara deer + five-story pagoda, souvenir bag beside him | ミラーさんは 日曜日 奈良へ 行きました。 (問題2-1) | dialogue-scene, verified 2026-12-31 full-size |
 | lesson-05/mondai-2-2.webp | Miller enters apartment with suitcase | — | theme-only |
 
 ### L6 kaiwa「いっしょに 行きませんか」 Sato / Miller (hanami invitation)
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
 | lesson-06/kaiwa.webp † | Hanami picnic invitation, Osaka Castle with cherry blossoms | kaiwa「いっしょに 行きませんか」 | kaiwa-match, verified 2026-12-31 full-size |
-| lesson-06/renshuu-c1.webp | Karina eats toast breakfast at cafe | — | theme-only |
-| lesson-06/renshuu-c2.webp | Miller reads newspaper on park bench | わたしは 駅で 新聞を 買います。 | bunkei-scene |
-| lesson-06/mondai-2-1.webp | Two women play tennis | — | theme-only |
+| lesson-06/renshuu-c1.webp ‡ | Miller's breakfast tray with toast (bread) + fried egg only; Sato asks him about it, no coffee | ミラーさんは けさ パンと 卵を 食べました。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-06/renshuu-c2.webp ‡ | Miller buys a newspaper at station platform kiosk, coin handover, train behind | わたしは 駅で 新聞を 買います。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-06/mondai-2-1.webp ‡ | Tennis invitation at station entrance (racket+ball, racket bag, not playing), station clock exactly 11:00 | あした いっしょに テニスを しませんか。／11時に 駅で 会いましょう。 (練習C3) | dialogue-scene, verified 2026-12-31 full-size |
 | lesson-06/mondai-2-2.webp | Sato + Miller at cinema with popcorn | — | theme-only |
 
 ## Lessons 7–11 (N5-B2)
@@ -158,7 +163,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L7 kaiwa「いらっしゃい」 Yamada couple / Santos couple visit
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-07/kaiwa.webp | Santos couple arrive at Yamada home with flowers/gift | kaiwa「いらっしゃい」 | kaiwa-match |
+| lesson-07/kaiwa.webp ‡ | Inside Yamada home: Tomoko serving coffee, Maria admiring the spoon; no gift-bag doorway arrival | kaiwa「いらっしゃい」この スプーン、すてきですね。 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-07/renshuu-c1.webp | Miller gives bouquet to Kimura in office | わたしは 木村さんに 花を あげます。 | bunkei-scene |
 | lesson-07/renshuu-c2.webp | Karina hands chocolate box to Sato (giving direction) | わたしは カリナさんに チョコレートを もらいました。 | bunkei-scene |
 | lesson-07/mondai-2-1.webp | Sato writes at desk with papers | わたしは もう メールを 送りました。 | theme-only |
@@ -176,20 +181,20 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L9 kaiwa「残念ですが」 Miller phones Kimura, concert invitation
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-09/kaiwa.webp | Split scene: Miller phones holding concert tickets, Kimura answers | kaiwa「残念ですが」 | kaiwa-match |
+| lesson-09/kaiwa.webp ‡ | Evening phone call at home: Kimura apologetically declines concert invitation (coat/bag ready, prior plan with friend); no tickets/daytime office | kaiwa「残念ですが」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-09/renshuu-c1.webp | Sato eats Italian pasta/pizza at restaurant | わたしは イタリア料理が 好きです。 | bunkei-scene |
 | lesson-09/renshuu-c2.webp | Karina writes in notebook at desk | わたしは 日本語が 少し わかります。 | theme-only |
-| lesson-09/mondai-2-1.webp | Kimura plays grand piano | — | theme-only |
-| lesson-09/mondai-2-2.webp | Father + son with birthday cake | きょうは 息子の 誕生日ですから、早く 帰ります。 | bunkei-scene |
+| lesson-09/mondai-2-1.webp ‡ | Karina painting skillfully at easel (replaces grand-piano scene) | カリナさんは 絵が 上手です。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-09/mondai-2-2.webp ‡ | Father hurrying home early (briefcase, dusk street) for his son's birthday, cake waiting at home | きょうは 息子の 誕生日ですから、早く 帰ります。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L10 kaiwa「ナンプラー、ありますか」 Miller / Asia store
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-10/kaiwa.webp | Miller asks shop clerk at shelf of sauce bottles | kaiwa「ナンプラー、ありますか」 | kaiwa-match |
+| lesson-10/kaiwa.webp ‡ | Two-moment Asia Store scene: Miller asks where Asia Store is (woman points to white building) + clerk points to nam pla bottles on the BOTTOM shelf | kaiwa「ナンプラー、ありますか」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-10/renshuu-c1.webp | Sato points at police box (koban) with officer | あそこに 交番が あります。 | bunkei-scene |
 | lesson-10/renshuu-c2.webp | Boy with dog in park, Karina watching | あそこに 男の子が います。 | bunkei-scene |
-| lesson-10/mondai-2-1.webp | Room with desk, framed photo, cat underneath | 机の 上に 写真が あります。 | bunkei-scene |
-| lesson-10/mondai-2-2.webp | Miller walks past post office and red post box | 郵便局は 銀行の 隣に あります。 | bunkei-scene |
+| lesson-10/mondai-2-1.webp ‡ | Framed photo ON the table, cat UNDER the chair | 机の 上に 写真が あります。／椅子の 下に 猫が います。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-10/mondai-2-2.webp ‡ | Post office (red 〒, post box, scooter) directly beside bank (columns, ATM, coin emblem), no text | 郵便局は 銀行の 隣に あります。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L11 kaiwa「これ、お願いします」 Wang posts parcel to Australia
 | Slot | Depicted scene | Nearest textbook sentence | Status |
@@ -214,10 +219,10 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L13 kaiwa「別々に お願いします」 Yamada + Miller lunch
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-13/kaiwa.webp | Yamada + Miller read menus, waitress serves | kaiwa「別々に お願いします」 | kaiwa-match |
+| lesson-13/kaiwa.webp ‡ | Tempura set (Miller) + gyudon (Yamada) on table, waitress with blank bill tray, both men holding own wallets asking for separate bills | kaiwa「別々に お願いします」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-13/renshuu-c1.webp | Miller admires white car in showroom | わたしは 車が 欲しいです。 | bunkei-scene |
-| lesson-13/renshuu-c2.webp | Sato eats sushi at counter | わたしは すしを 食べたいです。 | bunkei-scene |
-| lesson-13/mondai-2-1.webp | Karina with suitcase in Paris, Eiffel Tower | わたしは フランスへ 料理を 習いに 行きます。 | bunkei-scene |
+| lesson-13/renshuu-c2.webp ‡ | Sato outside sushi shop looking longingly at window sushi display, not yet eating (desire, not fulfilment) | わたしは すしを 食べたいです。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-13/mondai-2-1.webp ‡ | Karina learning cooking in a Paris cooking class, chef instructor guiding her whisking, Eiffel Tower through window | わたしは フランスへ 料理を 習いに 行きます。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-13/mondai-2-2.webp | Man after exercise reaches for water bottle in park | — | theme-only |
 
 ### L14 kaiwa「みどり町まで お願いします」 Karina taxi ride
@@ -232,11 +237,11 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L15 kaiwa「ご家族は？」 Kimura + Miller after a film
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-15/kaiwa.webp | Kimura + Miller at cafe looking at family photo | kaiwa「ご家族は？」 | kaiwa-match |
+| lesson-15/kaiwa.webp ‡ | Cinema lobby exit after the film: Miller showing family photo on phone to Kimura, no cafe | kaiwa「ご家族は？」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-15/renshuu-c1.webp | Karina with camera asks gallery staff by a painting | 写真を 撮っても いいですか。 | bunkei-scene |
 | lesson-15/renshuu-c2.webp | Sato stops man smoking under no-smoking sign | ここで タバコを 吸っては いけません。 | bunkei-scene |
 | lesson-15/mondai-2-1.webp | Miller works on laptop in office | わたしは 日本の 会社に 勤めて います。 | bunkei-scene |
-| lesson-15/mondai-2-2.webp | Family of four eats dinner at home | — | theme-only |
+| lesson-15/mondai-2-2.webp ‡ | Kimura family dinner, exactly 3 people: Kimura + father (bank employee, suit/tie) + mother (glasses, textbooks behind) | 3人です。父は 銀行員です。母は 高校で 英語を 教えて います。 | kaiwa-scene, verified 2026-12-31 full-size |
 
 ### L16 kaiwa「使い方を 教えて ください」 Maria at bank ATM
 | Slot | Depicted scene | Nearest textbook sentence | Status |
@@ -256,12 +261,12 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-17/renshuu-c1.webp | Guard stops Sato with camera in museum | ここで 写真を 撮らないで ください。 | bunkei-scene |
 | lesson-17/renshuu-c2.webp | Miller shows passport at counter | パスポートを 見せなければ なりません。 | bunkei-scene |
 | lesson-17/mondai-2-1.webp | Karina sleeps in, alarm clock beside bed | 日曜日ですから、早く 起きなくても いいです。 | bunkei-scene |
-| lesson-17/mondai-2-2.webp | Pharmacist gives medicine to sneezing girl | — | theme-only |
+| lesson-17/mondai-2-2.webp ‡ | Feverish man in bed at home, medicine/thermometer, steaming bath behind door he must not enter (no pharmacy) | 熱が ありますから、おふろに 入らないで ください。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L18 kaiwa「趣味は 何ですか」 Yamada + Santos, photography
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-18/kaiwa.webp | Yamada + Santos look at photos, Santos holds camera | kaiwa「趣味は 何ですか」 | kaiwa-match |
+| lesson-18/kaiwa.webp ‡ | Yamada + Santos look at photos; Santos points to large prominent HORSE photo, cat/dog/bird photos secondary | kaiwa「趣味は 何ですか」特に 馬が 好きです。 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-18/renshuu-c1.webp | Miller reads a book in library | ミラーさんは 漢字を 読む ことが できます。 | bunkei-scene |
 | lesson-18/renshuu-c2.webp | Karina skis down snowy slope | — | theme-only |
 | lesson-18/mondai-2-1.webp | Maria listens to music with headphones on sofa | わたしの 趣味は 音楽を 聞く ことです。 | bunkei-scene |
@@ -270,10 +275,10 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L19 kaiwa「ダイエットは あしたから します」 party, Maria
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-19/kaiwa.webp † | Party scene with ice cream (was cake); Maria still old curly-auburn look vs new long-hair cast portrait (MED consistency, not fixed in HIGH scope) | kaiwa「ダイエットは あしたから します」 | kaiwa-match, verified 2026-12-31 full-size |
+| lesson-19/kaiwa.webp †‡ | Party scene, Matsumoto offers ICE CREAM sundae (no cake); Maria now 37yo long dark-brown wavy hair to waist (cast canon, replaces old curly-auburn look) | kaiwa「ダイエットは あしたから します」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-19/renshuu-c1.webp | Sato + Miller watch sumo in arena | 相撲を 見た ことが あります。 | bunkei-scene |
 | lesson-19/renshuu-c2.webp | Gupta hikes with Mt Fuji behind | — | theme-only |
-| lesson-19/mondai-2-1.webp | Woman rides horse, man leads it | — | theme-only |
+| lesson-19/mondai-2-1.webp ‡ | Cafe summer-vacation planning, wistful at horse brochure photo + fishing photo + blank calendar; nobody riding (want, not done) | 夏休みは 馬に 乗ったり、釣りを したり したいです。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-19/mondai-2-2.webp | Man + woman play tennis | 休みの 日は テニスを したり、散歩に 行ったり します。 | bunkei-scene |
 
 ### L20 kaiwa「いっしょに 行かない？」 Kobayashi + Tawapon, casual speech
@@ -282,17 +287,17 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-20/kaiwa.webp | Kobayashi + Tawapon plan trip over map at cafe | kaiwa「いっしょに 行かない？」 | kaiwa-match |
 | lesson-20/renshuu-c1.webp | Karina serves rice to Maria at meal | ご飯、食べる？ | bunkei-scene |
 | lesson-20/renshuu-c2.webp | Yamada + Santos toast beer at izakaya | — | theme-only |
-| lesson-20/mondai-2-1.webp | Miller reads book at home on rainy day | 明日は 暇？ | theme-only |
+| lesson-20/mondai-2-1.webp ‡ | Two adult colleagues caught in heavy rain, no umbrellas | あっ、雨！傘、持ってる？／ううん。 (問題2-1) | dialogue-scene, verified 2026-12-31 full-size |
 | lesson-20/mondai-2-2.webp | Sato checks watch at station, clock behind | — | theme-only |
 
 ### L21 kaiwa「わたしも そう 思います」 Matsumoto + Santos
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-21/kaiwa.webp | Matsumoto + Santos talk over beer, soccer on TV | kaiwa「わたしも そう 思います」 | kaiwa-match |
+| lesson-21/kaiwa.webp ‡ | Izakaya beer, wall clock ~8:35, Santos checking watch/coat ready to leave before tonight's 10pm match; TV OFF dark, no live match | kaiwa「わたしも そう 思います」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-21/renshuu-c1.webp | Sato with umbrella looks at storm clouds from office | 明日 雨が 降ると 思います。 | bunkei-scene |
 | lesson-21/renshuu-c2.webp | Miller walks through station concourse | ミラーさんは 来週 東京へ 出張すると 言いました。 | theme-only |
 | lesson-21/mondai-2-1.webp | Miller boards shinkansen with suitcase | ミラーさんは 来週 東京へ 出張すると 言いました。 | bunkei-scene |
-| lesson-21/mondai-2-2.webp | Maria + Karina decorate room for party, balloons/cake | 明日の パーティーに 行くでしょう？ | bunkei-scene |
+| lesson-21/mondai-2-2.webp ‡ | Invitation at doorway: blank balloon invitation card handed over, balloons inside, nobody decorating | 明日の パーティーに 来るでしょう？ | dialogue-scene, verified 2026-12-31 full-size |
 
 ## Lessons 22–25 (N5-B5)
 
@@ -303,12 +308,12 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-22/renshuu-c1.webp | Miller presents strawberry cake to Sato in kitchen | これは ミラーさんが 作った ケーキです。 | bunkei-scene |
 | lesson-22/renshuu-c2.webp | Karina + Sato point at man reading on park bench | あそこで 本を 読んで いる 人は だれですか。 | bunkei-scene |
 | lesson-22/mondai-2-1.webp † | Sato tries on red sweater before mirror in clothing shop (was red hat) | — | theme-only, verified 2026-12-31 full-size |
-| lesson-22/mondai-2-2.webp | Agent shows apartment living room to young man | — | theme-only |
+| lesson-22/mondai-2-2.webp ‡ | Apartment viewing in tatami washitsu (和室): agent opens fusuma revealing oshiire (押し入れ) with stacked futons, Wang looking in | ダイニングキッチンと 和室ですね。押し入れです。布団を 入れる 所ですよ。 | kaiwa-scene, verified 2026-12-31 full-size |
 
 ### L23 kaiwa「どうやって 行きますか」 Karina / library staff
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-23/kaiwa.webp | Karina phones at bus stop holding paper, bus approaching | kaiwa「どうやって 行きますか」 | theme-only |
+| lesson-23/kaiwa.webp ‡ | Karina phones the library from a bus stop outside station entrance (blank sign), notebook in hand, bus approaching, tiny distant white building across park trees; not already at library | kaiwa「どうやって 行きますか」本田駅から 12番の バスに 乗って、図書館前で 降りて ください。図書館は 公園の 中の 白い 建物です。 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-23/renshuu-c1.webp | Karina borrows book at library counter with card | 図書館で 本を 借りる とき、カードが 要ります。 | bunkei-scene |
 | lesson-23/renshuu-c2.webp | Sato presses vending-machine button, coins/change | この ボタンを 押すと、お釣りが出ます。 | bunkei-scene |
 | lesson-23/mondai-2-1.webp | Miller sits ill on bed holding head, medicine nearby | — | theme-only |
@@ -317,7 +322,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L24 kaiwa「手伝いに 行きましょうか」 Karina helps Wang move
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-24/kaiwa.webp | Karina opens door, Wang with moving boxes outside | kaiwa「手伝いに 行きましょうか」 | kaiwa-match |
+| lesson-24/kaiwa.webp ‡ | PLANNING Sunday move at cafe table: Karina + Wang + Yamada (car keys) + Miller, blank calendar one day circled red, wrapped bento; no moving boxes/truck | kaiwa「手伝いに 行きましょうか」ワンさん、日曜日 引っ越しですね。手伝いに 行きましょうか。 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-24/renshuu-c1.webp | Sato gives bouquet to Miller | 佐藤さんは わたしに 花を くれました。 | bunkei-scene |
 | lesson-24/renshuu-c2.webp | Karina lends umbrella to Kimura in rain | わたしは 木村さんに 傘を 貸して あげました。 | bunkei-scene |
 | lesson-24/mondai-2-1.webp | Miller teaches Karina calligraphy/kanji | わたしは ミラーさんに 漢字を 教えて もらいました。 | bunkei-scene |
@@ -346,7 +351,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L27 kaiwa「ペットも 飼えますか」 Hayashi / real-estate staff
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-27/kaiwa.webp | Miller + Sato on balcony overlooking city/Mt Fuji | kaiwa「ペットも 飼えますか」 | theme-only |
+| lesson-27/kaiwa.webp ‡ | Hayashi with real-estate staff, caged small bird only on desk (the one pet allowed), dog/cat prohibition cards | kaiwa「ペットも 飼えますか」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-27/renshuu-c1.webp † | Mt Fuji visible from here (was swimming pool) | ここから山が見えます。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-27/renshuu-c2.webp † | Wine/beer drinking-ability scene (was Maria at piano) | — | theme-only, verified 2026-12-31 full-size |
 | lesson-27/mondai-2-1.webp | Santos talks animatedly with Sato in office | 私は日本語が話せます。 | theme-only |
@@ -359,7 +364,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-28/renshuu-c1.webp † | Morning run/jogging (was eating while watching TV) | 毎朝ジョギングをしています。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-28/renshuu-c2.webp † | Serious, kind man portrait scene (was headphones study) | 彼はまじめだし、優しいし、いい人です。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-28/mondai-2-1.webp | Santos walks street talking on phone | — | theme-only |
-| lesson-28/mondai-2-2.webp | Maria reads book on train | — | theme-only |
+| lesson-28/mondai-2-2.webp ‡ | Miller jogging at sunrise with daily-habit check calendar (habitual, not one-off); note duplicate sentence with L28 renshuu-c1 morning-run slot | 毎朝 ジョギングを しています。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L29 kaiwa「かばんを 忘れて しまいました」 Santos / station staff
 | Slot | Depicted scene | Nearest textbook sentence | Status |
@@ -367,8 +372,8 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-29/kaiwa.webp † | Santos reports forgotten black bag to station staff (was brown bag present, running) | kaiwa「かばんを 忘れて しまいました」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-29/renshuu-c1.webp † | Door left open (was Sato pointing at classroom window) | 窓が開いています。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-29/renshuu-c2.webp | Man leaves office corridor at night, lights on | 電気がついています。 | theme-only |
-| lesson-29/mondai-2-1.webp | Woman searches bag at front door, worried | パスポートをなくしてしまいました。 | theme-only |
-| lesson-29/mondai-2-2.webp | Woman picks up fallen bicycle in park | — | theme-only |
+| lesson-29/mondai-2-1.webp ‡ | Empty classroom, cracked/broken open window, curtain blowing, papers scattered (resulting state) | 窓が 割れて います。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-29/mondai-2-2.webp ‡ | Woman stretching relieved at desk in evening beside finished homework stack (all done) | 宿題を 全部 やって しまいました。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L30 kaiwa「旅行の 準備を して おきます」 Sato / Yamada
 | Slot | Depicted scene | Nearest textbook sentence | Status |
@@ -402,8 +407,8 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L33 kaiwa「この マークは どういう 意味ですか」 Maria + Tanaka
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-33/kaiwa.webp | Maria + Tanaka look at no-entry / no-bicycle signs | kaiwa「この マークは どういう 意味ですか」 | kaiwa-match |
-| lesson-33/renshuu-c1.webp | Karina fills kettle at kitchen sink | あした、寮の水が止まるらしいです。 | theme-only |
+| lesson-33/kaiwa.webp ‡ | Maria pointing at 立入禁止 sign with no-car/no-bicycle marks below, Tanaka explaining; sign text correct | kaiwa「この マークは どういう 意味ですか」立入禁止 | kaiwa-match, verified 2026-12-31 full-size |
+| lesson-33/renshuu-c1.webp ‡ | Karina filling kettle at kitchen sink, water-shutoff notice poster + circled calendar day behind (tomorrow, hearsay framing) | あした、寮の 水が 止まるらしいです。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-33/renshuu-c2.webp | Strict teacher lectures classroom | 新しい先生は、とても厳しいらしいです。 | theme-only |
 | lesson-33/mondai-2-1.webp | Sato waits on platform checking watch | 電車が遅れているので、10分ぐらい遅れるかもしれません。 | bunkei-scene |
 | lesson-33/mondai-2-2.webp | Delivery man hands parcel to Kimura at door | 荷物はおととい送りましたから、きょう着くはずです。 | bunkei-scene |
@@ -420,7 +425,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L35 kaiwa「温泉なら、箱根が いいですよ」 Miller + Yamada
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-35/kaiwa.webp | Yamada + Miller at onsen inn, Mt Fuji view | kaiwa「温泉なら、箱根が いいですよ」 | kaiwa-match |
+| lesson-35/kaiwa.webp ‡ | Before the trip: Miller seated with suitcase, Yamada recommending onsen, onsen symbol on laptop + map on desk (advice, not already at onsen) | kaiwa「温泉なら、箱根が いいですよ」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-35/renshuu-c1.webp | Santos shows passport at airport check-in | パスポートを見せれば、飛行機に乗れます。 | bunkei-scene |
 | lesson-35/renshuu-c2.webp | Karina + Maria chat over coffee at cafe | たくさん話せば上手になります。 | theme-only |
 | lesson-35/mondai-2-1.webp | Sato + Kimura hanami picnic under sakura | ひまなら、花見に行きます。 | bunkei-scene |
@@ -431,7 +436,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L36 kaiwa「毎日 運動する ように して います」 Sato + Maria
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-36/kaiwa.webp | Sato stretches/exercises in park, Maria with clipboard | kaiwa「毎日 運動する ように して います」 | kaiwa-match |
+| lesson-36/kaiwa.webp ‡ | Maria (long hair, exercise clothes) stretches/exercises in park while Sato stands with newspaper, not exercising | kaiwa「毎日 運動する ように して います」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-36/renshuu-c1.webp | Woman swims freestyle in indoor pool | 早く泳げるように、毎日練習しています。 | bunkei-scene |
 | lesson-36/renshuu-c2.webp | Miller writes memo/note at desk | 忘れないように、メモを書いてください。 | bunkei-scene |
 | lesson-36/mondai-2-1.webp | Santos eats large vegetable salad | このごろ野菜を食べるようになりました。 | bunkei-scene |
@@ -440,20 +445,20 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L37 kaiwa「弟に パソコンを こわされました」 Tanaka + Miller
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-37/kaiwa.webp | Miller upset at laptop, Tanaka beside him at cafe | kaiwa「弟に パソコンを こわされました」 | theme-only |
+| lesson-37/kaiwa.webp ‡ | Miller dismayed at spiderweb-cracked laptop, younger brother present bowing apologetic (passive cause readable) | kaiwa「弟に パソコンを こわされました」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-37/renshuu-c1.webp | Watt praises Karina in classroom holding paper | 私は先生にほめられました。 | bunkei-scene |
 | lesson-37/renshuu-c2.webp | Dog wakes Miller in bed in morning | 朝早く犬に起こされました。 | bunkei-scene |
 | lesson-37/mondai-2-1.webp | Sato's bag snatched, thief runs away on street | 私は泥棒に財布を盗まれました。 | bunkei-scene |
-| lesson-37/mondai-2-2.webp | Crowded train, man's foot stepped on | 電車で足を踏まれました。 | bunkei-scene |
+| lesson-37/mondai-2-2.webp ‡ | Crowded train: foot stepped on, brown shoe on top of victim's black shoe flat on floor, correct contact | 電車で 足を 踏まれました。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L38 kaiwa「花を 育てるのが 好きです」 Kimura + Miller
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-38/kaiwa.webp | Kimura waters balcony flowers, Miller watches | kaiwa「花を 育てるのが 好きです」 | kaiwa-match |
+| lesson-38/kaiwa.webp ‡ | Kimura + Miller park walk; Miller with camera realising he forgot the milk (empty tote pointed at, milk carton in Kimura's bag); no balcony watering | kaiwa「花を 育てるのが 好きです」牛乳を 買うのを 忘れました。 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-38/renshuu-c1.webp | Two women play tennis | テニスをするのは楽しいです。 | bunkei-scene |
 | lesson-38/renshuu-c2.webp | Miller stressed over kanji flashcards at night | 漢字を覚えるのは大変です。 | bunkei-scene |
 | lesson-38/mondai-2-1.webp | Woman paints colourful picture on easel | 私は絵をかくのが好きです。 | bunkei-scene |
-| lesson-38/mondai-2-2.webp | Santos at front door, realised forgotten key | 鍵をかけるのを忘れました。 | bunkei-scene |
+| lesson-38/mondai-2-2.webp ‡ | Leaving home, door ajar/unlocked behind him, forehead-slap realisation, no key in hand | 鍵を かけるのを 忘れました。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L39 kaiwa「遅れて、すみません」 Wang apologises to department head
 | Slot | Depicted scene | Nearest textbook sentence | Status |
@@ -461,13 +466,13 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-39/kaiwa.webp | Wang bows apologising to bucho in office | kaiwa「遅れて、すみません」 | kaiwa-match |
 | lesson-39/renshuu-c1.webp | Sato shocked watching TV news on sofa | ニュースを聞いて、びっくりしました。 | bunkei-scene |
 | lesson-39/renshuu-c2.webp | Passengers wait snowy platform, shinkansen delayed | 雪で新幹線が遅れました。 | bunkei-scene |
-| lesson-39/mondai-2-1.webp | Karina waits at bus stop, traffic jam, checks watch | バスがなかなか来なかったので、大学に遅れました。 | bunkei-scene |
+| lesson-39/mondai-2-1.webp ‡ | Waiting at bus stop checking wristwatch, no bus, distant traffic jam + cones/barricade accident (bus late) | バスが なかなか 来なかったので、大学に 遅れました。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-39/mondai-2-2.webp | Gupta arrives late at office, Yamada gestures | — | theme-only |
 
 ### L40 kaiwa「忘年会に 出席するかどうか」 Miller + Sato
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-40/kaiwa.webp | Sato, Yamada, Miller plan party over papers, decorations | kaiwa「忘年会に 出席するかどうか」 | theme-only |
+| lesson-40/kaiwa.webp ‡ | Miller + Sato ONLY in restaurant discussing party venue/long table; no Yamada, no decorations | kaiwa「忘年会に 出席するかどうか」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-40/renshuu-c1.webp | Karina opens cardboard box at home | 箱の中に何があるか、調べてください。 | bunkei-scene |
 | lesson-40/renshuu-c2.webp | Miller tries clothes before mirror | その話は本当かどうか、わかりません。 | theme-only |
 | lesson-40/mondai-2-1.webp | Hikers look up at huge mountain | この山の高さは3,000メートルです。 | bunkei-scene |
@@ -487,7 +492,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L42 kaiwa「自分の 店を 持つ ために」 Miller + Tawapon
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-42/kaiwa.webp | Tawapon + Miller discuss model house/shop at cafe | kaiwa「自分の 店を 持つ ために」 | kaiwa-match |
+| lesson-42/kaiwa.webp ‡ | Tawapon as 19yo Thai student (teal hoodie, backpack, no lab coat/glasses) holding coin savings jar, gesturing at clear shop storefront with awning/display window, Miller listening | kaiwa「自分の 店を 持つ ために」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-42/renshuu-c1.webp | Maria saves coins in glass jar | 自分の店を持つために、貯金しています。 | bunkei-scene |
 | lesson-42/renshuu-c2.webp | Sato cuts/arranges flowers with scissors | このはさみは花を切るのに使います。 | bunkei-scene |
 | lesson-42/mondai-2-1.webp | Gupta with suitcase on station platform | このかばんは大きくて、旅行に便利です。 | theme-only |
@@ -496,7 +501,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L43 kaiwa「今にも 雨が 降りそうです」 Kimura + Maria
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-43/kaiwa.webp | Kimura + Maria look at dark storm clouds outside cafe | kaiwa「今にも 雨が 降りそうです」 | kaiwa-match |
+| lesson-43/kaiwa.webp ‡ | Storm clouds: Maria (long hair) bringing in laundry basket + clothesline shirt, closed umbrella in hand, Kimura pointing at sky holding milk carton (laundry+umbrella+milk all read) | kaiwa「今にも 雨が 降りそうです」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-43/renshuu-c1.webp | Karina about to eat strawberry cake at cafe | この料理はおいしそうです。 | bunkei-scene |
 | lesson-43/renshuu-c2.webp | Maria holds near-empty shampoo bottle in bathroom | シャンプーがなくなりそうです。 | bunkei-scene |
 | lesson-43/mondai-2-1.webp | Santos presses on sturdy wooden table | この机は丈夫そうです。 | bunkei-scene |
@@ -505,7 +510,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L44 kaiwa「部屋を きれいに しましょう」 Maria / shop staff
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-44/kaiwa.webp | Maria tries oversized sweater in clothing shop, mirror | kaiwa「部屋を きれいに しましょう」 | theme-only |
+| lesson-44/kaiwa.webp ‡ | Maria in too-big cream sweater tugging baggy sleeve, framed mirror with glare showing only her reflection (one Maria), clerk offering folded BLUE sweater | kaiwa「部屋を きれいに しましょう」すみません、この セーターは 少し 大きすぎます。青いのに します。 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-44/renshuu-c1.webp | Miller hungover at table with beer bottles | きのうの晩お酒を飲みすぎました。 | bunkei-scene |
 | lesson-44/renshuu-c2.webp | Sato takes medicine with water | この薬は飲みやすいです。 | bunkei-scene |
 | lesson-44/mondai-2-1.webp | Woman gets hair cut short at salon | 髪を短くします。 | bunkei-scene |
@@ -518,7 +523,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-45/renshuu-c1.webp | Gupta runs on platform phoning | 会議に間に合わない場合は、連絡してください。 | bunkei-scene |
 | lesson-45/renshuu-c2.webp | Miller works alone in office, park view, Sunday feel | きょうは日曜日なのに、働かなければなりません。 | bunkei-scene |
 | lesson-45/mondai-2-1.webp | Karina waits alone at cafe table, stood up | 約束をしたのに、彼女は来ませんでした。 | bunkei-scene |
-| lesson-45/mondai-2-2.webp | Sato + Miller evacuate down stairs, exit sign | 火事や地震の場合は、エレベーターを使わないでください。 | bunkei-scene |
+| lesson-45/mondai-2-2.webp ‡ | Emergency: smoke wisps + red alarm light, prohibition pictogram over elevator (do not use), Miller + Sato calmly descending stairs under green exit pictogram | 火事や 地震の 場合は、エレベーターを 使わないで ください。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ## Lessons 46–50 (N4-B5)
 
@@ -529,7 +534,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-46/renshuu-c1.webp | Karina leaving home through front door | 今、出るところです。 | bunkei-scene |
 | lesson-46/renshuu-c2.webp | Yamada writing report at desk with laptop | 今、レポートを書いているところです。 | bunkei-scene |
 | lesson-46/mondai-2-1.webp | Train just arrived at platform, passengers boarding | たった今、電車が着いたところです。 | bunkei-scene |
-| lesson-46/mondai-2-2.webp | Newlywed couple in wedding dress/suit with bouquet | 山田さんと山本さんは3ヶ月前に結婚したばかりです。 | bunkei-scene |
+| lesson-46/mondai-2-2.webp ‡ | Yamada + Yamamoto newlywed couple AT HOME on sofa in casual clothes, tea mugs, both gold wedding rings visible (one each), blank wall calendar flipped pages + green summer leaves + moving-in box = married 3 months ago; no wedding dress/veil/bouquet/ceremony | 山田さんと 山本さんは 3ヶ月前に 結婚したばかりです。 | bunkei-scene, verified 2026-12-31 full-size |
 
 ### L47 kaiwa「天気予報に よると」 Yamamoto + Yamada (hearsay)
 | Slot | Depicted scene | Nearest textbook sentence | Status |
@@ -546,7 +551,7 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 | lesson-48/kaiwa.webp | Kimura bows asking bucho for early leave in office | kaiwa「早退させて いただけませんか」 | kaiwa-match |
 | lesson-48/renshuu-c1.webp | Mother watches daughter play freely with ball in park | 私は娘を自由に遊ばせました。 | bunkei-scene |
 | lesson-48/renshuu-c2.webp † | Parents see older son off at airport, older son leaving for England (verified) | 息子をイギリスへ留学させます。 | bunkei-scene, verified 2026-12-31 full-size |
-| lesson-48/mondai-2-1.webp | Teacher lets students raise hands / speak freely in class | 先生は学生に自由に意見を言わせます。 | bunkei-scene |
+| lesson-48/mondai-2-1.webp ‡ | University/adult seminar: teacher standing aside open inviting palm, five ADULT students (20s-30s, laptops/notebooks) freely speaking/discussing opinions; no children, no hand-raising | 先生は 学生に 自由に 意見を 言わせます。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-48/mondai-2-2.webp | Girl takes piano lesson, mother watching | 娘にピアノを習わせます。 | bunkei-scene |
 
 ### L49 kaiwa「社長は どちらに いらっしゃいますか」 reception / Miller (honorifics)
@@ -561,10 +566,10 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
 ### L50 kaiwa「心から 感謝いたします」 Miller farewell to bucho (humble speech)
 | Slot | Depicted scene | Nearest textbook sentence | Status |
 |---|---|---|---|
-| lesson-50/kaiwa.webp | Miller bows deeply to bucho, colleagues, flowers/gift | kaiwa「心から 感謝いたします」 | kaiwa-match |
+| lesson-50/kaiwa.webp ‡ | Miller (blond, tan suit, burgundy tie, suitcase beside him) bowing deeply in grateful farewell to bucho ONLY, exactly two people; no party crowd/bouquet/gifts/applause | kaiwa「心から 感謝いたします」 | kaiwa-match, verified 2026-12-31 full-size |
 | lesson-50/renshuu-c1.webp | Miller presents/explains schedule in meeting | きょうの予定をご説明します。 | bunkei-scene |
-| lesson-50/renshuu-c2.webp | Karina bows with suitcases at airport, Sato receives | ベトナムから参りました。 | theme-only |
-| lesson-50/mondai-2-1.webp | Sato offers to carry man's bag in lobby | お待ちしております。 | theme-only |
+| lesson-50/renshuu-c2.webp ‡ | Vietnamese woman in teal ao dai bowing humbly in arrival greeting to Sato, conical hat souvenir on suitcase, framed Ha Long Bay photo on wall | ベトナムから 参りました。 | bunkei-scene, verified 2026-12-31 full-size |
+| lesson-50/mondai-2-1.webp ‡ | Older guest bent/struggling gripping large bulging heavy brown bag with both hands, Sato leaning in both hands reaching helpfully to carry it; no refusing gesture | 重そうですね。お持ちしましょうか。 | bunkei-scene, verified 2026-12-31 full-size |
 | lesson-50/mondai-2-2.webp | Sato stands by telephone beside staircase | 電話は階段の横にございます。 | bunkei-scene |
 
 ## Coverage & counts
@@ -582,15 +587,23 @@ Kaiwa: 「初めまして」 Sato / Yamada / Miller, IMC reception introduction.
   L48 renshuu-c2 older son leaving for England verified. L3 renshuu-c2
   (not a † slot) also verified 2026-12-31 full-size depicting
   「エレベーターはあそこです」 and reclassified `bunkei-scene`.
+- ‡ MED-fixed groups B–G 2026-12-31, **verified 2026-12-31 full-size: 57**
+  rows updated (B 12, C 12, D 10, E 7, F 11, G 5) with post-redraw
+  depiction + sentence + status. Notes: L28 mondai-2-2 duplicates the
+  L28 renshuu-c1 sentence 毎朝ジョギングをしています (habitual jogging in
+  both slots); L38/L44 kaiwa headings checked against repo lesson data
+  (「花を 育てるのが 好きです」/「部屋を きれいに しましょう」 are the
+  correct kaiwa titles — the stale balcony-watering / oversized-sweater-only
+  depictions are replaced by the park-walk-forgot-milk and blue-sweater
+  mirror scenes).
 - **Remaining genuinely unverifiable: 5** — the slots the 2026-12-30 audit
   flagged in N4-B1/B2 at contact-sheet resolution without naming them. No
   † slot remains unverifiable. All other depictions read from the 2026-12-30
   v2 contact sheets; small details (exact counts, clock hands, signage text)
   were not all verifiable at contact-sheet resolution. Re-verify those 5 at
   full resolution before wiring.
-- Honest flags carried forward: style-guide cast table still contradicts
-  Tawapon/Maria canon (flagged, not edited); L19 kaiwa Maria old
-  curly-auburn look vs new long-hair cast portrait (MED, not fixed in HIGH
-  scope).
+- Honest flags carried forward: style-guide cast table was corrected in
+  MED group A; L19 kaiwa Maria long-hair look fixed in MED group D
+  (verified 2026-12-31 full-size).
 - Reminder: `theme-only` slots must not be wired beside a specific sentence,
   and no slot may be wired by filename alone (see warning at top).
