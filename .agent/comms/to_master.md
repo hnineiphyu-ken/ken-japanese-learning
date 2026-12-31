@@ -105,3 +105,12 @@
 - **What (7 images redrawn, same paths/dims, verified full-size):** L7 kaiwa inside Yamada home, Tomoko serving coffee, Maria admiring the spoon (この スプーン、すてきですね), no gift-bag doorway; L9 kaiwa evening phone call at home, Kimura apologetically declining (coat/bag ready, prior plan with friend), no tickets/daytime office; L9 mondai-2-1 piano replaced with Karina painting skillfully (カリナさんは 絵が 上手です reibun); L9 mondai-2-2 redrawn to father hurrying home early for son's birthday (きょうは 息子の 誕生日ですから、早く 帰ります bunkei — note: this sentence IS in repo data); L10 kaiwa two-moment: Miller asks where Asia Store is (woman points to white building) + clerk points to nam pla bottles on the BOTTOM shelf; L10 mondai-2-1 framed photo ON table, cat UNDER chair; L10 mondai-2-2 post office (red 〒, post box, scooter) beside bank (columns, ATM, coin emblem), no text.
 - **QA:** each verified full-size; contact sheet v4 viewed; `npm run build` 0 errors.
 - **Manifest updates needed (slot-manifest branch):** lesson-07/kaiwa depiction, lesson-09/kaiwa depiction, lesson-09/mondai-2-1 -> カリナさんは 絵が 上手です (bunkei-scene), lesson-09/mondai-2-2 depiction (sentence unchanged), lesson-10/kaiwa depiction, lesson-10/mondai-2-1 + mondai-2-2 depictions (sentences unchanged).
+
+## 2026-12-31 — Zoro LOW fixes N5-B2 (L7-11) DONE
+- Ken authorized LOW round 2026-12-31; branch `muse/zoro-lessons-n5-b2`, not merged, hep untouched.
+- 2 redrawn same paths/dims, Modern Slice-of-Life, no text/bubbles/stick figures, verified full-size + contact sheet v5 viewed:
+  - L8 kaiwa: Tomoko added — Yamada Ichiro + wife Tomoko waving in doorway, Santos + Maria (37yo long dark-brown hair) bowing goodbye at dusk (そろそろ 失礼します), exactly 4 adults.
+  - L8 mondai-2-2: Sato clearly adult office outfit (navy blazer/pencil skirt/heels/handbag) walking quiet old street, parked bicycle.
+- Contact sheet `lesson-n5-b2-contact-sheet-v5-2026-12-31.png` (your_files/kotoba-battle) + repo QA sheet refreshed, viewed. `npm run build` 0 errors.
+- Manifest rows for coordinator: lesson-08/kaiwa depiction (+Tomoko, Maria long hair); lesson-08/mondai-2-2 depiction Sato adult quiet street. Verified 2026-12-31 full-size.
+- Remaining note: L7 kaiwa Maria still curly-auburn lookalike (not in this LOW task list).
