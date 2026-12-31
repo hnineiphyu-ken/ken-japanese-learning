@@ -89,3 +89,8 @@
 - **Flags (minor):** Matsumoto/Kobayashi/Yoshiko have no Batch 0 portrait (prompt-described; Matsumoto reads younger with glasses in L21 kaiwa); L18 animal prints detailed not silhouettes; L19 Sato tennis skirt reads school-like; L21 light rain already falling in renshuu-c1.
 
 - 2026-12-30 N5-B4 small fixes (Zoro): L21 kaiwa Matsumoto older adult grey temples+glasses, L19 mondai-2-2 Sato adult navy athletic tennis wear (not school-like), L21 renshuu-c1 dark rain-coming sky dry/no rain yet. Contact sheet refreshed, build 0 errors. SHA 663c8ac
+
+## HIGH Fix Group C N5-B4 L19 — DONE (Zoro, 2026-12-31, awaiting review)
+- **Branch:** `muse/zoro-lessons-n5-b4` (not merged, hep untouched).
+- **What:** L19 kaiwa regenerated: Matsumoto Yoshiko (dark updo, teal party dress) offers Maria (Batch-0 cast lock: curly auburn hair, freckles, coral top + cream cardigan) a glass sundae dish of pink+white ICE CREAM scoops — strawberry cake removed, no cake anywhere. Diet context: Maria holds only a small salad plate, tempted/wavering expression; party guests/balloons background. No text/bubbles. Same path/dims 1280×720 webp.
+- **QA:** verified full-size; refreshed `docs/qa/lesson-batches/n5-b4-contact-sheet.png` viewed; `npm run build` 0 errors.
