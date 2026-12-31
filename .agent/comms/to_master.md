@@ -94,3 +94,18 @@
 - L3 mondai-2-2: Sato points left toward cafe entrance, arm no longer crosses Miller; Miller arms relaxed.
 - L6 mondai-2-1 tennis: net center frame, Sato left / Karina right opposite sides.
 - Contact sheet refreshed `docs/qa/lesson-batches/n5-b1-contact-sheet.png`, viewed. `npm run build` 0 errors. Paused before N5-B2.
+
+## 2026-12-31 — Zoro HIGH fixes N5-B1 (L2-6) DONE
+- Ken approved HIGH fixes 2026-12-31; branch `muse/zoro-lessons-n5-b1`, not merged, hep untouched, MED/LOW untouched.
+- 9 redrawn at same paths/dims (kaiwa 1280x720, scenes 800x600 webp), cast portraits extracted from `origin/muse/zoro-lessons-batch0-cast`, no text/bubbles:
+  - L2 kaiwa: Santos visits Yamada's apartment genkan, gives coffee (beans jar + coffee bag visible).
+  - L2 mondai-2-1: Miller greets Tanaka (middle-aged, charcoal suit) at office entrance lobby, mutual bow.
+  - L3 kaiwa: Maria in basement B1 wine section (racks, escalator down), clerk hands her Japanese wine bottle.
+  - L3 renshuu-c2: no station — depicts place sentence 「エレベーターは あそこです」 (Maria gestures to elevator doors far across lobby).
+  - L4 kaiwa: Miller phones shop Asuka about hours (office desk + shop clerk answering, blank calendar).
+  - L4 renshuu-c1: Miller waking at sunrise, wall clock exactly 6:00, two hands only (blank-face generation + hands drawn in code, verified zoomed).
+  - L4 mondai-2-2: Miller in bed at night (moon), wall clock exactly 11:00, two hands only (same method, verified zoomed).
+  - L5 kaiwa: Santos at station platform with ticket asking staff; ordinary boxy commuter train (not shinkansen), staff palm gesture "next ordinary train", fare gates behind.
+  - L6 kaiwa: Sato invites Miller to hanami — sakura, picnic blanket, Osaka Castle behind.
+- Each image verified full-size; contact sheet refreshed `docs/qa/lesson-batches/n5-b1-contact-sheet.png` (red labels = HIGH fixes), viewed.
+- `npm run build` 0 errors (built in 3.62s).
