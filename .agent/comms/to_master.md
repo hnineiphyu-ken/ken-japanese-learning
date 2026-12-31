@@ -99,3 +99,8 @@
 - Maria redrawn: 37yo Brazilian woman, mature, very long wavy dark-brown hair past chest to frame bottom (L16 long-hair point), rust wrap blouse + cream cardigan. `public/images/lessons/cast/maria.webp` 512x512.
 - Verified each full-size individually + refreshed `docs/qa/lesson-batches/batch-0-cast-sheet.png` (viewed). `npm run build` 0 errors. No hep, no merge.
 - Flag: style guide cast table still lists Tawapon as mid-20s researcher/lab coat and has no Maria row — needs updating to textbook canon (not edited in this HIGH-only fix).
+
+## 2026-12-31 — Zoro: MED fix group A (Batch 0 cast portraits)
+- Redrawn 512x512, same paths, Modern Slice-of-Life Anime, no text/bubbles: Gupta reads ~42 (grey temples, stubble, mature face, light-blue shirt/navy tie); Watt ~45 target, reads late-40s (grey-streaked brown hair, round glasses, grey-flecked moustache, beige tweed — clearly distinct from young blond Miller); Yamada ~38 (mature face, rectangular glasses, grey suit, blank ID badge — clearly distinct from 19yo hoodie Tawapon); Boy Kid age ~6 (round cheeks, large head proportion, blue star T-shirt).
+- Verified EVERY changed image full-size individually + contact sheet v4 `lesson-batch0-cast-contact-sheet-v4-2026-12-31.png` (viewed). `npm run build` 0 errors. No hep, no merge, LOW untouched.
+- Honest flag: Watt reads slightly older than 45 (late-40s/early-50s, older-looking than Schmidt 52 in sheet) and the four new portraits are a touch more painterly/detailed than the older cel portraits; ages/distinctness targets met, style family kept.
