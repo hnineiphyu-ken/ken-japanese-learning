@@ -97,3 +97,9 @@
 - **Branch:** `muse/zoro-lessons-n5-b5` (not merged, hep untouched).
 - **What:** L22 mondai-2-1 regenerated: Sato (Batch-0 cast lock: dark navy-black bob) center-frame in a clothing shop WEARING A BRIGHT RED KNIT SWEATER (red hat removed, no hats anywhere, only red clothing in image), beige pleated skirt; foreground pair points toward/identifies her among muted-color shoppers and garment racks. No text/bubbles. Same path/dims 800×600 webp.
 - **QA:** verified full-size; refreshed `docs/qa/lesson-batches/n5-b5-contact-sheet.png` viewed; `npm run build` 0 errors.
+
+## MED Fix Group D N5-B5 (L22–L24) — DONE (Zoro, 2026-12-31, awaiting review)
+- **Branch:** `muse/zoro-lessons-n5-b5` (pushed, not merged; hep untouched; LOW untouched). 3 images regenerated same paths/dims, each verified full-size.
+- **What:** L23 kaiwa Karina phones the library from a bus stop outside the station entrance (blank sign), notebook in hand, bus approaching, only a tiny distant white building across park trees — not already at the library (本田駅から12番のバスに乗って、図書館前で降りてください…図書館は公園の中の白い建物です); L24 kaiwa PLANNING Sunday move at cafe table — Karina + Wang + Yamada (car keys) + Miller, blank calendar with one day circled red, wrapped bento, no moving boxes/truck (ワンさん、日曜日引っ越しですね。手伝いに行きましょうか…山田さんとミラーさんが来てくれます); L22 mondai-2-2 apartment viewing in tatami 和室, agent opens fusuma revealing 押し入れ with stacked futons, Wang looking in (押し入れです。布団を入れる所ですよ).
+- **QA:** contact sheet refreshed `docs/qa/lesson-batches/n5-b5-contact-sheet.png`, viewed; `npm run build` 0 errors. No readable text/bubbles in regenerated images (tiny illegible marks only on bus plate / table magazine).
+- **Manifest mapping updates (for SLOT-MANIFEST):** lesson-23/kaiwa theme-only → kaiwa-match「どうやって行きますか」phone-directions note; lesson-24/kaiwa stays kaiwa-match with planning-not-moving-day note; lesson-22/mondai-2-2 theme-only → kaiwa-scene ダイニングキッチンと和室ですね…押し入れです。布団を入れる所ですよ。
